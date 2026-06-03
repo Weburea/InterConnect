@@ -178,3 +178,61 @@ Help students and graduates discover opportunities faster.
 Help employers find talent efficiently.
 
 Every feature must support this mission.
+
+# Rule 15
+
+internconnect/
+
+├── docs/
+│
+├── design/
+│
+├── public/
+│ ├── assets/
+│ │ ├── css/
+│ │ ├── js/
+│ │ ├── images/
+│ │ ├── icons/
+│ │ └── fonts/
+│
+├── frontend/
+│ ├── landing/
+│ ├── auth/
+│ ├── candidate/
+│ ├── employer/
+│ ├── admin/
+│ └── shared/
+│
+├── backend/
+│
+├── database/
+│
+├── sql/
+│
+├── api/
+│
+└── docs/
+
+# Rule 16
+
+Frontend should be SPA(Single Page Application)
+Backend should be RESTful API
+
+1. Homepage
+2. Internship Listing
+3. Internship Details
+4. Login
+5. Registration
+6. Candidate Dashboard
+7. Employer Dashboard
+8. Admin Dashboard
+
+---
+
+# Rule 17
+
+SQL File Storage
+
+All generated and manually created SQL files (e.g., table schemas, database dumps, seeds) must be stored in the `sql/` directory at the project root.
+For example, if you generate a schema for a user database, it must be stored as `sql/user.sql`.
+

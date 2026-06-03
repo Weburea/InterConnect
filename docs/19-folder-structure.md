@@ -6,6 +6,7 @@ database/
 public/
 resources/
 routes/
+sql/
 storage/
 vendor/
 

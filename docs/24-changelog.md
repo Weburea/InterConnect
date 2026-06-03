@@ -17,6 +17,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - DeepSeek AI system integration for resume optimization and recommendations
 - Paystack payment processing system integration
 - Log files configuration for auditing, security, and errors
+- SQL file management policy rules directing generated SQL files to the `sql/` directory
 
 ---
 

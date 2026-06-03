@@ -34,6 +34,11 @@ All modifications must align with the documentation hierarchy in the priority or
 - Strictly protect user private information, transactions, and passwords.
 - Encrypt sensitive columns and secure uploads outside the web public root directory.
 
+### SQL Management
+
+- All generated and manually created SQL files (e.g., table schemas, database dumps, seeds) must be stored in the `sql/` directory at the project root.
+- For example, if you generate a schema for a user database, it must be stored as `sql/user.sql`.
+
 ---
 
 ## Definition of Done
