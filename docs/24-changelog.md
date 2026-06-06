@@ -29,3 +29,15 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Real-time messaging notification upgrades using WebSockets
 - Automated interview calendar integration
 - Multi-currency billing support
+
+---
+
+## [0.1.0] - 2026-06-06
+
+### Removed
+- Laravel framework and all Laravel-specific skeleton directories (`app/`, `bootstrap/`, `config/`, `routes/`, `storage/`, `tests/`, `vendor/`, `resources/`).
+- Laravel-specific config files (`artisan`, `phpunit.xml`, `vite.config.js`, `composer.lock`, `package-lock.json`).
+
+### Changed
+- Updated `composer.json` and `.env`/`.env.example` to support a minimal, pure PHP environment.
+- Restructured the project layout under Rule 15 (`design/`, `frontend/`, `backend/`, `api/`, `public/assets/`).
