@@ -1,11 +1,20 @@
-<?php
+<!-- Hero Section -->
+<?php include __DIR__ . '/components/hero.php'; ?>
 
-declare(strict_types=1);
+<!-- Statistics Banner -->
+<?php include __DIR__ . '/components/statistics.php'; ?>
 
-/**
- * Page: Homepage Placeholder
- */
-?>
-<section id="homepage">
-    <!-- Homepage structure placeholder. Content will be injected here later. -->
-</section>
+<!-- Features Section -->
+<?php include __DIR__ . '/components/features.php'; ?>
+
+<!-- Featured Opportunities Section -->
+<?php include __DIR__ . '/components/opportunities.php'; ?>
+
+<!-- Testimonials Section -->
+<?php include __DIR__ . '/components/testimonials.php'; ?>
+
+<!-- Pricing Section -->
+<?php include __DIR__ . '/components/pricing.php'; ?>
+
+<!-- Call to Action Section -->
+<?php include __DIR__ . '/components/cta.php'; ?>

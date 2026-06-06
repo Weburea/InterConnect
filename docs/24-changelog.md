@@ -53,3 +53,23 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Page view structures and controllers for Home (`index.php`), Internship Listing (`internships.php`), Login (`login.php`), and Register (`register.php`).
 - Tailwind CSS configuration (`tailwind.config.js` and entry stylesheet `input.css`).
 - Organized and renamed homepage asset images (`homepage_hero_illustration.png`, `homepage_feature_showcase.png`, and badge/margin icons).
+
+---
+
+## [0.3.0] - 2026-06-06
+
+### Added
+- Implemented production-ready landing page view (`frontend/landing/index.php`) and mapped it to `HomeController`.
+- Created modular, reusable layout sections under `frontend/landing/components/`:
+  - `hero.php`: Implemented typography tokens, responsive buttons, and hero image.
+  - `statistics.php`: Created structured active statistics banner.
+  - `features.php`: Built a two-column detail section with Cap/Briefcase/Users icon list.
+  - `opportunities.php`: Designed 3-column interactive role cards (UX, Digital Marketing, Backend).
+  - `testimonials.php`: Styled success stories section with star ratings and user info.
+  - `pricing.php`: Created three-tier subscription plan cards (Free, Pro, Premium).
+  - `cta.php`: Implemented global footer call-to-action banner.
+- Upgraded shared layout components:
+  - `navbar.php`: Integrated Alpine.js responsive hamburger toggle menu.
+  - `footer.php`: Restructured with multi-column legal/resources links and social indicators.
+- Downloaded and saved target design schema (`landing_page_design.png`) locally for QA comparison.
+
