@@ -52,3 +52,4 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Reusable component templates (`navbar.php`, `footer.php`, `card.php` under `frontend/shared/components/`).
 - Page view structures and controllers for Home (`index.php`), Internship Listing (`internships.php`), Login (`login.php`), and Register (`register.php`).
 - Tailwind CSS configuration (`tailwind.config.js` and entry stylesheet `input.css`).
+- Organized and renamed homepage asset images (`homepage_hero_illustration.png`, `homepage_feature_showcase.png`, and badge/margin icons).
