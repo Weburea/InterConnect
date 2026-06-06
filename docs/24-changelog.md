@@ -41,3 +41,14 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Changed
 - Updated `composer.json` and `.env`/`.env.example` to support a minimal, pure PHP environment.
 - Restructured the project layout under Rule 15 (`design/`, `frontend/`, `backend/`, `api/`, `public/assets/`).
+
+---
+
+## [0.2.0] - 2026-06-06
+
+### Added
+- Plain PHP MVC core architecture (`backend/Core/` containing Database, Router, Controller, Model).
+- Reusable layouts (`app.php` and `auth.php` under `frontend/shared/layouts/`).
+- Reusable component templates (`navbar.php`, `footer.php`, `card.php` under `frontend/shared/components/`).
+- Page view structures and controllers for Home (`index.php`), Internship Listing (`internships.php`), Login (`login.php`), and Register (`register.php`).
+- Tailwind CSS configuration (`tailwind.config.js` and entry stylesheet `input.css`).
