@@ -27,7 +27,7 @@ declare(strict_types=1);
                     <!-- Icon and Tag -->
                     <div class="flex justify-between items-start">
                         <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
-                            <img src="/assets/images/homepage_icon_margin.png" alt="UX Designer Icon" class="h-full w-full object-contain">
+                            <img src="<?= asset('assets/images/homepage_icon_margin.png') ?>" alt="UX Designer Icon" class="h-full w-full object-contain">
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700">
                             Full-Time
@@ -52,7 +52,7 @@ declare(strict_types=1);
                         </svg>
                         Remote / Lagos
                     </span>
-                    <a href="/login" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
                         Apply Now
                         <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -67,7 +67,7 @@ declare(strict_types=1);
                     <!-- Icon and Tag -->
                     <div class="flex justify-between items-start">
                         <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
-                            <img src="/assets/images/homepage_icon_margin_alt.png" alt="Digital Marketing Icon" class="h-full w-full object-contain">
+                            <img src="<?= asset('assets/images/homepage_icon_margin_alt.png') ?>" alt="Digital Marketing Icon" class="h-full w-full object-contain">
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
                             Part-Time
@@ -92,7 +92,7 @@ declare(strict_types=1);
                         </svg>
                         Hybrid / Abuja
                     </span>
-                    <a href="/login" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
                         Apply Now
                         <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -107,7 +107,7 @@ declare(strict_types=1);
                     <!-- Icon and Tag -->
                     <div class="flex justify-between items-start">
                         <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
-                            <img src="/assets/images/homepage_icon_star.png" alt="Backend Developer Icon" class="h-full w-full object-contain">
+                            <img src="<?= asset('assets/images/homepage_icon_star.png') ?>" alt="Backend Developer Icon" class="h-full w-full object-contain">
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 text-purple-700">
                             Remote
@@ -132,7 +132,7 @@ declare(strict_types=1);
                         </svg>
                         Remote / Nigeria
                     </span>
-                    <a href="/login" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
                         Apply Now
                         <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -144,7 +144,7 @@ declare(strict_types=1);
         
         <!-- View All Link -->
         <div class="mt-12 text-center">
-            <a href="/internships" class="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-dark transition-colors">
+            <a href="<?= url('/internships') ?>" class="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-dark transition-colors">
                 View All Opportunities
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />

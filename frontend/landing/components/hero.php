@@ -27,7 +27,7 @@ declare(strict_types=1);
                 </p>
                 <!-- Buttons -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
-                    <a href="/internships" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-primary hover:bg-primary-dark transition duration-150 ease-in-out shadow-md text-center">
+                    <a href="<?= url('/internships') ?>" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-primary hover:bg-primary-dark transition duration-150 ease-in-out shadow-md text-center">
                         Find Internships
                     </a>
                     <a href="#" class="inline-flex justify-center items-center px-6 py-3 border border-gray-300 text-base font-semibold rounded-lg text-gray-700 bg-white hover:bg-gray-50 transition duration-150 ease-in-out text-center">
@@ -38,7 +38,7 @@ declare(strict_types=1);
             <!-- Right: Hero Illustration -->
             <div class="relative flex justify-center lg:justify-end">
                 <div class="w-full max-w-[500px] lg:max-w-full">
-                    <img src="/assets/images/homepage_hero_illustration.png" alt="InternConnect Hero Illustration" class="w-full h-auto object-contain max-h-[500px]" loading="eager">
+                    <img src="<?= asset('assets/images/homepage_hero_illustration.png') ?>" alt="InternConnect Hero Illustration" class="w-full h-auto object-contain max-h-[500px]" loading="eager">
                 </div>
             </div>
         </div>

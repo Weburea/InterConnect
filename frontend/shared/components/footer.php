@@ -21,8 +21,8 @@ declare(strict_types=1);
             <div>
                 <h3 class="text-sm font-semibold text-gray-900 uppercase tracking-wider mb-4">Explore</h3>
                 <ul class="space-y-3">
-                    <li><a href="/" class="text-sm text-gray-500 hover:text-blue-600 transition-colors">Home</a></li>
-                    <li><a href="/internships" class="text-sm text-gray-500 hover:text-blue-600 transition-colors">Find Internships</a></li>
+                    <li><a href="<?= url('/') ?>" class="text-sm text-gray-500 hover:text-blue-600 transition-colors">Home</a></li>
+                    <li><a href="<?= url('/internships') ?>" class="text-sm text-gray-500 hover:text-blue-600 transition-colors">Find Internships</a></li>
                     <li><a href="#" class="text-sm text-gray-500 hover:text-blue-600 transition-colors">For Employers</a></li>
                     <li><a href="#" class="text-sm text-gray-500 hover:text-blue-600 transition-colors">About Us</a></li>
                 </ul>

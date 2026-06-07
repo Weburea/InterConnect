@@ -11,12 +11,12 @@ declare(strict_types=1);
         <div class="flex justify-between h-16">
             <div class="flex items-center">
                 <!-- Logo -->
-                <a href="/" class="flex-shrink-0 flex items-center">
+                <a href="<?= url('/') ?>" class="flex-shrink-0 flex items-center">
                     <span class="text-2xl font-bold text-blue-600">Intern<span class="text-gray-900">Connect</span></span>
                 </a>
                 <!-- Desktop Navigation Links -->
                 <div class="hidden md:ml-10 md:flex md:space-x-8">
-                    <a href="/internships" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Find Internships</a>
+                    <a href="<?= url('/internships') ?>" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Find Internships</a>
                     <a href="#" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">For Employers</a>
                     <a href="#" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">About Us</a>
                     <a href="#" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Contact Us</a>
@@ -24,8 +24,8 @@ declare(strict_types=1);
             </div>
             <!-- Desktop Buttons -->
             <div class="hidden md:flex items-center space-x-6">
-                <a href="/login" class="text-gray-600 hover:text-blue-600 text-sm font-medium transition duration-150 ease-in-out">Sign In</a>
-                <a href="/register" class="bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out shadow-sm">Register</a>
+                <a href="<?= url('/login') ?>" class="text-gray-600 hover:text-blue-600 text-sm font-medium transition duration-150 ease-in-out">Sign In</a>
+                <a href="<?= url('/register') ?>" class="bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out shadow-sm">Register</a>
             </div>
             
             <!-- Mobile hamburger menu button -->
@@ -48,13 +48,13 @@ declare(strict_types=1);
     <!-- Mobile menu, show/hide based on menu state. -->
     <div x-show="open" @click.away="open = false" class="md:hidden" id="mobile-menu" x-transition style="display: none;">
         <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-gray-100 bg-white">
-            <a href="/internships" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Find Internships</a>
+            <a href="<?= url('/internships') ?>" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Find Internships</a>
             <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">For Employers</a>
             <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">About Us</a>
             <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Contact Us</a>
             <div class="pt-4 pb-2 border-t border-gray-100 mt-2 flex flex-col space-y-2 px-3">
-                <a href="/login" class="text-center text-gray-600 hover:text-blue-600 text-base font-medium py-2 rounded-md hover:bg-gray-50 transition duration-150 ease-in-out">Sign In</a>
-                <a href="/register" class="text-center bg-blue-600 text-white hover:bg-blue-700 block py-2.5 rounded-md text-base font-medium transition duration-150 ease-in-out shadow-sm">Register</a>
+                <a href="<?= url('/login') ?>" class="text-center text-gray-600 hover:text-blue-600 text-base font-medium py-2 rounded-md hover:bg-gray-50 transition duration-150 ease-in-out">Sign In</a>
+                <a href="<?= url('/register') ?>" class="text-center bg-blue-600 text-white hover:bg-blue-700 block py-2.5 rounded-md text-base font-medium transition duration-150 ease-in-out shadow-sm">Register</a>
             </div>
         </div>
     </div>

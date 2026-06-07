@@ -100,6 +100,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Populated a 2x2 grid containing 4 mock internship cards (Nexura, Airbnb, WellSpring Care, BrightWave) equipped with categories, titles, tags, and apply hooks.
 - Integrated Alpine.js for client-side search, location, dropdown, checkbox, and radio filter updates in real-time.
 - Compiled all newly created stylesheet classes into the target CSS bundle.
+## [0.5.1] - 2026-06-07
 
+### Added
+- Created a core utility file `backend/Core/helpers.php` defining `url()` and `asset()` helper functions.
+- Integrated the helpers into the main controller router and entry point (`public/index.php`).
 
-
+### Changed
+- Updated all absolute layout paths, image paths, and routing links in `navbar.php`, `footer.php`, `hero.php`, `opportunities.php`, and `features.php` to use `url()` and `asset()` helper functions, enabling subdirectory hosting compatibility.

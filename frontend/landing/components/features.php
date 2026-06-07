@@ -77,7 +77,7 @@ declare(strict_types=1);
             <!-- Right: Feature Graphic Showcase -->
             <div class="relative flex justify-center lg:justify-end">
                 <div class="w-full max-w-[500px] lg:max-w-full">
-                    <img src="/assets/images/homepage_feature_showcase.png" alt="Expertly Curated Features" class="w-full h-auto object-contain max-h-[500px]" loading="lazy">
+                    <img src="<?= asset('assets/images/homepage_feature_showcase.png') ?>" alt="Expertly Curated Features" class="w-full h-auto object-contain max-h-[500px]" loading="lazy">
                 </div>
             </div>
             
