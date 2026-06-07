@@ -5,6 +5,16 @@ declare(strict_types=1);
 /**
  * Component: Reusable Navbar (Header)
  */
+
+$currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH);
+$scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
+$baseDir = dirname($scriptName);
+if ($baseDir !== '/' && $baseDir !== '\\') {
+    $currentPath = '/' . ltrim(substr($currentPath, strlen($baseDir)), '/');
+}
+if ($currentPath !== '/' && str_ends_with($currentPath, '/')) {
+    $currentPath = rtrim($currentPath, '/');
+}
 ?>
 <header id="site-header" class="bg-white border-b border-gray-100 sticky top-0 z-50" x-data="{ open: false }">
     <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -16,16 +26,16 @@ declare(strict_types=1);
                 </a>
                 <!-- Desktop Navigation Links -->
                 <div class="hidden md:ml-10 md:flex md:space-x-8">
-                    <a href="<?= url('/internships') ?>" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Find Internships</a>
-                    <a href="#" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">For Employers</a>
-                    <a href="#" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">About Us</a>
-                    <a href="#" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Contact Us</a>
+                    <a href="<?= url('/internships') ?>" class="<?= $currentPath === '/internships' ? 'border-blue-600 text-blue-600' : 'border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600' ?> inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Find Internships</a>
+                    <a href="<?= url('/#features') ?>" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">How It Works</a>
+                    <a href="<?= url('/#pricing') ?>" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">For Employers</a>
+                    <a href="<?= url('/#testimonials') ?>" class="border-transparent text-gray-500 hover:border-blue-500 hover:text-blue-600 inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium transition duration-150 ease-in-out">Success Story</a>
                 </div>
             </div>
             <!-- Desktop Buttons -->
             <div class="hidden md:flex items-center space-x-6">
-                <a href="<?= url('/login') ?>" class="text-gray-600 hover:text-blue-600 text-sm font-medium transition duration-150 ease-in-out">Sign In</a>
-                <a href="<?= url('/register') ?>" class="bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out shadow-sm">Register</a>
+                <a href="<?= url('/login') ?>" class="<?= $currentPath === '/login' ? 'text-blue-600' : 'text-gray-600 hover:text-blue-600' ?> text-sm font-medium transition duration-150 ease-in-out">Login</a>
+                <a href="<?= url('/register') ?>" class="bg-blue-600 text-white hover:bg-blue-700 px-5 py-2.5 rounded-lg text-sm font-medium transition duration-150 ease-in-out shadow-sm">Sign Up</a>
             </div>
             
             <!-- Mobile hamburger menu button -->
@@ -48,13 +58,13 @@ declare(strict_types=1);
     <!-- Mobile menu, show/hide based on menu state. -->
     <div x-show="open" @click.away="open = false" class="md:hidden" id="mobile-menu" x-transition style="display: none;">
         <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3 border-t border-gray-100 bg-white">
-            <a href="<?= url('/internships') ?>" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Find Internships</a>
-            <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">For Employers</a>
-            <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">About Us</a>
-            <a href="#" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Contact Us</a>
+            <a href="<?= url('/internships') ?>" class="<?= $currentPath === '/internships' ? 'bg-blue-50 text-blue-600 font-semibold' : 'text-gray-600 hover:bg-gray-50 hover:text-blue-600' ?> block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Find Internships</a>
+            <a href="<?= url('/#features') ?>" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">How It Works</a>
+            <a href="<?= url('/#pricing') ?>" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">For Employers</a>
+            <a href="<?= url('/#testimonials') ?>" class="text-gray-600 hover:bg-gray-50 hover:text-blue-600 block px-3 py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Success Story</a>
             <div class="pt-4 pb-2 border-t border-gray-100 mt-2 flex flex-col space-y-2 px-3">
-                <a href="<?= url('/login') ?>" class="text-center text-gray-600 hover:text-blue-600 text-base font-medium py-2 rounded-md hover:bg-gray-50 transition duration-150 ease-in-out">Sign In</a>
-                <a href="<?= url('/register') ?>" class="text-center bg-blue-600 text-white hover:bg-blue-700 block py-2.5 rounded-md text-base font-medium transition duration-150 ease-in-out shadow-sm">Register</a>
+                <a href="<?= url('/login') ?>" class="<?= $currentPath === '/login' ? 'text-blue-600 bg-gray-50' : 'text-gray-600 hover:text-blue-600 hover:bg-gray-50' ?> text-center block py-2 rounded-md text-base font-medium transition duration-150 ease-in-out">Login</a>
+                <a href="<?= url('/register') ?>" class="text-center bg-blue-600 text-white hover:bg-blue-700 block py-2.5 rounded-md text-base font-medium transition duration-150 ease-in-out shadow-sm">Sign Up</a>
             </div>
         </div>
     </div>

@@ -108,3 +108,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 - Updated all absolute layout paths, image paths, and routing links in `navbar.php`, `footer.php`, `hero.php`, `opportunities.php`, and `features.php` to use `url()` and `asset()` helper functions, enabling subdirectory hosting compatibility.
+
+## [0.5.2] - 2026-06-08
+
+### Added
+- Added `.htaccess` in the `public/` directory for front controller URL rewriting, solving 404 routing errors on Apache under subdirectory environments.
+
+### Changed
+- Re-structured `navbar.php` and `footer.php` navigation links to match the target design structure ("Find Internships", "How It Works", "For Employers", "Success Story").
+- Relabeled navbar button actions to "Login" and "Sign Up".
+- Added dynamic PHP path matching in `navbar.php` to highlight active links (e.g. blue bottom border under "Find Internships" when browsing).
