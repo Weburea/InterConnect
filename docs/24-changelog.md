@@ -118,3 +118,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - Re-structured `navbar.php` and `footer.php` navigation links to match the target design structure ("Find Internships", "How It Works", "For Employers", "Success Story").
 - Relabeled navbar button actions to "Login" and "Sign Up".
 - Added dynamic PHP path matching in `navbar.php` to highlight active links (e.g. blue bottom border under "Find Internships" when browsing).
+- Redesigned the search bar UI in `internships.php` with styled keyword, location inputs, and a custom Alpine.js category selector.
+
+## [0.5.3] - 2026-06-08
+
+### Fixed
+- **Category dropdown clipping bug**: The dropdown panel on the Browse Internships page was being visually clipped by the grid container's implicit overflow boundary, causing only 2 of 5 options to be visible.
+  - **Root cause**: The `absolute`-positioned dropdown was anchored inside a CSS Grid cell; the browser clamped its visible area to the cell's bounding box.
+  - **Fix**: Switched the dropdown panel to `position: fixed` using a `getBoundingClientRect()`-based Alpine.js `toggle()` method to compute the correct viewport-relative coordinates on each open. This escapes all overflow and stacking-context boundaries entirely.
+  - Also added `overflow: visible` inline to the search bar wrapper as a secondary safeguard.
+

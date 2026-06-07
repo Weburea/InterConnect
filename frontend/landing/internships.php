@@ -110,62 +110,88 @@ declare(strict_types=1);
         </div>
 
         <!-- Search Bar Section -->
-        <div class="bg-white border border-gray-200 rounded-2xl shadow-sm mb-10 p-2">
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-2 items-center">
+        <div class="bg-white border border-gray-100 rounded-2xl shadow-sm mb-10 p-4 relative z-20" style="overflow: visible;">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                 
                 <!-- Keyword search -->
-                <div class="md:col-span-5 relative flex items-center">
+                <div class="md:col-span-5 relative flex items-center border border-gray-200 rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition duration-150">
                     <span class="absolute left-4 text-gray-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                         </svg>
                     </span>
                     <input type="text" x-model="search" placeholder="Search roles, companies, or keywords..." 
-                        class="w-full pl-11 pr-4 py-3 rounded-xl text-sm border-0 focus:ring-0 focus:outline-none placeholder-gray-400 text-gray-800" />
+                        class="w-full pl-11 pr-4 py-3 rounded-xl text-sm border-0 focus:ring-0 focus:outline-none bg-transparent placeholder-gray-400 text-gray-800 font-medium" />
                 </div>
 
-                <!-- Vertical divider (desktop only) -->
-                <div class="hidden md:block md:col-span-1 text-center text-gray-200 font-light">|</div>
-
                 <!-- Location Search -->
-                <div class="md:col-span-3 relative flex items-center">
+                <div class="md:col-span-3 relative flex items-center border border-gray-200 rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-100 transition duration-150">
                     <span class="absolute left-4 text-gray-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+                              <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
                         </svg>
                     </span>
                     <input type="text" x-model="location" placeholder="Location" 
-                        class="w-full pl-11 pr-4 py-3 rounded-xl text-sm border-0 focus:ring-0 focus:outline-none placeholder-gray-400 text-gray-800" />
+                        class="w-full pl-11 pr-4 py-3 rounded-xl text-sm border-0 focus:ring-0 focus:outline-none bg-transparent placeholder-gray-400 text-gray-800 font-medium" />
                 </div>
 
-                <!-- Vertical divider (desktop only) -->
-                <div class="hidden md:block md:col-span-1 text-center text-gray-200 font-light">|</div>
-
-                <!-- Category Dropdown / Search Button -->
-                <div class="md:col-span-2 flex items-center relative">
-                    <span class="absolute left-4 text-gray-400 pointer-events-none">
-                        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                        </svg>
-                    </span>
-                    <select x-model="category" 
-                        class="w-full pl-11 pr-8 py-3 rounded-xl text-sm border-0 focus:ring-0 focus:outline-none text-gray-600 bg-transparent appearance-none">
-                        <option value="">Category</option>
-                        <option value="ENGINEERING">Engineering</option>
-                        <option value="DESIGN">Design</option>
-                        <option value="PRODUCT">Product</option>
-                        <option value="MARKETING">Marketing</option>
-                    </select>
-                    <span class="absolute right-3 text-gray-400 pointer-events-none">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <!-- Category Dropdown -->
+                <div class="md:col-span-2" 
+                     x-data="{ 
+                         open: false, 
+                         dropY: 0, 
+                         dropX: 0, 
+                         dropW: 0,
+                         toggle(el) {
+                             const r = el.getBoundingClientRect();
+                             this.dropY = r.bottom + window.scrollY + 6;
+                             this.dropX = r.left + window.scrollX;
+                             this.dropW = r.width;
+                             this.open = !this.open;
+                         }
+                     }">
+                    <button @click="toggle($el)" type="button" 
+                        class="w-full flex items-center justify-between pl-11 pr-4 py-3 rounded-xl text-sm text-gray-700 font-medium bg-gray-50 border border-gray-200 hover:bg-gray-100/50 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition duration-150 relative">
+                        <span class="absolute left-4 text-gray-400 pointer-events-none">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                            </svg>
+                        </span>
+                        <span x-text="category ? (category.charAt(0).toUpperCase() + category.slice(1).toLowerCase()) : 'Category'">Category</span>
+                        <svg class="h-4 w-4 text-gray-400 transition-transform duration-200" :class="{'rotate-180': open}" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
                         </svg>
-                    </span>
+                    </button>
+
+                    <!-- Fixed-position dropdown panel: escapes all overflow/grid clipping contexts -->
+                    <div 
+                        x-show="open" 
+                        @click.away="open = false"
+                        x-transition:enter="transition ease-out duration-100" 
+                        x-transition:enter-start="transform opacity-0 scale-95" 
+                        x-transition:enter-end="transform opacity-100 scale-100" 
+                        x-transition:leave="transition ease-in duration-75" 
+                        x-transition:leave-start="transform opacity-100 scale-100" 
+                        x-transition:leave-end="transform opacity-0 scale-95"
+                        :style="`position: fixed; top: ${dropY}px; left: ${dropX}px; width: ${dropW}px; z-index: 9999;`"
+                        class="bg-white rounded-xl shadow-xl border border-gray-100 py-1.5"
+                        style="display: none;">
+                        <button type="button" @click="category = ''; open = false" 
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition duration-150 font-medium">All Categories</button>
+                        <button type="button" @click="category = 'ENGINEERING'; open = false" 
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition duration-150 font-medium">Engineering</button>
+                        <button type="button" @click="category = 'DESIGN'; open = false" 
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition duration-150 font-medium">Design</button>
+                        <button type="button" @click="category = 'PRODUCT'; open = false" 
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition duration-150 font-medium">Product</button>
+                        <button type="button" @click="category = 'MARKETING'; open = false" 
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-blue-50 hover:text-blue-600 transition duration-150 font-medium">Marketing</button>
+                    </div>
                 </div>
 
                 <!-- Search Action Button -->
-                <div class="md:col-span-2 px-2 pb-2 md:pb-0">
+                <div class="md:col-span-2">
                     <button class="w-full bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3 px-6 rounded-xl transition shadow-sm">
                         Search
                     </button>
