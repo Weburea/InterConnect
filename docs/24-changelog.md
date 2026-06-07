@@ -88,4 +88,18 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - Named the Pro plan action button "Upgrade to Pro" and styled it with a solid blue configuration.
   - Colored all checklist item icons blue (`text-blue-600`).
 
+---
+
+## [0.5.0] - 2026-06-07
+
+### Added
+- Implemented the production-ready Browse Internships page layout (`frontend/landing/internships.php`).
+- Designed a responsive top search block with fields for Keyword/Role, Location, Category dropdown, and a solid blue "Search" button.
+- Designed a side filter menu panel featuring Remote Preferences (Fully Remote, Hybrid) and Commitment types (Full-time, Part-time).
+- Added an alert subscription card styled with a light blue banner and toggleable "Enable Alerts" button.
+- Populated a 2x2 grid containing 4 mock internship cards (Nexura, Airbnb, WellSpring Care, BrightWave) equipped with categories, titles, tags, and apply hooks.
+- Integrated Alpine.js for client-side search, location, dropdown, checkbox, and radio filter updates in real-time.
+- Compiled all newly created stylesheet classes into the target CSS bundle.
+
+
 
