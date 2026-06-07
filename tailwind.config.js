@@ -20,9 +20,9 @@ module.exports = {
       },
       colors: {
         primary: {
-          DEFAULT: '#ec5b13',
-          light: '#ff8a50',
-          dark: '#b32d00',
+          DEFAULT: '#2563eb',
+          light: '#3b82f6',
+          dark: '#1d4ed8',
         },
       }
     },

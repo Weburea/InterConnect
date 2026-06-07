@@ -73,3 +73,19 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - `footer.php`: Restructured with multi-column legal/resources links and social indicators.
 - Downloaded and saved target design schema (`landing_page_design.png`) locally for QA comparison.
 
+---
+
+## [0.4.0] - 2026-06-07
+
+### Changed
+- Replaced the primary website theme color with a premium blue (`#2563eb`) in `tailwind.config.js`.
+- Cleaned and replaced all orange styling classes with matching blue classes across all components (`hero.php`, `features.php`, `opportunities.php`, `testimonials.php`, `pricing.php`, `cta.php`).
+- Recompiled tailwind CSS styles to output directory, eliminating all residual orange styles.
+- Updated `testimonials.php` layout to support a responsive 3-column grid layout on desktop, adding a new card for **Jonathan Davis** (initials **DJ**) with a custom blue rounded container, and styling other testimonial avatars to blue.
+- Refined `pricing.php` subscription plan:
+  - Expanded feature checkmark lists for Free, Pro, and Premium packages.
+  - Set Free and Premium plan CTA buttons to outline blue styles.
+  - Named the Pro plan action button "Upgrade to Pro" and styled it with a solid blue configuration.
+  - Colored all checklist item icons blue (`text-blue-600`).
+
+

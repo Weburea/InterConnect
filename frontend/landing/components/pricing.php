@@ -33,38 +33,56 @@ declare(strict_types=1);
                         <span class="ml-1 text-sm font-semibold text-gray-500">/month</span>
                     </div>
                     <!-- Features -->
-                    <ul class="space-y-3 border-t border-gray-50 pt-6">
+                    <ul class="space-y-3 border-t border-gray-100 pt-6">
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
                             Apply to up to 5 roles/mo
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
                             Access to basic internship posts
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
                             Standard matching algorithm
                         </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Digital Resume &amp; Profile builder
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Standard application tracking
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Access to public community forums
+                        </li>
                     </ul>
                 </div>
                 <div class="mt-8">
-                    <a href="/register" class="w-full inline-flex justify-center items-center px-4 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 transition-colors shadow-sm text-center">
+                    <a href="/register" class="w-full inline-flex justify-center items-center px-4 py-2.5 border-2 border-blue-600 rounded-lg text-sm font-semibold text-blue-600 bg-white hover:bg-blue-50 transition-colors shadow-sm text-center">
                         Get Started
                     </a>
                 </div>
             </div>
 
             <!-- Pro Plan -->
-            <div class="bg-white rounded-xl p-8 border-2 border-primary shadow-md flex flex-col justify-between relative transform md:-translate-y-2 hover:shadow-lg transition-all">
+            <div class="bg-white rounded-xl p-8 border-2 border-blue-600 shadow-md flex flex-col justify-between relative transform md:-translate-y-2 hover:shadow-lg transition-all">
                 <div class="absolute top-0 right-1/2 transform translate-x-1/2 -translate-y-1/2">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-primary text-white uppercase tracking-wider shadow-sm">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-blue-600 text-white uppercase tracking-wider shadow-sm">
                         Most Popular
                     </span>
                 </div>
@@ -78,36 +96,60 @@ declare(strict_types=1);
                         <span class="ml-1 text-sm font-semibold text-gray-500">/month</span>
                     </div>
                     <!-- Features -->
-                    <ul class="space-y-3 border-t border-gray-50 pt-6">
+                    <ul class="space-y-3 border-t border-gray-100 pt-6">
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
                             Apply to unlimited roles
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
-                            Priority matching algorithm
+                            Access to priority &amp; hidden posts
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Priority AI matching algorithm
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
                             Direct messaging with employers
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
-                            AI resume optimization tools
+                            AI Resume optimization &amp; scoring
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            AI Cover letter generation assistant
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Ultimate real-time application tracker
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Weekly custom path recommendations
                         </li>
                     </ul>
                 </div>
                 <div class="mt-8">
-                    <a href="/register" class="w-full inline-flex justify-center items-center px-4 py-2.5 border border-transparent rounded-lg text-sm font-semibold text-white bg-primary hover:bg-primary-dark transition-colors shadow-sm text-center">
-                        Choose Pro
+                    <a href="/register" class="w-full inline-flex justify-center items-center px-4 py-2.5 border border-transparent rounded-lg text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 transition-colors shadow-sm text-center">
+                        Upgrade to Pro
                     </a>
                 </div>
             </div>
@@ -117,42 +159,72 @@ declare(strict_types=1);
                 <div class="space-y-6">
                     <div>
                         <h3 class="text-lg font-bold text-gray-900">Premium</h3>
-                        <p class="mt-2 text-sm text-gray-500">All-in-one elite career path support</p>
+                        <p class="mt-2 text-sm text-gray-500">All-in-one elite career support</p>
                     </div>
                     <div class="flex items-baseline text-gray-900">
                         <span class="text-4xl font-extrabold tracking-tight">$49</span>
                         <span class="ml-1 text-sm font-semibold text-gray-500">/month</span>
                     </div>
                     <!-- Features -->
-                    <ul class="space-y-3 border-t border-gray-50 pt-6">
+                    <ul class="space-y-3 border-t border-gray-100 pt-6">
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
                             Everything in Pro plan
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
-                            1-on-1 mentorship sessions
+                            1-on-1 mentorship sessions (2/mo)
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
-                            Dedicated recruiter support
+                            Dedicated recruiter guide &amp; review
                         </li>
                         <li class="flex items-center text-sm text-gray-500">
-                            <svg class="h-4 w-4 mr-2 text-primary flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
                             </svg>
-                            Featured candidate profile badge
+                            Verified candidate highlight badge
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            AI Mock Interviews with audio feedback
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Direct fast-track hiring pathways
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Personalized long-term roadmaps
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            Custom verified portfolio showcase
+                        </li>
+                        <li class="flex items-center text-sm text-gray-500">
+                            <svg class="h-4 w-4 mr-2 text-blue-600 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                            24/7 priority customer support
                         </li>
                     </ul>
                 </div>
                 <div class="mt-8">
-                    <a href="/register" class="w-full inline-flex justify-center items-center px-4 py-2.5 border border-gray-300 rounded-lg text-sm font-semibold text-gray-700 bg-white hover:bg-gray-50 transition-colors shadow-sm text-center">
+                    <a href="/register" class="w-full inline-flex justify-center items-center px-4 py-2.5 border-2 border-blue-600 rounded-lg text-sm font-semibold text-blue-600 bg-white hover:bg-blue-50 transition-colors shadow-sm text-center">
                         Choose Premium
                     </a>
                 </div>

@@ -26,7 +26,7 @@ declare(strict_types=1);
                 <div class="flex flex-col space-y-4">
                     <!-- Icon and Tag -->
                     <div class="flex justify-between items-start">
-                        <div class="h-12 w-12 rounded-lg bg-orange-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
+                        <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
                             <img src="/assets/images/homepage_icon_margin.png" alt="UX Designer Icon" class="h-full w-full object-contain">
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-50 text-green-700">
@@ -66,7 +66,7 @@ declare(strict_types=1);
                 <div class="flex flex-col space-y-4">
                     <!-- Icon and Tag -->
                     <div class="flex justify-between items-start">
-                        <div class="h-12 w-12 rounded-lg bg-orange-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
+                        <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
                             <img src="/assets/images/homepage_icon_margin_alt.png" alt="Digital Marketing Icon" class="h-full w-full object-contain">
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-50 text-blue-700">
@@ -106,7 +106,7 @@ declare(strict_types=1);
                 <div class="flex flex-col space-y-4">
                     <!-- Icon and Tag -->
                     <div class="flex justify-between items-start">
-                        <div class="h-12 w-12 rounded-lg bg-orange-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
+                        <div class="h-12 w-12 rounded-lg bg-blue-50 flex items-center justify-center p-2 group-hover:bg-primary/10 transition-colors">
                             <img src="/assets/images/homepage_icon_star.png" alt="Backend Developer Icon" class="h-full w-full object-contain">
                         </div>
                         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-purple-50 text-purple-700">

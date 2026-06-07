@@ -13,7 +13,7 @@ declare(strict_types=1);
             <div class="flex flex-col space-y-6 max-w-2xl">
                 <!-- Badge -->
                 <div class="inline-flex items-center self-start">
-                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-orange-50 text-primary uppercase tracking-wider border border-orange-100">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-50 text-primary uppercase tracking-wider border border-blue-100">
                         Over 10,000+ Students Connected
                     </span>
                 </div>
