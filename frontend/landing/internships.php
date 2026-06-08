@@ -21,6 +21,7 @@ declare(strict_types=1);
     },
     internships: [
         {
+            id: 'software-engineer-intern',
             company: 'Nexura',
             logoBg: 'bg-black text-white',
             logoInitial: 'N',
@@ -32,6 +33,7 @@ declare(strict_types=1);
             commitment: 'Full-time'
         },
         {
+            id: 'product-design-intern',
             company: 'Airbnb',
             logoBg: 'bg-rose-100 text-rose-600',
             logoInitial: 'A',
@@ -43,6 +45,7 @@ declare(strict_types=1);
             commitment: 'Full-time'
         },
         {
+            id: 'senior-product-design-intern',
             company: 'WellSpring Care',
             logoBg: 'bg-emerald-100 text-emerald-600',
             logoInitial: 'W',
@@ -54,6 +57,7 @@ declare(strict_types=1);
             commitment: 'Full-time'
         },
         {
+            id: 'growth-marketing-intern',
             company: 'BrightWave',
             logoBg: 'bg-amber-100 text-amber-700',
             logoInitial: 'B',
@@ -65,6 +69,7 @@ declare(strict_types=1);
             commitment: 'Part-time'
         }
     ],
+
     get filteredInternships() {
         return this.internships.filter(item => {
             if (this.search) {
@@ -334,10 +339,7 @@ declare(strict_types=1);
                                 <!-- Remote Badge -->
                                 <span class="bg-gray-100 text-gray-700 text-[10px] font-bold px-3 py-1.5 rounded-lg tracking-wide uppercase" x-text="item.tag"></span>
                                 
-                                <!-- Apply Action Button -->
-                                <button class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm">
-                                    Apply
-                                </button>
+                                <!-- Apply Action Button -->\n                                <a :href="'<?= url('/internship/') ?>' + item.id" \n                                   class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm inline-block">\n                                    Apply\n                                </a>
                             </div>
 
                         </div>

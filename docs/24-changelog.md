@@ -128,3 +128,20 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - **Fix**: Switched the dropdown panel to `position: fixed` using a `getBoundingClientRect()`-based Alpine.js `toggle()` method to compute the correct viewport-relative coordinates on each open. This escapes all overflow and stacking-context boundaries entirely.
   - Also added `overflow: visible` inline to the search bar wrapper as a secondary safeguard.
 
+## [0.6.0] - 2026-06-08
+
+### Added
+- **Internship Detail Page** (`frontend/landing/internship-detail.php`): Full detail view built from the Stitch reference design:
+  - Breadcrumb trail (Internships › Category › Sub-category)
+  - Job title, company, location, work-mode pill, and tag badges (REMOTE / FULL-TIME / INTERNSHIP)
+  - Role Overview with multi-paragraph body text
+  - Key Responsibilities block (blue checkmark list inside a gray-tinted card)
+  - "What We're Looking For" 2×2 grid of requirement cards with SVG icons
+  - Program Benefits list + Application Window side-by-side section
+  - Sticky right sidebar: salary range, Apply Now CTA, Save for Later button, Quick Stats (Applicants / Posted / Level), Share Role icons (copy link, email, native share)
+- **Route**: `GET /internship/{slug}` → `InternshipController::show()`.
+- **Controller**: `InternshipController::show(array $params)` with mock datasets for `senior-product-design-intern` and `software-engineer-intern`.
+
+### Changed
+- Updated internship card Apply button on `/internships` listing from a static `<button>` to an Alpine.js-bound `<a>` linking to `/internship/{slug}`.
+- Added `id` (slug) field to all four mock internship objects in the Alpine.js data array.
