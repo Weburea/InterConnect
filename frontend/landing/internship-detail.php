@@ -88,22 +88,15 @@ function tagBadgeClass(string $tag): string
 
                 <!-- ── Header ─────────────────────────────────── -->
                 <header>
-                    <!-- Tag pills -->
-                    <div class="flex flex-wrap gap-2 mb-4">
-                        <?php foreach ($i['tags'] as $tag): ?>
-                            <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide <?= tagBadgeClass($tag) ?>">
-                                <?= htmlspecialchars($tag) ?>
-                            </span>
-                        <?php endforeach; ?>
-                    </div>
-
                     <!-- Job title -->
                     <h1 class="text-3xl sm:text-4xl font-bold text-gray-900 tracking-tight leading-tight mb-4">
                         <?= htmlspecialchars($i['title']) ?>
                     </h1>
 
-                    <!-- Company + location row -->
-                    <div class="flex flex-wrap items-center gap-3">
+                    <!-- Company row + tags on the same line (matching design) -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+
+                        <!-- Left: company logo, name, location -->
                         <div class="flex items-center space-x-2">
                             <div class="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm flex-shrink-0">
                                 <?= htmlspecialchars(substr($i['company'], 0, 1)) ?>
@@ -114,10 +107,22 @@ function tagBadgeClass(string $tag): string
                             <span class="text-gray-300">&bull;</span>
                             <span class="text-blue-600 font-semibold text-sm"><?= htmlspecialchars($i['location']) ?></span>
                         </div>
-                        <div class="flex items-center space-x-1 text-sm text-gray-500">
-                            <svg class="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                            <span><?= htmlspecialchars($i['location']) ?> (<?= htmlspecialchars($i['work_mode']) ?>)</span>
+
+                        <!-- Right: tag pills (REMOTE, FULL-TIME, INTERNSHIP) -->
+                        <div class="flex flex-wrap gap-2">
+                            <?php foreach ($i['tags'] as $tag): ?>
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide <?= tagBadgeClass($tag) ?>">
+                                    <?= htmlspecialchars($tag) ?>
+                                </span>
+                            <?php endforeach; ?>
                         </div>
+
+                    </div>
+
+                    <!-- Location + work mode sub-row -->
+                    <div class="flex items-center space-x-1 text-sm text-gray-500">
+                        <svg class="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        <span><?= htmlspecialchars($i['location']) ?> (<?= htmlspecialchars($i['work_mode']) ?>)</span>
                     </div>
                 </header>
 
@@ -210,13 +215,13 @@ function tagBadgeClass(string $tag): string
                     <!-- Salary + CTA card -->
                     <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
 
-                        <!-- Salary -->
+                        <!-- Salary: single amount -->
                         <div class="mb-6">
                             <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
                                 <?= htmlspecialchars($i['salary_label']) ?>
                             </p>
                             <p class="text-3xl font-bold text-gray-900">
-                                <?= htmlspecialchars($i['salary_min']) ?>&nbsp;&ndash;<br><?= htmlspecialchars($i['salary_max']) ?>
+                                <?= htmlspecialchars($i['salary']) ?>
                             </p>
                         </div>
 
