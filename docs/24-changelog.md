@@ -164,3 +164,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Changed
 - **Share Tooltips**: Replaced the default, unstyled browser `title` attributes on the "Share Role" buttons (Copy Link, Email, Native Share) with professionally designed, custom CSS tooltips using Tailwind's `group-hover` and absolute positioning. Refined the tooltip design to use a light theme (`bg-white text-gray-700`) with fully rounded corners (`rounded-full`) and subtle shadows to ensure it looks highly professional and distinct from the dark/square native tooltips.
+
+## [0.6.4] - 2026-06-08 — Tooltip Interaction Fix
+
+### Fixed
+- **Tooltip Visibility**: The custom Tailwind `group-hover` tooltips were failing to display because those specific utility classes were likely pruned from the compiled `style.css` during the build process since they were never previously used.
+- **Dynamic Interaction**: Re-implemented the tooltips using Alpine.js (`x-data`, `@mouseenter`, `@mouseleave`, `x-show`) to guarantee visibility without relying on uncompiled CSS pseudo-classes. Additionally, added dynamic text feedback so the tooltip instantly switches to read "Copied!" when the user clicks the "Copy link" button.
