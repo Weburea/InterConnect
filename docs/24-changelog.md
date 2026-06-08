@@ -163,4 +163,4 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ## [0.6.3] - 2026-06-08 — UI Tooltip Fix
 
 ### Changed
-- **Share Tooltips**: Replaced the default, unstyled browser `title` attributes on the "Share Role" buttons (Copy Link, Email, Native Share) with professionally designed, custom CSS tooltips using Tailwind's `group-hover` and absolute positioning. This eliminates the sharp corners and black background of native tooltips, providing a polished and consistent look.
+- **Share Tooltips**: Replaced the default, unstyled browser `title` attributes on the "Share Role" buttons (Copy Link, Email, Native Share) with professionally designed, custom CSS tooltips using Tailwind's `group-hover` and absolute positioning. Refined the tooltip design to use a light theme (`bg-white text-gray-700`) with fully rounded corners (`rounded-full`) and subtle shadows to ensure it looks highly professional and distinct from the dark/square native tooltips.
