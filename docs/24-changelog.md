@@ -170,3 +170,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Fixed
 - **Tooltip Visibility**: The custom Tailwind `group-hover` tooltips were failing to display because those specific utility classes were likely pruned from the compiled `style.css` during the build process since they were never previously used.
 - **Dynamic Interaction**: Re-implemented the tooltips using Alpine.js (`x-data`, `@mouseenter`, `@mouseleave`, `x-show`) to guarantee visibility without relying on uncompiled CSS pseudo-classes. Additionally, added dynamic text feedback so the tooltip instantly switches to read "Copied!" when the user clicks the "Copy link" button.
+
+## [0.6.5] - 2026-06-08 — Tooltip Typography Fix
+
+### Fixed
+- **Tooltip Text Wrapping**: Fixed an issue where the tooltip text (e.g., "Copy link") was wrapping onto multiple lines inside the circular boundary, creating an awkward shape. Added `whitespace-nowrap` to force single-line rendering.
+- **Tooltip Alignment**: Added `left-1/2 -translate-x-1/2` to perfectly center the tooltips horizontally above their respective icons instead of being left-aligned by default.
