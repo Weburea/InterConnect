@@ -339,7 +339,11 @@ declare(strict_types=1);
                                 <!-- Remote Badge -->
                                 <span class="bg-gray-100 text-gray-700 text-[10px] font-bold px-3 py-1.5 rounded-lg tracking-wide uppercase" x-text="item.tag"></span>
                                 
-                                <!-- Apply Action Button -->\n                                <a :href="'<?= url('/internship/') ?>' + item.id" \n                                   class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm inline-block">\n                                    Apply\n                                </a>
+                                <!-- Apply Action Button -->
+                                <a :href="'<?= url('/internship/') ?>' + item.id"
+                                   class="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm">
+                                    Apply
+                                </a>
                             </div>
 
                         </div>

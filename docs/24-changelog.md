@@ -145,3 +145,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Changed
 - Updated internship card Apply button on `/internships` listing from a static `<button>` to an Alpine.js-bound `<a>` linking to `/internship/{slug}`.
 - Added `id` (slug) field to all four mock internship objects in the Alpine.js data array.
+
+## [0.6.1] - 2026-06-08 — Hotfix
+
+### Fixed
+- **Internship detail page broken layout**: `lg:col-span-8` and `lg:col-span-4` are not present in the compiled `style.css`. Switched to `lg:col-span-9` (content) + `lg:col-span-3` (sidebar), which ARE confirmed in the compiled Tailwind output. Sidebar now renders correctly beside the main content column.
+- **Sticky sidebar `top-24` missing**: `top-24` is not in compiled CSS. Replaced with `style="top: 5.5rem;"` inline to ensure sticky positioning works without Tailwind purge issues.
+- **Apply button showing literal `\n` characters**: Previous edit escaped newlines as `\n` string literals inside a JSON `ReplacementContent` field, which wrote raw backslash-n characters into the PHP file. The template string was rewritten as proper multiline HTML, resolving the rendered `\n Apply\n` display bug.
