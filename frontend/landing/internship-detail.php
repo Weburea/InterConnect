@@ -269,7 +269,7 @@ function tagBadgeClass(string $tag): string
                                     class="relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                                 <!-- Tooltip -->
-                                <span x-show="hoverCopy" style="display: none;" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50" x-text="copied ? 'Copied!' : 'Copy link'"></span>
+                                <span x-show="hoverCopy" style="display: none;" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50" x-text="copied ? 'Copied!' : 'Copy link'"></span>
                             </button>
 
                             <!-- Email -->
@@ -279,7 +279,7 @@ function tagBadgeClass(string $tag): string
                                class="relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                 <!-- Tooltip -->
-                                <span x-show="hoverEmail" style="display: none;" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50">Share via email</span>
+                                <span x-show="hoverEmail" style="display: none;" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50">Share via email</span>
                             </a>
 
                             <!-- Native share -->
@@ -290,7 +290,7 @@ function tagBadgeClass(string $tag): string
                                     class="relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                                 <!-- Tooltip -->
-                                <span x-show="hoverShare" style="display: none;" class="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50">Share</span>
+                                <span x-show="hoverShare" style="display: none;" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50">Share</span>
                             </button>
 
                         </div>

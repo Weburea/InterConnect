@@ -176,3 +176,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Fixed
 - **Tooltip Text Wrapping**: Fixed an issue where the tooltip text (e.g., "Copy link") was wrapping onto multiple lines inside the circular boundary, creating an awkward shape. Added `whitespace-nowrap` to force single-line rendering.
 - **Tooltip Alignment**: Added `left-1/2 -translate-x-1/2` to perfectly center the tooltips horizontally above their respective icons instead of being left-aligned by default.
+
+## [0.6.6] - 2026-06-08 — Tooltip Positioning Fix
+
+### Fixed
+- **Tooltip Clustering**: Moved the tooltip position from the top (`bottom-full mb-2`) to the bottom (`top-full mt-2`) of the icons. This prevents the tooltips from overlapping and visually cluttering the 'Share Role' section's surrounding components when activated.
