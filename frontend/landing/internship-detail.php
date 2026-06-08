@@ -97,15 +97,17 @@ function tagBadgeClass(string $tag): string
                     <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
 
                         <!-- Left: company logo, name, location -->
-                        <div class="flex items-center space-x-2">
-                            <div class="h-7 w-7 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-sm flex-shrink-0">
+                        <div class="flex items-center space-x-3">
+                            <div class="h-12 w-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
                                 <?= htmlspecialchars(substr($i['company'], 0, 1)) ?>
                             </div>
-                            <a href="<?= htmlspecialchars($i['company_url']) ?>" class="text-blue-600 font-semibold text-sm hover:underline">
-                                <?= htmlspecialchars($i['company']) ?>
-                            </a>
-                            <span class="text-gray-300">&bull;</span>
-                            <span class="text-blue-600 font-semibold text-sm"><?= htmlspecialchars($i['location']) ?></span>
+                            <div class="flex items-center space-x-2">
+                                <a href="<?= htmlspecialchars($i['company_url']) ?>" class="text-blue-600 font-bold text-base hover:underline">
+                                    <?= htmlspecialchars($i['company']) ?>
+                                </a>
+                                <span class="text-gray-300">&bull;</span>
+                                <span class="text-blue-600 font-bold text-base"><?= htmlspecialchars($i['location']) ?></span>
+                            </div>
                         </div>
 
                         <!-- Right: tag pills (REMOTE, FULL-TIME, INTERNSHIP) -->
@@ -119,11 +121,6 @@ function tagBadgeClass(string $tag): string
 
                     </div>
 
-                    <!-- Location + work mode sub-row -->
-                    <div class="flex items-center space-x-1 text-sm text-gray-500">
-                        <svg class="h-4 w-4 text-gray-400 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                        <span><?= htmlspecialchars($i['location']) ?> (<?= htmlspecialchars($i['work_mode']) ?>)</span>
-                    </div>
                 </header>
 
                 <!-- ── Role Overview ──────────────────────────── -->
@@ -260,8 +257,8 @@ function tagBadgeClass(string $tag): string
                     </div>
 
                     <!-- Share Role card -->
-                    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm">
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-4">Share Role</p>
+                    <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex items-center justify-between">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0">Share Role</p>
                         <div class="flex items-center space-x-3">
 
                             <!-- Copy link -->

@@ -152,3 +152,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Internship detail page broken layout**: `lg:col-span-8` and `lg:col-span-4` are not present in the compiled `style.css`. Switched to `lg:col-span-9` (content) + `lg:col-span-3` (sidebar), which ARE confirmed in the compiled Tailwind output. Sidebar now renders correctly beside the main content column.
 - **Sticky sidebar `top-24` missing**: `top-24` is not in compiled CSS. Replaced with `style="top: 5.5rem;"` inline to ensure sticky positioning works without Tailwind purge issues.
 - **Apply button showing literal `\n` characters**: Previous edit escaped newlines as `\n` string literals inside a JSON `ReplacementContent` field, which wrote raw backslash-n characters into the PHP file. The template string was rewritten as proper multiline HTML, resolving the rendered `\n Apply\n` display bug.
+
+## [0.6.2] - 2026-06-08 — UI Polish
+
+### Changed
+- **Company Logo**: Increased the size and prominence of the company initials logo in the Internship detail page header (`h-12 w-12 text-xl` from `h-7 w-7 text-sm`).
+- **Location Redundancy**: Removed the redundant secondary location and work mode sub-row (`Lagos, NG (Hybrid)`) under the company name, as the tags section already accommodates these details.
+- **Share Role Section**: Aligned the "Share Role" label horizontally with its social icon buttons using a flex row with `justify-between` to remove unnecessary vertical spacing and better match the design reference.
