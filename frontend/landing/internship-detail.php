@@ -258,39 +258,46 @@ function tagBadgeClass(string $tag): string
 
                     <!-- Share Role card -->
                     <div class="bg-white border border-gray-200 rounded-2xl p-6 shadow-sm flex items-center justify-between">
-                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-0">Share Role</p>
-                        <div class="flex items-center space-x-3" x-data="{ copied: false, hoverCopy: false, hoverEmail: false, hoverShare: false }">
+                        <p class="text-xs font-bold text-gray-400 uppercase tracking-wider" style="margin-bottom:0;">Share Role</p>
+                        <div class="flex items-center space-x-3" x-data="{ copied: false, tip: '' }">
 
                             <!-- Copy link -->
                             <button id="share-copy-btn"
-                                    @mouseenter="hoverCopy = true"
-                                    @mouseleave="hoverCopy = false; copied = false"
-                                    @click="navigator.clipboard.writeText(window.location.href); copied = true; $el.classList.add('bg-blue-50','border-blue-300'); setTimeout(()=>$el.classList.remove('bg-blue-50','border-blue-300'),1500)"
-                                    class="relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                                    @mouseenter="tip = 'copy'"
+                                    @mouseleave="tip = ''; copied = false"
+                                    @click="navigator.clipboard.writeText(window.location.href); copied = true"
+                                    style="position:relative;"
+                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
-                                <!-- Tooltip -->
-                                <span x-show="hoverCopy" style="display: none;" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50" x-text="copied ? 'Copied!' : 'Copy link'"></span>
+                                <span x-show="tip === 'copy'"
+                                      x-transition
+                                      style="display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:8px; white-space:nowrap; background:#fff; border:1px solid #e5e7eb; color:#374151; font-size:10px; font-weight:700; padding:4px 12px; border-radius:9999px; box-shadow:0 2px 8px rgba(0,0,0,.08); z-index:50;"
+                                      x-text="copied ? 'Copied!' : 'Copy link'"></span>
                             </button>
 
                             <!-- Email -->
-                            <a href="mailto:?subject=<?= rawurlencode($i['title'] . ' at ' . $i['company']) ?>&body=<?= rawurlencode('Check out this internship: ') ?>"
-                               @mouseenter="hoverEmail = true"
-                               @mouseleave="hoverEmail = false"
-                               class="relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                            <a href="mailto:?subject=<?= rawurlencode($i['title'] . ' at ' . $i['company']) ?>&amp;body=<?= rawurlencode('Check out this internship: ') ?>"
+                               @mouseenter="tip = 'email'"
+                               @mouseleave="tip = ''"
+                               style="position:relative;"
+                               class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
-                                <!-- Tooltip -->
-                                <span x-show="hoverEmail" style="display: none;" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50">Share via email</span>
+                                <span x-show="tip === 'email'"
+                                      x-transition
+                                      style="display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:8px; white-space:nowrap; background:#fff; border:1px solid #e5e7eb; color:#374151; font-size:10px; font-weight:700; padding:4px 12px; border-radius:9999px; box-shadow:0 2px 8px rgba(0,0,0,.08); z-index:50;">Email</span>
                             </a>
 
                             <!-- Native share -->
                             <button id="share-native-btn"
-                                    @mouseenter="hoverShare = true"
-                                    @mouseleave="hoverShare = false"
+                                    @mouseenter="tip = 'share'"
+                                    @mouseleave="tip = ''"
                                     @click="if(navigator.share){navigator.share({title:document.title,url:window.location.href})}"
-                                    class="relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                                    style="position:relative;"
+                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
-                                <!-- Tooltip -->
-                                <span x-show="hoverShare" style="display: none;" class="absolute top-full left-1/2 -translate-x-1/2 mt-2 w-max whitespace-nowrap bg-white border border-gray-200 text-gray-700 text-[10px] font-bold py-1.5 px-3 rounded-full shadow-md z-50">Share</span>
+                                <span x-show="tip === 'share'"
+                                      x-transition
+                                      style="display:none; position:absolute; top:100%; left:50%; transform:translateX(-50%); margin-top:8px; white-space:nowrap; background:#fff; border:1px solid #e5e7eb; color:#374151; font-size:10px; font-weight:700; padding:4px 12px; border-radius:9999px; box-shadow:0 2px 8px rgba(0,0,0,.08); z-index:50;">Share</span>
                             </button>
 
                         </div>
