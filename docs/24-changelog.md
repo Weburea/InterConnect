@@ -159,3 +159,8 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Company Logo**: Increased the size and prominence of the company initials logo in the Internship detail page header (`h-12 w-12 text-xl` from `h-7 w-7 text-sm`).
 - **Location Redundancy**: Removed the redundant secondary location and work mode sub-row (`Lagos, NG (Hybrid)`) under the company name, as the tags section already accommodates these details.
 - **Share Role Section**: Aligned the "Share Role" label horizontally with its social icon buttons using a flex row with `justify-between` to remove unnecessary vertical spacing and better match the design reference.
+
+## [0.6.3] - 2026-06-08 — UI Tooltip Fix
+
+### Changed
+- **Share Tooltips**: Replaced the default, unstyled browser `title` attributes on the "Share Role" buttons (Copy Link, Email, Native Share) with professionally designed, custom CSS tooltips using Tailwind's `group-hover` and absolute positioning. This eliminates the sharp corners and black background of native tooltips, providing a polished and consistent look.

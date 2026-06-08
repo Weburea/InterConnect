@@ -263,25 +263,28 @@ function tagBadgeClass(string $tag): string
 
                             <!-- Copy link -->
                             <button id="share-copy-btn"
-                                    title="Copy link"
                                     onclick="navigator.clipboard.writeText(window.location.href); this.classList.add('bg-blue-50','border-blue-300'); setTimeout(()=>this.classList.remove('bg-blue-50','border-blue-300'),1500)"
-                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                                    class="group relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+                                <!-- Tooltip -->
+                                <span class="absolute bottom-full mb-2 hidden group-hover:block w-max bg-gray-800 text-white text-[10px] font-semibold py-1.5 px-3 rounded-lg shadow-sm">Copy link</span>
                             </button>
 
                             <!-- Email -->
                             <a href="mailto:?subject=<?= rawurlencode($i['title'] . ' at ' . $i['company']) ?>&body=<?= rawurlencode('Check out this internship: ') ?>"
-                               title="Share via email"
-                               class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                               class="group relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                                <!-- Tooltip -->
+                                <span class="absolute bottom-full mb-2 hidden group-hover:block w-max bg-gray-800 text-white text-[10px] font-semibold py-1.5 px-3 rounded-lg shadow-sm">Share via email</span>
                             </a>
 
                             <!-- Native share -->
                             <button id="share-native-btn"
-                                    title="Share"
                                     onclick="if(navigator.share){navigator.share({title:document.title,url:window.location.href})}"
-                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                                    class="group relative h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+                                <!-- Tooltip -->
+                                <span class="absolute bottom-full mb-2 hidden group-hover:block w-max bg-gray-800 text-white text-[10px] font-semibold py-1.5 px-3 rounded-lg shadow-sm">Share</span>
                             </button>
 
                         </div>
