@@ -80,7 +80,7 @@ declare(strict_types=1);
         <div class="absolute inset-0 bg-gradient-to-br from-[#1E234B] to-[#12142B] z-0"></div>
         
         <!-- Plant image backdrop blended -->
-        <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-[0.35] z-0" style="background-image: url('<?= asset('assets/images/plant.png') ?>');"></div>
+        <div class="absolute inset-0 bg-cover bg-bottom mix-blend-overlay opacity-[0.35] z-0" style="background-image: url('<?= asset('assets/images/plant.png') ?>');"></div>
         
         <!-- Subtle pattern overlay -->
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay z-0"></div>
