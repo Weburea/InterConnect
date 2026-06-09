@@ -27,7 +27,7 @@ declare(strict_types=1);
                 </p>
                 <!-- Buttons -->
                 <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 w-full sm:w-auto">
-                    <a href="/register" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-primary hover:bg-primary-dark transition duration-150 ease-in-out shadow-md text-center">
+                    <a href="/register" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-primary hover:bg-primary-hover transition duration-150 ease-in-out shadow-md text-center">
                         Join as Student
                     </a>
                     <a href="/register" class="inline-flex justify-center items-center px-6 py-3 border border-gray-600 hover:border-gray-500 text-base font-semibold rounded-lg text-gray-200 hover:text-white bg-transparent hover:bg-gray-800 transition duration-150 ease-in-out text-center">

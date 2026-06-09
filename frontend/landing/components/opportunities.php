@@ -52,7 +52,7 @@ declare(strict_types=1);
                         </svg>
                         Remote / Lagos
                     </span>
-                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-hover transition-colors inline-flex items-center gap-1">
                         Apply Now
                         <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -92,7 +92,7 @@ declare(strict_types=1);
                         </svg>
                         Hybrid / Abuja
                     </span>
-                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-hover transition-colors inline-flex items-center gap-1">
                         Apply Now
                         <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -132,7 +132,7 @@ declare(strict_types=1);
                         </svg>
                         Remote / Nigeria
                     </span>
-                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-dark transition-colors inline-flex items-center gap-1">
+                    <a href="<?= url('/login') ?>" class="text-sm font-semibold text-primary hover:text-primary-hover transition-colors inline-flex items-center gap-1">
                         Apply Now
                         <svg class="h-4 w-4 transform group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
@@ -144,7 +144,7 @@ declare(strict_types=1);
         
         <!-- View All Link -->
         <div class="mt-12 text-center">
-            <a href="<?= url('/internships') ?>" class="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-dark transition-colors">
+            <a href="<?= url('/internships') ?>" class="inline-flex items-center gap-2 font-semibold text-primary hover:text-primary-hover transition-colors">
                 View All Opportunities
                 <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3" />
