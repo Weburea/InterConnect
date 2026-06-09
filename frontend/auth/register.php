@@ -8,14 +8,14 @@ declare(strict_types=1);
 ?>
 <section id="register-page" class="flex w-full h-screen overflow-hidden font-sans bg-white">
     <!-- Left Section: Form -->
-    <div class="w-full md:w-1/2 flex flex-col p-8 lg:p-12">
+    <div class="w-full md:w-1/2 flex flex-col p-8 lg:p-12 overflow-y-auto">
         <!-- Logo -->
         <a href="<?= url('/') ?>" class="flex-shrink-0 flex items-center">
             <span class="text-[24px] font-bold text-[#191C1D]">Intern<span class="text-primary">Connect</span></span>
         </a>
 
         <!-- Form Container -->
-        <div class="w-full max-w-[460px] mx-auto my-auto">
+        <div class="w-full max-w-[460px] mx-auto my-auto py-8">
             <h1 class="text-[40px] lg:text-[44px] leading-[48px] font-bold text-[#191C1D] mb-3 tracking-tight whitespace-nowrap">Secure your future.</h1>
             <p class="text-[14px] leading-[22px] text-[#464555] mb-6">
                 Join InterConnect to track your applications and discover the most exclusive internship opportunities curated for you.
@@ -75,17 +75,62 @@ declare(strict_types=1);
     </div>
 
     <!-- Right Section: Presentation (Plant Image) -->
-    <div class="hidden md:flex w-1/2 bg-[#1A1C3C] flex-col relative items-center justify-center p-12 overflow-hidden">
+    <div class="hidden md:flex w-1/2 bg-[#1A1C3C] text-white flex-col relative items-center justify-center p-12 overflow-hidden">
         <!-- Background gradient -->
         <div class="absolute inset-0 bg-gradient-to-br from-[#1E234B] to-[#12142B] z-0"></div>
         
         <!-- Plant image backdrop blended -->
-        <div class="absolute inset-0 bg-contain bg-bottom bg-no-repeat opacity-[0.25] mix-blend-overlay z-0" style="background-image: url('<?= asset('assets/images/plant.png') ?>');"></div>
+        <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-[0.35] z-0" style="background-image: url('<?= asset('assets/images/plant.png') ?>');"></div>
         
         <!-- Subtle pattern overlay -->
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay z-0"></div>
         
         <!-- Large abstract geometry in background -->
         <div class="absolute bottom-[-10%] right-[-10%] w-3/4 h-3/4 border-[40px] border-white/5 rounded-tl-[80px] z-0"></div>
+
+        <!-- Content -->
+        <div class="relative z-10 w-full max-w-[500px]">
+            <div class="inline-flex items-center gap-2 border border-white/20 rounded-full px-4 py-1.5 mb-6 bg-white/5 backdrop-blur-sm">
+                <svg class="w-4 h-4 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span class="text-[12px] font-semibold tracking-wider text-white/90 uppercase">Premium Curator Access</span>
+            </div>
+
+            <h2 class="text-[40px] lg:text-[48px] leading-[44px] lg:leading-[50px] font-bold mb-4 tracking-tight text-white">
+                Where academic<br>
+                rigor meets<br>
+                industrial <span class="font-serif italic text-white/90 font-light">excellence.</span>
+            </h2>
+
+            <p class="text-[16px] lg:text-[18px] leading-[26px] lg:leading-[28px] text-white/70 mb-12 max-w-md">
+                Our curated network connects top-tier applicant with internships at Fortune 500 companies and visionary startups.
+            </p>
+
+            <!-- Cards -->
+            <div class="flex gap-4">
+                <!-- Card 1 -->
+                <div class="bg-[#242A4D]/80 border border-white/10 backdrop-blur-md rounded-xl p-4 flex-1 hover:bg-[#2A305A]/90 transition-all cursor-pointer">
+                    <div class="mb-3">
+                        <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <div class="text-[10px] font-bold text-white/60 tracking-widest uppercase mb-1">New Role</div>
+                    <div class="font-semibold text-white text-[15px]">UX Researcher</div>
+                </div>
+                
+                <!-- Card 2 -->
+                <div class="bg-[#242A4D]/80 border border-white/10 backdrop-blur-md rounded-xl p-4 flex-1 hover:bg-[#2A305A]/90 transition-all cursor-pointer">
+                    <div class="mb-3">
+                        <svg class="w-5 h-5 text-white/80" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+                        </svg>
+                    </div>
+                    <div class="text-[10px] font-bold text-white/60 tracking-widest uppercase mb-1">High Match</div>
+                    <div class="font-semibold text-white text-[15px]">Data Science</div>
+                </div>
+            </div>
+        </div>
     </div>
 </section>

@@ -8,7 +8,7 @@ declare(strict_types=1);
 ?>
 <section id="login-page" class="flex w-full h-screen overflow-hidden font-sans bg-white">
     <!-- Left Section: Form -->
-    <div class="w-full md:w-1/2 flex flex-col p-8 lg:p-12">
+    <div class="w-full md:w-1/2 flex flex-col p-8 lg:p-12 overflow-y-auto">
         <!-- Logo -->
         <a href="<?= url('/') ?>" class="flex-shrink-0 flex items-center">
             <span class="text-[24px] font-bold text-[#191C1D]">Intern<span class="text-primary">Connect</span></span>
@@ -72,7 +72,7 @@ declare(strict_types=1);
         
         <!-- Subtle background styling based on image -->
         <div class="absolute inset-0 bg-gradient-to-br from-[#1E234B] to-[#12142B] z-0"></div>
-        <div class="absolute inset-0 bg-contain bg-bottom bg-no-repeat opacity-[0.25] mix-blend-overlay z-0" style="background-image: url('<?= asset('assets/images/plant.png') ?>');"></div>
+        <div class="absolute inset-0 bg-cover bg-center mix-blend-overlay opacity-[0.35] z-0" style="background-image: url('<?= asset('assets/images/plant.png') ?>');"></div>
         <div class="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-5 mix-blend-overlay z-0"></div>
         
         <!-- Large abstract geometry in background -->
