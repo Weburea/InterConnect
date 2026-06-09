@@ -181,13 +181,3 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Fixed
 - **Tooltip Clustering**: Moved the tooltip position from the top (`bottom-full mb-2`) to the bottom (`top-full mt-2`) of the icons. This prevents the tooltips from overlapping and visually cluttering the 'Share Role' section's surrounding components when activated.
-
-## [0.6.7] - 2026-06-08 — Tooltip CSS Rendering Fix
-
-### Fixed
-- **Tooltip Rendering Issue**: Replaced all Tailwind utility classes on the Share Role tooltips with raw inline CSS styles. This fixes a critical rendering bug where the compiled Tailwind stylesheet had pruned the unused utility classes (like `whitespace-nowrap`, `left-1/2`, `rounded-full`), causing the tooltips to appear as broken, malformed text blobs without proper boundaries or positioning.
-
-## [0.6.8] - 2026-06-09 — Routing Fix
-
-### Added
-- **Root `.htaccess`**: Added an `.htaccess` file to the root directory to automatically route traffic from `http://localhost/InterConnect/` directly to the `/public` directory. This resolves the issue where navigating to the root URL displayed an index directory listing instead of serving the web application.

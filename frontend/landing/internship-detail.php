@@ -93,27 +93,27 @@ function tagBadgeClass(string $tag): string
                         <?= htmlspecialchars($i['title']) ?>
                     </h1>
 
-                    <!-- Company row + tags on the same line (matching design) -->
-                    <div class="flex flex-wrap items-center justify-between gap-3 mb-2">
+                    <!-- Company row + tags -->
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
 
                         <!-- Left: company logo, name, location -->
                         <div class="flex items-center space-x-3">
                             <div class="h-12 w-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-bold text-xl flex-shrink-0">
                                 <?= htmlspecialchars(substr($i['company'], 0, 1)) ?>
                             </div>
-                            <div class="flex items-center space-x-2">
-                                <a href="<?= htmlspecialchars($i['company_url']) ?>" class="text-blue-600 font-bold text-base hover:underline">
+                            <div class="flex flex-wrap items-center gap-x-2 text-base">
+                                <a href="<?= htmlspecialchars($i['company_url']) ?>" class="text-blue-600 font-bold hover:underline whitespace-nowrap">
                                     <?= htmlspecialchars($i['company']) ?>
                                 </a>
-                                <span class="text-gray-300">&bull;</span>
-                                <span class="text-blue-600 font-bold text-base"><?= htmlspecialchars($i['location']) ?></span>
+                                <span class="text-gray-300 hidden sm:inline">&bull;</span>
+                                <span class="text-blue-600 font-bold whitespace-nowrap"><?= htmlspecialchars($i['location']) ?></span>
                             </div>
                         </div>
 
                         <!-- Right: tag pills (REMOTE, FULL-TIME, INTERNSHIP) -->
                         <div class="flex flex-wrap gap-2">
                             <?php foreach ($i['tags'] as $tag): ?>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold tracking-wide <?= tagBadgeClass($tag) ?>">
+                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide <?= tagBadgeClass($tag) ?>">
                                     <?= htmlspecialchars($tag) ?>
                                 </span>
                             <?php endforeach; ?>
