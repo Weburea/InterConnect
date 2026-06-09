@@ -39,7 +39,7 @@ declare(strict_types=1);
                 </div>
                 <!-- Author Info -->
                 <div class="mt-6 flex items-center space-x-3">
-                    <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
+                    <div class="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center font-bold text-sm">
                         AY
                     </div>
                     <div>
@@ -67,7 +67,7 @@ declare(strict_types=1);
                 </div>
                 <!-- Author Info -->
                 <div class="mt-6 flex items-center space-x-3">
-                    <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
+                    <div class="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center font-bold text-sm">
                         TB
                     </div>
                     <div>
@@ -95,7 +95,7 @@ declare(strict_types=1);
                 </div>
                 <!-- Author Info -->
                 <div class="mt-6 flex items-center space-x-3">
-                    <div class="h-10 w-10 rounded-full bg-indigo-100 text-indigo-600 flex items-center justify-center font-bold text-sm">
+                    <div class="h-10 w-10 rounded-full bg-primary-light text-primary flex items-center justify-center font-bold text-sm">
                         DJ
                     </div>
                     <div>

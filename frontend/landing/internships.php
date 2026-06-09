@@ -119,7 +119,7 @@ declare(strict_types=1);
             <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
                 
                 <!-- Keyword search -->
-                <div class="md:col-span-5 relative flex items-center border border-gray-200 rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 transition duration-150">
+                <div class="md:col-span-5 relative flex items-center border border-gray-200 rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-primary-hover focus-within:ring-2 focus-within:ring-primary-light transition duration-150">
                     <span class="absolute left-4 text-gray-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -130,7 +130,7 @@ declare(strict_types=1);
                 </div>
 
                 <!-- Location Search -->
-                <div class="md:col-span-3 relative flex items-center border border-gray-200 rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-indigo-500 focus-within:ring-2 focus-within:ring-indigo-100 transition duration-150">
+                <div class="md:col-span-3 relative flex items-center border border-gray-200 rounded-xl bg-gray-50 focus-within:bg-white focus-within:border-primary-hover focus-within:ring-2 focus-within:ring-primary-light transition duration-150">
                     <span class="absolute left-4 text-gray-400">
                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
@@ -157,7 +157,7 @@ declare(strict_types=1);
                          }
                      }">
                     <button @click="toggle($el)" type="button" 
-                        class="w-full flex items-center justify-between pl-11 pr-4 py-3 rounded-xl text-sm text-gray-700 font-medium bg-gray-50 border border-gray-200 hover:bg-gray-100/50 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 transition duration-150 relative">
+                        class="w-full flex items-center justify-between pl-11 pr-4 py-3 rounded-xl text-sm text-gray-700 font-medium bg-gray-50 border border-gray-200 hover:bg-gray-100/50 focus:outline-none focus:border-primary-hover focus:ring-2 focus:ring-primary-light transition duration-150 relative">
                         <span class="absolute left-4 text-gray-400 pointer-events-none">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -183,21 +183,21 @@ declare(strict_types=1);
                         class="bg-white rounded-xl shadow-xl border border-gray-100 py-1.5"
                         style="display: none;">
                         <button type="button" @click="category = ''; open = false" 
-                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-150 font-medium">All Categories</button>
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition duration-150 font-medium">All Categories</button>
                         <button type="button" @click="category = 'ENGINEERING'; open = false" 
-                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-150 font-medium">Engineering</button>
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition duration-150 font-medium">Engineering</button>
                         <button type="button" @click="category = 'DESIGN'; open = false" 
-                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-150 font-medium">Design</button>
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition duration-150 font-medium">Design</button>
                         <button type="button" @click="category = 'PRODUCT'; open = false" 
-                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-150 font-medium">Product</button>
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition duration-150 font-medium">Product</button>
                         <button type="button" @click="category = 'MARKETING'; open = false" 
-                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-indigo-50 hover:text-indigo-600 transition duration-150 font-medium">Marketing</button>
+                            class="w-full text-left px-4 py-2.5 text-sm text-gray-700 hover:bg-primary-light hover:text-primary transition duration-150 font-medium">Marketing</button>
                     </div>
                 </div>
 
                 <!-- Search Action Button -->
                 <div class="md:col-span-2">
-                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-3 px-6 rounded-xl transition shadow-sm">
+                    <button class="w-full bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-3 px-6 rounded-xl transition shadow-sm">
                         Search
                     </button>
                 </div>
@@ -216,12 +216,12 @@ declare(strict_types=1);
                     <div class="space-y-3">
                         <label class="flex items-center text-sm text-gray-700 cursor-pointer">
                             <input type="checkbox" value="Fully Remote" x-model="remotePreferences"
-                                class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4 transition" />
+                                class="rounded border-gray-300 text-primary focus:ring-primary-hover h-4 w-4 transition" />
                             <span class="ml-3 font-medium">Fully Remote</span>
                         </label>
                         <label class="flex items-center text-sm text-gray-700 cursor-pointer">
                             <input type="checkbox" value="Hybrid" x-model="remotePreferences"
-                                class="rounded border-gray-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4 transition" />
+                                class="rounded border-gray-300 text-primary focus:ring-primary-hover h-4 w-4 transition" />
                             <span class="ml-3 font-medium">Hybrid</span>
                         </label>
                     </div>
@@ -233,17 +233,17 @@ declare(strict_types=1);
                     <div class="space-y-3">
                         <label class="flex items-center text-sm text-gray-700 cursor-pointer">
                             <input type="radio" name="commitment" value="" x-model="commitment"
-                                class="border-gray-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4 transition" />
+                                class="border-gray-300 text-primary focus:ring-primary-hover h-4 w-4 transition" />
                             <span class="ml-3 font-medium">All Types</span>
                         </label>
                         <label class="flex items-center text-sm text-gray-700 cursor-pointer">
                             <input type="radio" name="commitment" value="Full-time" x-model="commitment"
-                                class="border-gray-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4 transition" />
+                                class="border-gray-300 text-primary focus:ring-primary-hover h-4 w-4 transition" />
                             <span class="ml-3 font-medium">Full-time</span>
                         </label>
                         <label class="flex items-center text-sm text-gray-700 cursor-pointer">
                             <input type="radio" name="commitment" value="Part-time" x-model="commitment"
-                                class="border-gray-300 text-indigo-600 focus:ring-indigo-500 h-4 w-4 transition" />
+                                class="border-gray-300 text-primary focus:ring-primary-hover h-4 w-4 transition" />
                             <span class="ml-3 font-medium">Part-time</span>
                         </label>
                     </div>
@@ -252,19 +252,19 @@ declare(strict_types=1);
                 <!-- Reset Filters Button (Optional helper) -->
                 <div x-show="search || location || category || remotePreferences.length > 0 || commitment" 
                     x-transition class="text-center">
-                    <button @click="resetFilters" class="text-sm font-semibold text-indigo-600 hover:text-indigo-700 transition">
+                    <button @click="resetFilters" class="text-sm font-semibold text-primary hover:text-primary-hover transition">
                         Clear all filters
                     </button>
                 </div>
 
                 <!-- Get New Alerts Block -->
-                <div class="bg-indigo-50 border border-indigo-100 rounded-2xl p-6 shadow-sm">
+                <div class="bg-primary-light border border-primary-light rounded-2xl p-6 shadow-sm">
                     <h4 class="text-sm font-bold text-gray-900 mb-2">Get New Alerts</h4>
                     <p class="text-xs text-gray-500 leading-relaxed mb-4">
                         Receive notifications for new internships matching your profile.
                     </p>
                     <button @click="alertEnabled = !alertEnabled" 
-                        class="w-full text-center text-xs font-semibold py-2.5 px-4 rounded-xl border border-indigo-600 text-indigo-600 bg-white hover:bg-indigo-50 transition active:scale-95 shadow-sm"
+                        class="w-full text-center text-xs font-semibold py-2.5 px-4 rounded-xl border border-primary text-primary bg-white hover:bg-primary-light transition active:scale-95 shadow-sm"
                         x-text="alertEnabled ? 'Alerts Enabled ✓' : 'Enable Alerts'">
                         Enable Alerts
                     </button>
@@ -283,7 +283,7 @@ declare(strict_types=1);
                     </svg>
                     <h3 class="text-lg font-bold text-gray-900 mb-1">No internships found</h3>
                     <p class="text-sm text-gray-500 mb-6">We couldn't find any opportunities matching your criteria.</p>
-                    <button @click="resetFilters" class="bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-2 px-5 rounded-lg transition shadow-sm">
+                    <button @click="resetFilters" class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-2 px-5 rounded-lg transition shadow-sm">
                         Reset Filters
                     </button>
                 </div>
@@ -302,16 +302,16 @@ declare(strict_types=1);
                                     <div class="flex items-center space-x-3">
                                         <div :class="item.logoBg + ' h-10 w-10 rounded-xl flex items-center justify-center font-bold text-lg shadow-sm'" x-text="item.logoInitial"></div>
                                         <div>
-                                            <span class="text-[10px] font-bold text-indigo-600 uppercase tracking-widest" x-text="item.category"></span>
+                                            <span class="text-[10px] font-bold text-primary uppercase tracking-widest" x-text="item.category"></span>
                                             <h3 class="font-bold text-gray-900 text-base leading-tight mt-0.5" x-text="item.title"></h3>
                                         </div>
                                     </div>
                                     
                                     <!-- Bookmark Icon -->
                                     <button @click="savedStates[item.company] = !savedStates[item.company]" 
-                                        class="text-gray-400 hover:text-indigo-600 focus:outline-none transition p-1 hover:bg-gray-50 rounded-lg">
+                                        class="text-gray-400 hover:text-primary focus:outline-none transition p-1 hover:bg-gray-50 rounded-lg">
                                         <!-- Saved state active -->
-                                        <svg x-show="savedStates[item.company]" class="h-6 w-6 text-indigo-600" fill="currentColor" viewBox="0 0 24 24">
+                                        <svg x-show="savedStates[item.company]" class="h-6 w-6 text-primary" fill="currentColor" viewBox="0 0 24 24">
                                             <path d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                                         </svg>
                                         <!-- Saved state inactive -->
@@ -341,7 +341,7 @@ declare(strict_types=1);
                                 
                                 <!-- Apply Action Button -->
                                 <a :href="'<?= url('/internship/') ?>' + item.id"
-                                   class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm">
+                                   class="bg-primary hover:bg-primary-hover text-white text-xs font-bold px-4 py-2 rounded-xl transition active:scale-95 shadow-sm">
                                     Apply
                                 </a>
                             </div>
@@ -353,29 +353,29 @@ declare(strict_types=1);
 
                 <!-- Pagination Section -->
                 <div x-show="filteredInternships.length > 0" class="flex justify-center items-center space-x-2 pt-6">
-                    <button class="px-4 py-2 text-xs font-semibold text-gray-500 hover:text-indigo-600 transition">
+                    <button class="px-4 py-2 text-xs font-semibold text-gray-500 hover:text-primary transition">
                         Previous
                     </button>
                     
-                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-indigo-600 text-white shadow-sm">
+                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold bg-primary text-white shadow-sm">
                         1
                     </button>
                     
-                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-600 hover:text-indigo-600 transition">
+                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-600 hover:text-primary transition">
                         2
                     </button>
                     
-                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-600 hover:text-indigo-600 transition">
+                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-600 hover:text-primary transition">
                         3
                     </button>
                     
                     <span class="text-gray-400 text-xs px-1">...</span>
                     
-                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-600 hover:text-indigo-600 transition">
+                    <button class="w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold text-gray-600 hover:text-primary transition">
                         12
                     </button>
 
-                    <button class="px-4 py-2 text-xs font-semibold text-gray-500 hover:text-indigo-600 transition">
+                    <button class="px-4 py-2 text-xs font-semibold text-gray-500 hover:text-primary transition">
                         Next
                     </button>
                 </div>

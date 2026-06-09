@@ -21,9 +21,19 @@ module.exports = {
       colors: {
         primary: {
           DEFAULT: '#4F47E6',
-          light: '#6366f1',
-          dark: '#3730a3',
+          hover: '#4338CA',
+          light: '#EEF2FF',
+          text: '#191C1D'
         },
+        secondary: {
+          text: '#464555',
+          DEFAULT: '#FFFFFF',
+        },
+        mainbg: '#F8F9FA',
+        brandBorder: '#E2E8F0',
+        error: '#EF4444',
+        success: '#22C55E',
+        warning: '#F59E0B'
       }
     },
   },
