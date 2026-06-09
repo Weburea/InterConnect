@@ -197,3 +197,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Footer Social Links**: Updated the social media suite to include X (formerly Twitter), LinkedIn, Instagram, and Facebook. Removed the GitHub icon, keeping only appropriate enterprise/social platforms.
 - **CTA Section Rebuild**: Replaced the "Join as Student" / "Join as Employer" dual button layout in the main CTA block (`Ready to curate your future?`) with a unified email subscription form.
 - **CTA Form Design**: Implemented a dark theme inline input form matching the design reference, featuring a transparent email input, white placeholder text, and a white `Subscribe` button. Added an anti-spam disclaimer underneath.
+
+## [0.6.9] - 2026-06-09 — Authentication Page Polish
+
+### Changed
+- **Auth Page Polish**: Aligned Login and Register pages with design system typography (Inter) and high-fidelity mockups.
+- **Split Screen Presentation**: Structured right-hand presentation panels on both login and register views to use a 50/50 desktop split screen.
+- **Plant Visual Asset Integration**: Restructured styling in `login.php` and `register.php` right panels to render the plant image (`plant.png`) blended dynamically with a dark blue gradient backdrop overlay, matching the high-fidelity branding reference.
+

@@ -23,12 +23,12 @@ declare(strict_types=1);
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="font-sans antialiased text-gray-900 bg-gray-50 flex items-center justify-center min-h-screen">
+<body class="font-sans antialiased text-gray-900 bg-white min-h-screen flex">
     
     <!-- Auth Main Container -->
-    <div class="w-full max-w-md px-4 py-8">
+    <main class="flex-1 flex w-full">
         <?= $content ?>
-    </div>
+    </main>
 
 </body>
 </html>
