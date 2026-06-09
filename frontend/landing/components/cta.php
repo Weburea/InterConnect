@@ -19,21 +19,27 @@ declare(strict_types=1);
             <div class="relative z-10 max-w-3xl mx-auto flex flex-col space-y-6 items-center">
                 <!-- Headline -->
                 <h2 class="text-3xl sm:text-4xl lg:text-[48px] lg:leading-[50px] font-bold text-white tracking-tight">
-                    Ready to Curate Your Future?
+                    Ready to curate your future?
                 </h2>
                 <!-- Subtext -->
                 <p class="text-base sm:text-lg text-gray-300 leading-relaxed max-w-xl">
-                    Create your profile today and find your path to success. Access verified internship positions and kickstart your dream career.
+                    Join 50,000+ applicants receiving weekly curated internship listings
                 </p>
-                <!-- Buttons -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4 w-full sm:w-auto">
-                    <a href="/register" class="inline-flex justify-center items-center px-6 py-3 border border-transparent text-base font-semibold rounded-lg text-white bg-primary hover:bg-primary-hover transition duration-150 ease-in-out shadow-md text-center">
-                        Join as Student
-                    </a>
-                    <a href="/register" class="inline-flex justify-center items-center px-6 py-3 border border-gray-600 hover:border-gray-500 text-base font-semibold rounded-lg text-gray-200 hover:text-white bg-transparent hover:bg-gray-800 transition duration-150 ease-in-out text-center">
-                        Join as Employer
-                    </a>
-                </div>
+                <!-- Subscription Form -->
+                <form class="w-full max-w-md pt-4 flex flex-col items-center">
+                    <div class="flex flex-col sm:flex-row w-full gap-3 bg-white/5 p-2 rounded-xl border border-white/10 focus-within:border-white/20 transition-colors">
+                        <input type="email" placeholder="you@internconnect.com" required
+                               class="flex-1 bg-transparent border-none text-white placeholder-gray-400 px-4 py-3 focus:outline-none focus:ring-0 text-sm w-full" />
+                        <button type="submit" 
+                                class="w-full sm:w-auto inline-flex justify-center items-center px-6 py-3 font-bold rounded-lg text-gray-900 bg-white hover:bg-gray-50 transition duration-150 ease-in-out shadow-sm text-sm whitespace-nowrap">
+                            Subscribe
+                        </button>
+                    </div>
+                    <!-- Anti-spam text -->
+                    <p class="text-xs text-gray-500 mt-4 text-center">
+                        No spam. Only high end career opportunities. Unsubscribe anytime.
+                    </p>
+                </form>
             </div>
         </div>
     </div>

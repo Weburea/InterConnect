@@ -189,3 +189,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Global Theme Migration**: Automatically replaced all `blue-` color classes (e.g., `text-blue-600`, `bg-blue-600`, `hover:bg-blue-700`) across all frontend PHP files with their `indigo-` equivalents to establish the new `#4F47E6` primary brand color project-wide.
 - **Internship Detail Static UI Data**: Refactored the work-type tags to a static configuration showing `Remote`, `Internship`, and `Full-time` at the top of the internship details.
 - **Compensation Display**: Changed the compensation field to statically display `Monthly Compensation` and `$3,000` to simplify the UI block, according to instructions avoiding dynamic mock arrays for this block.
+
+## [0.6.8] - 2026-06-09 — Footer & CTA Subscription Polish
+
+### Changed
+- **Footer Structure & Copy**: Set the copyright year to 2020 and styled the "InternConnect" brand name using the main `text-primary` color. Removed "Made in Nigeria" from the footer.
+- **Footer Social Links**: Updated the social media suite to include X (formerly Twitter), LinkedIn, Instagram, and Facebook. Removed the GitHub icon, keeping only appropriate enterprise/social platforms.
+- **CTA Section Rebuild**: Replaced the "Join as Student" / "Join as Employer" dual button layout in the main CTA block (`Ready to curate your future?`) with a unified email subscription form.
+- **CTA Form Design**: Implemented a dark theme inline input form matching the design reference, featuring a transparent email input, white placeholder text, and a white `Subscribe` button. Added an anti-spam disclaimer underneath.
