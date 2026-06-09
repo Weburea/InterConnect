@@ -12,7 +12,7 @@ declare(strict_types=1);
             <!-- Background effects -->
             <div class="absolute inset-0 opacity-10 pointer-events-none">
                 <svg class="absolute top-0 left-0 w-full h-full" fill="none" viewBox="0 0 100 100" preserveAspectRatio="none">
-                    <path d="M0 0 L100 100 M100 0 L0 100" stroke="currentColor" stroke-width="0.5" class="text-blue-500"></path>
+                    <path d="M0 0 L100 100 M100 0 L0 100" stroke="currentColor" stroke-width="0.5" class="text-indigo-500"></path>
                 </svg>
             </div>
             

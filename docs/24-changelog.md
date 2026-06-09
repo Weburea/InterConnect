@@ -181,3 +181,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ### Fixed
 - **Tooltip Clustering**: Moved the tooltip position from the top (`bottom-full mb-2`) to the bottom (`top-full mt-2`) of the icons. This prevents the tooltips from overlapping and visually cluttering the 'Share Role' section's surrounding components when activated.
+
+## [0.6.7] - 2026-06-09 — Brand and Content Polish
+
+### Changed
+- **Primary Color Update**: Updated `tailwind.config.js` to set the primary color utility to `#4F47E6` (Indigo 600) based on new design specs.
+- **Global Theme Migration**: Automatically replaced all `blue-` color classes (e.g., `text-blue-600`, `bg-blue-600`, `hover:bg-blue-700`) across all frontend PHP files with their `indigo-` equivalents to establish the new `#4F47E6` primary brand color project-wide.
+- **Internship Detail Static UI Data**: Refactored the work-type tags to a static configuration showing `Remote`, `Internship`, and `Full-time` at the top of the internship details.
+- **Compensation Display**: Changed the compensation field to statically display `Monthly Compensation` and `$3,000` to simplify the UI block, according to instructions avoiding dynamic mock arrays for this block.

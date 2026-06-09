@@ -40,7 +40,7 @@ function tagBadgeClass(string $tag): string
         'FULL-TIME'  => 'bg-gray-100 text-gray-600 border border-gray-200',
         'PART-TIME'  => 'bg-gray-100 text-gray-600 border border-gray-200',
         'REMOTE'     => 'bg-gray-100 text-gray-600 border border-gray-200',
-        'HYBRID'     => 'bg-blue-50 text-blue-600 border border-blue-100',
+        'HYBRID'     => 'bg-indigo-50 text-indigo-600 border border-indigo-100',
         'ON SITE'    => 'bg-gray-100 text-gray-600 border border-gray-200',
         default      => 'bg-gray-100 text-gray-600 border border-gray-200',
     };
@@ -55,7 +55,7 @@ function tagBadgeClass(string $tag): string
             <nav aria-label="Breadcrumb">
                 <ol class="flex items-center space-x-2 text-sm text-gray-500">
                     <li>
-                        <a href="<?= url('/internships') ?>" class="hover:text-blue-600 transition">Internships</a>
+                        <a href="<?= url('/internships') ?>" class="hover:text-indigo-600 transition">Internships</a>
                     </li>
                     <li aria-hidden="true">
                         <svg class="h-4 w-4 text-gray-300 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
@@ -102,21 +102,20 @@ function tagBadgeClass(string $tag): string
                                 <?= htmlspecialchars(substr($i['company'], 0, 1)) ?>
                             </div>
                             <div class="flex flex-wrap items-center gap-x-2 text-base">
-                                <a href="<?= htmlspecialchars($i['company_url']) ?>" class="text-blue-600 font-bold hover:underline whitespace-nowrap">
+                                <a href="<?= htmlspecialchars($i['company_url']) ?>" class="text-indigo-600 font-bold hover:underline whitespace-nowrap">
                                     <?= htmlspecialchars($i['company']) ?>
                                 </a>
                                 <span class="text-gray-300 hidden sm:inline">&bull;</span>
-                                <span class="text-blue-600 font-bold whitespace-nowrap"><?= htmlspecialchars($i['location']) ?></span>
+                                <span class="text-indigo-600 font-bold whitespace-nowrap"><?= htmlspecialchars($i['location']) ?></span>
                             </div>
                         </div>
 
                         <!-- Right: tag pills (REMOTE, FULL-TIME, INTERNSHIP) -->
-                        <div class="flex flex-wrap gap-2">
-                            <?php foreach ($i['tags'] as $tag): ?>
-                                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide <?= tagBadgeClass($tag) ?>">
-                                    <?= htmlspecialchars($tag) ?>
-                                </span>
-                            <?php endforeach; ?>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="text-sm font-medium text-gray-500 mr-1">Work Type:</span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide bg-gray-100 text-gray-600 border border-gray-200">Remote</span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide bg-orange-50 text-orange-600 border border-orange-200">Internship</span>
+                            <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide bg-indigo-50 text-indigo-600 border border-indigo-100">Full-time</span>
                         </div>
 
                     </div>
@@ -142,7 +141,7 @@ function tagBadgeClass(string $tag): string
                         <ul class="space-y-3">
                             <?php foreach ($i['responsibilities'] as $item): ?>
                                 <li class="flex items-start space-x-3">
-                                    <span class="flex-shrink-0 mt-0.5 text-blue-600">
+                                    <span class="flex-shrink-0 mt-0.5 text-indigo-600">
                                         <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                     </span>
                                     <span class="text-sm text-gray-700 leading-relaxed"><?= htmlspecialchars($item) ?></span>
@@ -158,7 +157,7 @@ function tagBadgeClass(string $tag): string
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <?php foreach ($i['requirements'] as $req): ?>
                             <div class="bg-white border border-gray-100 rounded-2xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                                <div class="text-blue-600 mb-3">
+                                <div class="text-indigo-600 mb-3">
                                     <?= reqIcon($req['icon']) ?>
                                 </div>
                                 <h3 class="font-semibold text-gray-900 text-sm mb-1"><?= htmlspecialchars($req['title']) ?></h3>
@@ -178,8 +177,8 @@ function tagBadgeClass(string $tag): string
                             <ul class="space-y-3">
                                 <?php foreach ($i['benefits'] as $benefit): ?>
                                     <li class="flex items-center space-x-3">
-                                        <span class="flex-shrink-0 h-8 w-8 rounded-lg bg-blue-50 flex items-center justify-center">
-                                            <svg class="h-4 w-4 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                                        <span class="flex-shrink-0 h-8 w-8 rounded-lg bg-indigo-50 flex items-center justify-center">
+                                            <svg class="h-4 w-4 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
                                         </span>
                                         <span class="text-sm text-gray-700 font-medium"><?= htmlspecialchars($benefit) ?></span>
                                     </li>
@@ -215,17 +214,17 @@ function tagBadgeClass(string $tag): string
                         <!-- Salary: single amount -->
                         <div class="mb-6">
                             <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider mb-1">
-                                <?= htmlspecialchars($i['salary_label']) ?>
+                                Monthly Compensation
                             </p>
                             <p class="text-3xl font-bold text-gray-900">
-                                <?= htmlspecialchars($i['salary']) ?>
+                                $3,000
                             </p>
                         </div>
 
                         <!-- Apply Now button -->
                         <a href="#"
                            id="apply-now-btn"
-                           class="w-full flex items-center justify-center bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold py-3 px-6 rounded-xl transition shadow-sm mb-3 active:scale-95">
+                           class="w-full flex items-center justify-center bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold py-3 px-6 rounded-xl transition shadow-sm mb-3 active:scale-95">
                             Apply Now
                         </a>
 
@@ -267,7 +266,7 @@ function tagBadgeClass(string $tag): string
                                     @mouseleave="tip = ''; copied = false"
                                     @click="navigator.clipboard.writeText(window.location.href); copied = true"
                                     style="position:relative;"
-                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-indigo-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
                                 <span x-show="tip === 'copy'"
                                       x-transition
@@ -280,7 +279,7 @@ function tagBadgeClass(string $tag): string
                                @mouseenter="tip = 'email'"
                                @mouseleave="tip = ''"
                                style="position:relative;"
-                               class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                               class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-indigo-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
                                 <span x-show="tip === 'email'"
                                       x-transition
@@ -293,7 +292,7 @@ function tagBadgeClass(string $tag): string
                                     @mouseleave="tip = ''"
                                     @click="if(navigator.share){navigator.share({title:document.title,url:window.location.href})}"
                                     style="position:relative;"
-                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-blue-600 transition">
+                                    class="h-9 w-9 flex items-center justify-center rounded-xl border border-gray-200 hover:bg-gray-50 text-gray-500 hover:text-indigo-600 transition">
                                 <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
                                 <span x-show="tip === 'share'"
                                       x-transition
