@@ -22,7 +22,7 @@ if ($currentPath !== '/' && str_ends_with($currentPath, '/')) {
             <div class="flex items-center">
                 <!-- Logo -->
                 <a href="<?= url('/') ?>" class="flex-shrink-0 flex items-center">
-                    <span class="text-2xl font-bold text-blue-600">Intern<span class="text-gray-900">Connect</span></span>
+                    <span class="text-2xl font-bold text-gray-900">Intern<span class="text-indigo-600">Connect</span></span>
                 </a>
                 <!-- Desktop Navigation Links -->
                 <div class="hidden md:ml-10 md:flex md:space-x-8">

@@ -11,7 +11,9 @@ declare(strict_types=1);
         <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
             <!-- Brand Column -->
             <div class="col-span-2 md:col-span-1 flex flex-col space-y-4">
-                <span class="text-2xl font-bold text-blue-600">Intern<span class="text-gray-900">Connect</span></span>
+                <a href="<?= url('/') ?>" class="flex-shrink-0 flex items-center">
+                    <span class="text-2xl font-bold text-gray-900">Intern<span class="text-indigo-600">Connect</span></span>
+                </a>
                 <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
                     Global Connection Hub — Connecting talented candidates and students with global internship opportunities.
                 </p>
