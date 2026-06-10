@@ -222,7 +222,7 @@ function tagBadgeClass(string $tag): string
                         </div>
 
                         <!-- Apply Now button -->
-                        <a href="#"
+                        <a href="<?= url('/apply/' . $i['id']) ?>"
                            id="apply-now-btn"
                            class="w-full flex items-center justify-center bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-3 px-6 rounded-xl transition shadow-sm mb-3 active:scale-95">
                             Apply Now
