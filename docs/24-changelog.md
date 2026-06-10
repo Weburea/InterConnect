@@ -205,3 +205,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Split Screen Presentation**: Structured right-hand presentation panels on both login and register views to use a 50/50 desktop split screen.
 - **Plant Visual Asset Integration**: Restructured styling in `login.php` and `register.php` right panels to render the plant image (`plant.png`) blended dynamically with a dark blue gradient backdrop overlay, matching the high-fidelity branding reference.
 
+## [0.7.0] - 2026-06-09 — Application Flow Layout Fix
+
+### Fixed
+- **Application Form Redundant Layout**: Removed redundant `ob_start()` and direct `navbar` / `footer` `require` calls from `frontend/candidate/application.php`. The core layout wrapper now successfully inherits these elements globally via `Controller::renderView()`, preventing duplicated header and footer elements.
+- **Application Form Theming**: Replaced custom `#435E8F` hex colors in the Candidate Application form with Tailwind's dynamically compiled `bg-primary`, `text-primary`, and `hover:bg-primary-hover` variables to match the Indigo `#4F47E6` global site theme. Corrected the navy text `#071A35` to use standard `text-primary-text` referencing the Tailwind config.
+

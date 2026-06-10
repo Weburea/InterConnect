@@ -14,4 +14,5 @@ $router->get('/login', [AuthController::class, 'login']);
 $router->get('/register', [AuthController::class, 'register']);
 $router->get('/internships', [InternshipController::class, 'index']);
 $router->get('/internship/{slug}', [InternshipController::class, 'show']);
+$router->get('/apply/{slug}', [InternshipController::class, 'apply']);
 

@@ -141,5 +141,28 @@ class InternshipController extends Controller
             'internship' => $internship,
         ]);
     }
+
+    public function apply(array $params = []): void
+    {
+        // Mock internship dataset for application view
+        $internships = [
+            'senior-product-design-intern' => [
+                'title'   => 'Senior Product Design Intern',
+                'company' => 'WellSpring Care',
+            ],
+            'software-engineer-intern' => [
+                'title'   => 'Software Engineering Internship',
+                'company' => 'Nexora',
+            ],
+        ];
+
+        $slug = $params['slug'] ?? 'software-engineer-intern';
+        $internship = $internships[$slug] ?? $internships['software-engineer-intern'];
+
+        $this->renderView('candidate/application', [
+            'title'      => 'Apply to ' . $internship['company'] . ' — InternConnect',
+            'internship' => $internship,
+        ]);
+    }
 }
 
