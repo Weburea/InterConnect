@@ -6,11 +6,7 @@ if (!function_exists('url')) {
     function url(string $path = ''): string
     {
         $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
-        $basePath = rtrim(dirname($scriptName), '/\\');
-        
-        if ($basePath === '/' || $basePath === '\\' || $basePath === '.') {
-            $basePath = '';
-        }
+        $basePath = str_replace(['/public/index.php', '/index.php'], '', $scriptName);
         
         return $basePath . '/' . ltrim($path, '/');
     }

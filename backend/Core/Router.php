@@ -25,9 +25,21 @@ class Router
 
         // Remove base path if run from subdirectory in dev environments
         $scriptName = $_SERVER['SCRIPT_NAME'] ?? '';
-        $baseDir = dirname($scriptName);
-        if ($baseDir !== '/' && $baseDir !== '\\') {
-            $path = '/' . ltrim(substr($path, strlen($baseDir)), '/');
+        $basePath = str_replace(['/public/index.php', '/index.php'], '', $scriptName);
+        
+        if ($basePath !== '' && str_starts_with($path, $basePath)) {
+            $path = substr($path, strlen($basePath));
+            if ($path === '') {
+                $path = '/';
+            }
+        }
+
+        // Support legacy URLs containing /public
+        if (str_starts_with($path, '/public')) {
+            $path = substr($path, 7);
+            if ($path === '') {
+                $path = '/';
+            }
         }
 
         // Normalize path
