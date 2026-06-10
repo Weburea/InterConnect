@@ -27,6 +27,11 @@
     showPreviewModal: false, 
     phone: '+234 806 071 8932',
     parsedSkills: ['PHP', 'JavaScript', 'Tailwind CSS', 'SQL', 'Alpine.js'],
+    jobTitle: '',
+    company: '',
+    salary: '',
+    coverLetterFile: false,
+    coverLetterFileName: '',
     
     handleFileChange(event) {
         const file = event.target.files[0];
@@ -62,6 +67,26 @@
         if (this.$refs.fileInput) {
             this.$refs.fileInput.value = '';
         }
+    },
+    handleCoverLetterFile(event) {
+        const file = event.target.files[0];
+        if (!file) return;
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (!['pdf','docx','rtf'].includes(ext)) {
+            alert('Unsupported type. Please upload a PDF, DOCX, or RTF.');
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            alert('File size exceeds the 5MB limit.');
+            return;
+        }
+        this.coverLetterFile = true;
+        this.coverLetterFileName = file.name;
+    },
+    removeCoverLetterFile() {
+        this.coverLetterFile = false;
+        this.coverLetterFileName = '';
+        if (this.$refs.clFileInput) this.$refs.clFileInput.value = '';
     }
 }" class="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
     
@@ -237,6 +262,58 @@
                                     </div>
                                 </div>
 
+                                <!-- Relevant Experience Section -->
+                                <div class="mt-10 pt-8 border-t border-gray-100">
+                                    <div class="mb-6">
+                                        <p class="text-xs font-bold uppercase tracking-widest text-primary mb-1">Relevant Experience</p>
+                                        <h3 class="text-base font-bold text-primary-text">Enter a job that shows relevant experience</h3>
+                                        <p class="text-sm text-gray-500 mt-1">We share one job title with the employer to introduce you as a candidate.</p>
+                                    </div>
+
+                                    <div class="space-y-5">
+                                        <!-- 1. Job Title -->
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                                                1. Job Title <span class="text-red-500">*</span>
+                                            </label>
+                                            <input type="text" name="job_title" x-model="jobTitle" required
+                                                   placeholder="e.g. Frontend Developer Intern"
+                                                   class="w-full px-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
+                                        </div>
+
+                                        <!-- 2. Company -->
+                                        <div>
+                                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                                                2. Company <span class="text-red-500">*</span>
+                                            </label>
+                                            <input type="text" name="experience_company" x-model="company" required
+                                                   placeholder="e.g. TechLabs Nigeria"
+                                                   class="w-full px-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
+                                        </div>
+                                    </div>
+
+                                    <!-- Employer Questions divider -->
+                                    <div class="mt-8 mb-5 flex items-center gap-3">
+                                        <div class="flex-grow h-px bg-gray-100"></div>
+                                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 whitespace-nowrap">Answer these questions from the employer</span>
+                                        <div class="flex-grow h-px bg-gray-100"></div>
+                                    </div>
+
+                                    <!-- 3. Salary Expectation -->
+                                    <div>
+                                        <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
+                                            3. Salary Expectation <span class="text-red-500">*</span>
+                                        </label>
+                                        <div class="relative">
+                                            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 font-semibold text-sm pointer-events-none">$</span>
+                                            <input type="text" name="salary_expectation" x-model="salary" required
+                                                   placeholder="e.g. 2,500 / month"
+                                                   class="w-full pl-10 pr-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
+                                        </div>
+                                        <p class="text-xs text-gray-400 mt-2">This is shared privately with the employer to assess fit.</p>
+                                    </div>
+                                </div>
+
                                 <div class="mt-12 flex justify-end">
                                     <button type="button" @click="step = 2" class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 shadow-sm flex items-center gap-2">
                                         Next: Resume
@@ -404,15 +481,72 @@
                                  class="w-full pb-4">
                                 
                                 <h2 class="text-3xl font-bold text-primary-text mb-2">Statement of Intent / Cover Letter</h2>
-                                <p class="text-gray-500 mb-10 text-base">Explain your motivation for applying and how your skills align with the internship requirements.</p>
-                                
-                                <div class="mb-10">
-                                    <label class="block text-xs font-bold text-gray-900 uppercase tracking-wider mb-3">Statement of Intent</label>
-                                    <textarea name="cover_letter" x-model="coverLetter" rows="12" class="w-full px-6 py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white focus:border-transparent transition-colors resize-none text-gray-700 placeholder-gray-400 text-base leading-relaxed shadow-sm" placeholder="Type or paste your cover letter here..."></textarea>
-                                    
-                                    <div class="flex items-center justify-between mt-4 px-1">
-                                        <span class="text-sm text-gray-500 font-medium">Professional tone recommended.</span>
-                                        <span class="text-sm font-bold" :class="coverLetter.length > 2000 ? 'text-red-500' : 'text-gray-900'" x-text="coverLetter.length + ' / 2,000 characters'"></span>
+                                <p class="text-gray-500 mb-8 text-base">Explain your motivation for applying and how your skills align with the internship requirements.</p>
+
+                                <!-- Toggle: Type vs Upload -->
+                                <div x-data="{ clMode: 'type' }" class="mb-8">
+                                    <div class="inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8">
+                                        <button type="button" @click="clMode = 'type'"
+                                                :class="clMode === 'type' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
+                                                class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            Type Letter
+                                        </button>
+                                        <button type="button" @click="clMode = 'upload'"
+                                                :class="clMode === 'upload' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
+                                                class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2">
+                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                            Upload File
+                                        </button>
+                                    </div>
+
+                                    <!-- Type mode -->
+                                    <div x-show="clMode === 'type'" x-transition>
+                                        <label class="block text-xs font-bold text-gray-900 uppercase tracking-wider mb-3">Statement of Intent</label>
+                                        <textarea name="cover_letter" x-model="coverLetter" rows="12"
+                                                  class="w-full px-6 py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white focus:border-transparent transition-colors resize-none text-gray-700 placeholder-gray-400 text-base leading-relaxed shadow-sm"
+                                                  placeholder="Type or paste your cover letter here..."></textarea>
+                                        <div class="flex items-center justify-between mt-4 px-1">
+                                            <span class="text-sm text-gray-500 font-medium">Professional tone recommended.</span>
+                                            <span class="text-sm font-bold" :class="coverLetter.length > 2000 ? 'text-red-500' : 'text-gray-900'" x-text="coverLetter.length + ' / 2,000 characters'"></span>
+                                        </div>
+                                    </div>
+
+                                    <!-- Upload mode -->
+                                    <div x-show="clMode === 'upload'" x-transition style="display:none;">
+                                        <input type="file" name="cover_letter_file" x-ref="clFileInput"
+                                               @change="handleCoverLetterFile($event)"
+                                               class="hidden" accept=".pdf,.docx,.rtf">
+
+                                        <!-- Drop zone (hidden once file uploaded) -->
+                                        <div x-show="!coverLetterFile"
+                                             @click="$refs.clFileInput.click()"
+                                             class="border-2 border-dashed border-gray-300 bg-gray-50/50 hover:bg-gray-50 hover:border-primary/50 rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 group">
+                                            <div class="h-14 w-14 bg-primary-light text-primary rounded-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
+                                                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                            </div>
+                                            <p class="font-bold text-primary-text mb-1">Upload your cover letter</p>
+                                            <p class="text-sm text-gray-500">PDF, DOCX or RTF · Max 5MB</p>
+                                        </div>
+
+                                        <!-- Uploaded file row -->
+                                        <div x-show="coverLetterFile" class="border border-gray-200 rounded-xl p-4 flex items-center justify-between bg-[#F8FAFC] shadow-sm">
+                                            <div class="flex items-center gap-3">
+                                                <div class="h-10 w-8 bg-white border border-gray-300 rounded-lg flex items-center justify-center flex-shrink-0">
+                                                    <span class="text-[8px] font-bold text-red-500 uppercase">PDF</span>
+                                                </div>
+                                                <div>
+                                                    <p class="text-sm font-bold text-primary-text" x-text="coverLetterFileName"></p>
+                                                    <span class="text-[10px] font-semibold text-emerald-600">✓ Ready to submit</span>
+                                                </div>
+                                            </div>
+                                            <button type="button" @click="removeCoverLetterFile()"
+                                                    class="text-xs text-red-500 hover:text-red-700 font-semibold border border-red-100 hover:bg-red-50 px-3 py-1.5 rounded-lg transition">
+                                                Remove
+                                            </button>
+                                        </div>
+
+                                        <p class="text-xs text-gray-400 mt-4">Upload your pre-written cover letter document. If you also typed a letter above, the uploaded file takes priority.</p>
                                     </div>
                                 </div>
 
