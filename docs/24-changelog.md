@@ -211,3 +211,22 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Application Form Redundant Layout**: Removed redundant `ob_start()` and direct `navbar` / `footer` `require` calls from `frontend/candidate/application.php`. The core layout wrapper now successfully inherits these elements globally via `Controller::renderView()`, preventing duplicated header and footer elements.
 - **Application Form Theming**: Replaced custom `#435E8F` hex colors in the Candidate Application form with Tailwind's dynamically compiled `bg-primary`, `text-primary`, and `hover:bg-primary-hover` variables to match the Indigo `#4F47E6` global site theme. Corrected the navy text `#071A35` to use standard `text-primary-text` referencing the Tailwind config.
 
+## [0.7.1] - 2026-06-10 — Tailwind CSS Safelist Fix
+
+### Fixed
+- **Missing Hover/Focus Utilities**: Added a `safelist` array to `tailwind.config.js` to prevent Tailwind's JIT purger from stripping custom brand color variants (`hover:bg-primary-hover`, `focus:ring-primary`, `hover:bg-primary-light`, `hover:text-primary`, `active:scale-95`, `disabled:opacity-50`, `disabled:cursor-not-allowed`, `group-hover:bg-primary/10`) that are used throughout the frontend but were absent from compiled `style.css`, causing button hover states and form focus rings to not render.
+- **Tailwind Rebuild**: Re-ran `npx tailwindcss` build to compile all safelisted variants into the CSS output.
+
+---
+
+## [0.8.0] - 2026-06-10 — Application Module Backend Integration
+
+### Added
+- **`CandidateController`** (`backend/Controllers/CandidateController.php`): New controller with `submitApplication()` method handling `POST /apply/{slug}`. Includes full server-side validation (phone, cover letter length ≤ 2000 chars, resume file size ≤ 5MB, file type whitelist: PDF/DOCX/RTF). Documented with `TODO` markers for database, file storage, AI parsing, and email notification integration.
+- **POST Route**: Registered `POST /apply/{slug}` → `CandidateController::submitApplication` in `backend/routes.php`.
+- **`application-success.php`** (`frontend/candidate/application-success.php`): New animated confirmation screen rendered after successful application submission. Displays application summary (company, role, submitted timestamp, resume name, status badge), a 3-step "What happens next?" timeline, and CTA buttons to browse more roles or return home. Animated with Alpine.js entrance transitions and a pulsing success badge.
+- **Form Wiring**: Wired `frontend/candidate/application.php` form to `POST` with `enctype="multipart/form-data"`. Added `name` attributes to all fields (`phone`, `email`, `full_name`, `cover_letter`, `resume`). Added a CSRF token placeholder hidden field for future session-based token integration.
+
+### Changed
+- **`InternshipController::apply()`**: Added `id`, `slug`, and `slug` variable to the view data passed to the application template so the form's `action` URL can be dynamically constructed.
+

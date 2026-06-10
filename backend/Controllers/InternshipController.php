@@ -147,10 +147,14 @@ class InternshipController extends Controller
         // Mock internship dataset for application view
         $internships = [
             'senior-product-design-intern' => [
+                'id'      => 'senior-product-design-intern',
+                'slug'    => 'senior-product-design-intern',
                 'title'   => 'Senior Product Design Intern',
                 'company' => 'WellSpring Care',
             ],
             'software-engineer-intern' => [
+                'id'      => 'software-engineer-intern',
+                'slug'    => 'software-engineer-intern',
                 'title'   => 'Software Engineering Internship',
                 'company' => 'Nexora',
             ],
@@ -162,6 +166,7 @@ class InternshipController extends Controller
         $this->renderView('candidate/application', [
             'title'      => 'Apply to ' . $internship['company'] . ' — InternConnect',
             'internship' => $internship,
+            'slug'       => $slug,
         ]);
     }
 }

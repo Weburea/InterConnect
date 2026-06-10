@@ -6,6 +6,26 @@ module.exports = {
     "./frontend/**/*.php",
     "./backend/**/*.php"
   ],
+  safelist: [
+    // Primary brand color hover/focus/active variants used across the frontend
+    'hover:bg-primary-hover',
+    'hover:bg-primary-light',
+    'hover:text-primary',
+    'focus:ring-primary',
+    'focus:border-primary',
+    'focus:border-transparent',
+    'group-hover:bg-primary',
+    'group-hover:bg-primary/10',
+    'active:scale-95',
+    'hover:shadow-md',
+    'hover:opacity-100',
+    // Disabled states
+    'disabled:opacity-50',
+    'disabled:cursor-not-allowed',
+    // Ring variants for form focus
+    'ring-4',
+    'ring-[#EEF2FF]',
+  ],
   theme: {
     extend: {
       fontFamily: {
