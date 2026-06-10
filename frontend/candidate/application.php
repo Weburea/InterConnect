@@ -71,18 +71,45 @@
             <div class="flex flex-col lg:flex-row gap-8 xl:gap-12 items-start">
                 
                 <!-- ════════════ Left Sidebar: Progress & Info ════════════ -->
-                <div class="lg:w-1/3 w-full flex flex-col lg:sticky lg:top-24">
+                <div class="lg:w-1/3 w-full flex flex-col gap-4 lg:sticky lg:top-24">
+
+                    <!-- ── Applying For Card (top of sidebar) ── -->
+                    <div class="bg-white rounded-2xl border border-brandBorder shadow-sm overflow-hidden">
+                        <!-- Top accent bar -->
+                        <div class="h-1 w-full river-flow-bg"></div>
+                        <div class="p-5">
+                            <p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-3">Application Process</p>
+                            <h2 class="text-xl font-extrabold text-primary-text leading-tight mb-1">
+                                Take the next step in your <span class="text-primary">career journey.</span>
+                            </h2>
+                            <p class="text-sm text-gray-500 leading-relaxed mt-3">
+                                Apply to the <strong class="text-primary-text"><?= htmlspecialchars($internship['title'] ?? 'Internship') ?></strong> at
+                                <strong class="text-primary-text"><?= htmlspecialchars($internship['company'] ?? 'Company') ?></strong>.
+                                Your profile will be shared directly with the hiring committee.
+                            </p>
+                            <!-- Status row -->
+                            <div class="flex items-center gap-2 mt-4 pt-4 border-t border-gray-100">
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
+                                    <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 animate-pulse inline-block"></span>
+                                    Applications Open
+                                </span>
+                                <span class="text-[10px] text-gray-400">· Reviewed on a rolling basis</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ── Progress Card ── -->
                     <div class="bg-[#F4F7FB] rounded-2xl p-8 border border-gray-100 shadow-sm">
                         <p class="text-primary font-bold text-lg mb-1">Application Progress</p>
                         <p class="text-gray-500 text-sm mb-10" x-text="'Step ' + step + ' of 3'"></p>
 
-                        <!-- Stepper Container -->
-                        <div class="flex flex-col relative space-y-8 mb-12 pl-2">
-                            <!-- Vertical Line Track -->
-                            <div class="absolute left-[20px] top-6 bottom-6 w-[4px] bg-gray-200 rounded-full overflow-hidden">
+                        <!-- Stepper Container — no pl-2, line centered at left-[28px] (p-2 + w-10/2) -->
+                        <div class="flex flex-col relative space-y-8 mb-12">
+                            <!-- Vertical Line Track: centered on circles (8px step-padding + 20px half circle = 28px) -->
+                            <div class="absolute left-[28px] top-8 bottom-8 w-[3px] bg-gray-200 rounded-full overflow-hidden">
                                 <!-- Progress fill with river flow animation -->
                                 <div class="w-full transition-all duration-700 ease-in-out river-flow-bg"
-                                     :style="step === 1 ? 'height: 0%' : (step === 2 ? '50%' : '100%')"></div>
+                                     :style="step === 1 ? 'height: 0%' : (step === 2 ? 'height: 50%' : 'height: 100%')"></div>
                             </div>
 
                             <!-- Step 1 -->
@@ -169,6 +196,7 @@
                         </button>
                     </div>
                 </div>
+
 
                 <!-- ════════════ Right Content: Form Container ════════════ -->
                 <div class="lg:w-2/3 w-full">
