@@ -14,6 +14,8 @@ declare(strict_types=1);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><?= htmlspecialchars($title ?? 'InternConnect') ?></title>
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="<?= asset('assets/images/logos/logo_color.svg') ?>">
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
     <!-- Google Fonts -->
@@ -24,6 +26,11 @@ declare(strict_types=1);
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
 <body class="font-sans antialiased text-gray-900 bg-gray-50">
+    
+    <!-- Global Page Loader -->
+    <?php if (($showLoader ?? true) === true): ?>
+        <?php include dirname(__DIR__) . '/components/loader.php'; ?>
+    <?php endif; ?>
     
     <!-- Navbar Component Placeholder -->
     <?php include dirname(__DIR__) . '/components/navbar.php'; ?>

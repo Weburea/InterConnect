@@ -24,6 +24,7 @@
     uploadedFileName: '', 
     uploadedFileSize: '', 
     dragOver: false, 
+    clDragOver: false,
     showPreviewModal: false, 
     phone: '+234 806 071 8932',
     parsedSkills: ['PHP', 'JavaScript', 'Tailwind CSS', 'SQL', 'Alpine.js'],
@@ -70,7 +71,18 @@
     },
     handleCoverLetterFile(event) {
         const file = event.target.files[0];
-        if (!file) return;
+        if (file) {
+            this.processCoverLetterFile(file);
+        }
+    },
+    handleCoverLetterDrop(event) {
+        this.clDragOver = false;
+        const file = event.dataTransfer.files[0];
+        if (file) {
+            this.processCoverLetterFile(file);
+        }
+    },
+    processCoverLetterFile(file) {
         const ext = file.name.split('.').pop().toLowerCase();
         if (!['pdf','docx','rtf'].includes(ext)) {
             alert('Unsupported type. Please upload a PDF, DOCX, or RTF.');
@@ -270,14 +282,14 @@
                                         <p class="text-sm text-gray-500 mt-1">We share one job title with the employer to introduce you as a candidate.</p>
                                     </div>
 
-                                    <div class="space-y-5">
+                                    <div class="space-y-3">
                                         <!-- 1. Job Title -->
                                         <div>
                                             <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
                                                 1. Job Title <span class="text-red-500">*</span>
                                             </label>
                                             <input type="text" name="job_title" x-model="jobTitle" required
-                                                   placeholder="e.g. Frontend Developer Intern"
+                                                   placeholder="Frontend Developer Intern"
                                                    class="w-full px-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
                                         </div>
 
@@ -287,14 +299,13 @@
                                                 2. Company <span class="text-red-500">*</span>
                                             </label>
                                             <input type="text" name="experience_company" x-model="company" required
-                                                   placeholder="e.g. TechLabs Nigeria"
+                                                   placeholder="TechLabs Nigeria"
                                                    class="w-full px-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
                                         </div>
                                     </div>
 
                                     <!-- Employer Questions divider -->
                                     <div class="mt-8 mb-5 flex items-center gap-3">
-                                        <div class="flex-grow h-px bg-gray-100"></div>
                                         <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400 whitespace-nowrap">Answer these questions from the employer</span>
                                         <div class="flex-grow h-px bg-gray-100"></div>
                                     </div>
@@ -302,13 +313,14 @@
                                     <!-- 3. Salary Expectation -->
                                     <div>
                                         <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
-                                            3. Salary Expectation <span class="text-red-500">*</span>
+                                            3. Salary Expectation ($/month) <span class="text-red-500">*</span>
                                         </label>
-                                        <div class="relative">
-                                            <span class="absolute left-5 top-1/2 -translate-y-1/2 text-gray-400 font-semibold text-sm pointer-events-none">$</span>
+                                        <div class="flex items-center px-5 border border-gray-200 rounded-xl bg-white focus-within:ring-2 focus-within:ring-primary focus-within:border-transparent transition-all">
+                                            <span class="text-gray-400 font-medium text-base select-none flex-shrink-0 pr-1">$</span>
                                             <input type="text" name="salary_expectation" x-model="salary" required
-                                                   placeholder="e.g. 2,500 / month"
-                                                   class="w-full pl-10 pr-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
+                                                   inputmode="decimal"
+                                                   placeholder="2,500"
+                                                   class="flex-1 py-4 pr-5 bg-transparent focus:outline-none font-medium text-primary-text placeholder-gray-400">
                                         </div>
                                         <p class="text-xs text-gray-400 mt-2">This is shared privately with the employer to assess fit.</p>
                                     </div>
@@ -390,18 +402,18 @@
                                         </div>
                                         
                                         <!-- Actions -->
-                                        <div class="flex gap-2 w-full md:w-auto justify-end">
-                                            <button type="button" @click="showPreviewModal = true" class="border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold py-2 px-3 rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm">
-                                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <div class="flex gap-2 w-full md:w-auto justify-end flex-shrink-0">
+                                            <button type="button" @click="showPreviewModal = true" class="border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold py-2 px-3 rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm flex-shrink-0">
+                                                <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 0a9 9 0 11-18 0 9 9 0 0118 0z" />
                                                 </svg>
-                                                View File
+                                                <span style="white-space: nowrap;">View File</span>
                                             </button>
-                                            <button type="button" @click="removeResume()" class="border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold py-2 px-3 rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm">
-                                                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                            <button type="button" @click="removeResume()" class="border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold py-2 px-3 rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm flex-shrink-0">
+                                                <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
                                                 </svg>
-                                                Delete
+                                                <span style="white-space: nowrap;">Delete</span>
                                             </button>
                                         </div>
                                     </div>
@@ -418,7 +430,7 @@
                                     </div>
                                     
                                     <!-- Simulated Paper Page -->
-                                    <div class="border border-gray-100 rounded-xl bg-gray-50/50 p-6 font-mono text-[11px] text-gray-600 leading-relaxed shadow-inner max-h-56 overflow-y-auto relative">
+                                    <div class="border border-gray-100 rounded-xl bg-gray-50/50 p-6 font-mono text-[11px] text-gray-600 leading-relaxed shadow-inner h-[50vh] overflow-hidden relative">
                                         <!-- Watermark -->
                                         <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] rotate-[-12deg]">
                                             <span class="text-5xl font-sans font-bold text-primary">INTERNCONNECT</span>
@@ -458,14 +470,14 @@
                                     </div>
                                 </div>
 
-                                <div class="mt-12 pt-8 border-t border-gray-100 flex items-center justify-between">
-                                    <button type="button" @click="step = 1" class="border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 flex items-center gap-2 shadow-sm">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
-                                        Previous
+                                <div class="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+                                    <button type="button" @click="step = 1" class="w-full sm:w-auto justify-center border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 flex items-center gap-2 shadow-sm order-2 sm:order-1">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+                                        <span style="white-space: nowrap;">Previous</span>
                                     </button>
-                                    <button type="button" @click="step = 3" class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 shadow-sm flex items-center gap-2">
-                                        Next: Cover Letter
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
+                                    <button type="button" @click="step = 3" class="w-full sm:w-auto justify-center bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 shadow-sm flex items-center gap-2 order-1 sm:order-2">
+                                        <span style="white-space: nowrap;">Next: Cover Letter</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M12.293 5.293a1 1 0 011.414 0l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-2.293-2.293a1 1 0 010-1.414z" clip-rule="evenodd" /></svg>
                                     </button>
                                 </div>
                             </div>
@@ -485,18 +497,18 @@
 
                                 <!-- Toggle: Type vs Upload -->
                                 <div x-data="{ clMode: 'type' }" class="mb-8">
-                                    <div class="inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8">
+                                    <div class="w-full sm:inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8 flex">
                                         <button type="button" @click="clMode = 'type'"
                                                 :class="clMode === 'type' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
-                                                class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2">
-                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
-                                            Type Letter
+                                                class="flex-1 sm:flex-none sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                            <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
+                                            <span style="white-space: nowrap;">Type Letter</span>
                                         </button>
                                         <button type="button" @click="clMode = 'upload'"
                                                 :class="clMode === 'upload' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
-                                                class="px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2">
-                                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-                                            Upload File
+                                                class="flex-1 sm:flex-none sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                            <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                            <span style="white-space: nowrap;">Upload File</span>
                                         </button>
                                     </div>
 
@@ -521,9 +533,13 @@
                                         <!-- Drop zone (hidden once file uploaded) -->
                                         <div x-show="!coverLetterFile"
                                              @click="$refs.clFileInput.click()"
-                                             class="border-2 border-dashed border-gray-300 bg-gray-50/50 hover:bg-gray-50 hover:border-primary/50 rounded-2xl p-10 flex flex-col items-center justify-center text-center cursor-pointer transition-all duration-200 group">
-                                            <div class="h-14 w-14 bg-primary-light text-primary rounded-full flex items-center justify-center mb-4 group-hover:scale-105 transition-transform">
-                                                <svg class="h-7 w-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                                             @dragover.prevent="clDragOver = true"
+                                             @dragleave.prevent="clDragOver = false"
+                                             @drop.prevent="handleCoverLetterDrop($event)"
+                                             :class="clDragOver ? 'border-primary bg-primary-light' : 'border-gray-300 bg-gray-50/50 hover:bg-gray-50 hover:border-primary/50'"
+                                             class="border-2 border-dashed rounded-2xl p-8 lg:p-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left transition-all duration-300 cursor-pointer group mb-10">
+                                            <div class="h-16 w-16 bg-primary rounded-full flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 transition-transform" :class="{ 'river-flow-bg': clDragOver }">
+                                                <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
                                             </div>
                                             <p class="font-bold text-primary-text mb-1">Upload your cover letter</p>
                                             <p class="text-sm text-gray-500">PDF, DOCX or RTF · Max 5MB</p>
@@ -550,23 +566,26 @@
                                     </div>
                                 </div>
 
-                                <div class="mt-8 pt-8 border-t border-gray-200 flex flex-col sm:flex-row items-center gap-4">
-                                    <button type="button" @click="step = 2" class="border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 flex items-center gap-2 order-3 sm:order-1 sm:mr-auto shadow-sm">
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
-                                        Previous
-                                    </button>
-                                    
-                                    <button type="button" class="border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 order-2 shadow-sm">
-                                        Save for later
-                                    </button>
-                                    
+                                <div class="mt-8 pt-8 border-t border-gray-200 flex flex-col sm:flex-row items-center gap-3">
+                                    <!-- Submit — top on mobile, right on desktop -->
                                     <button type="submit" 
                                             :disabled="!fileUploaded || coverLetter.length > 2000"
-                                            class="w-full sm:w-auto bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 shadow-sm flex items-center justify-center gap-2 order-1 sm:order-3">
+                                            class="w-full sm:w-auto sm:ml-auto bg-primary hover:bg-primary-hover disabled:opacity-50 disabled:cursor-not-allowed text-white text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 shadow-sm flex items-center justify-center gap-2 order-1 sm:order-3">
                                         Submit Application
-                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                             <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
                                         </svg>
+                                    </button>
+
+                                    <!-- Save for later — middle on mobile, center on desktop -->
+                                    <button type="button" class="w-full sm:w-auto justify-center border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 flex items-center gap-2 order-2 shadow-sm">
+                                        Save for later
+                                    </button>
+
+                                    <!-- Previous — bottom on mobile, left on desktop -->
+                                    <button type="button" @click="step = 2" class="w-full sm:w-auto justify-center border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 flex items-center gap-2 order-3 sm:order-1 sm:mr-auto shadow-sm">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 flex-shrink-0" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M7.707 14.707a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414l4-4a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l2.293 2.293a1 1 0 010 1.414z" clip-rule="evenodd" /></svg>
+                                        Previous
                                     </button>
                                 </div>
                             </div>
@@ -656,102 +675,245 @@
         
         <!-- Modal Container -->
         <div class="flex min-h-full items-center justify-center p-4 sm:p-6 lg:p-8">
-            <div class="relative transform overflow-hidden rounded-2xl bg-white shadow-2xl transition-all w-full max-w-3xl flex flex-col h-[85vh] border border-gray-100">
+            <div class="relative transform overflow-hidden rounded-2xl bg-white shadow-2xl transition-all w-full max-w-3xl flex flex-col h-[90vh] border border-gray-100">
+
                 <!-- Modal Header -->
-                <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50">
+                <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50 flex-shrink-0">
                     <div class="flex items-center gap-3">
                         <div class="h-10 w-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center font-bold text-sm border border-red-100">PDF</div>
                         <div>
-                            <h3 class="text-lg font-bold text-primary-text leading-tight" x-text="uploadedFileName"></h3>
+                            <h3 class="text-base font-bold text-primary-text leading-tight" x-text="uploadedFileName"></h3>
                             <p class="text-xs text-gray-500" x-text="uploadedFileSize + ' • View only'"></p>
                         </div>
                     </div>
-                    <button type="button" @click="showPreviewModal = false" class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
-                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
-                        </svg>
-                    </button>
-                </div>
-                
-                <!-- Modal Content (Scrollable Paper sheet) -->
-                <div class="flex-grow overflow-y-auto bg-gray-100 p-8 sm:p-12 flex justify-center">
-                    <div class="bg-white w-full max-w-2xl min-h-[800px] shadow-lg border border-gray-200 p-12 relative flex flex-col justify-between rounded-sm">
-                        <!-- Resume Details -->
-                        <div>
-                            <div class="text-center border-b-2 border-primary pb-6 mb-8">
-                                <h1 class="text-3xl font-bold text-gray-900 tracking-tight" x-text="uploadedFileName.replace(/\.[^/.]+$/, '')"></h1>
-                                <p class="text-sm text-gray-500 mt-2">sarahpeters@internconnect.com • <span x-text="phone"></span> • Lagos, Nigeria</p>
-                                <p class="text-sm text-primary font-medium mt-1">github.com/sarahpeters • linkedin.com/in/sarahpeters</p>
-                            </div>
-                            
-                            <div class="space-y-8 text-left">
-                                <!-- Professional Summary -->
-                                <div>
-                                    <h2 class="text-sm font-bold text-primary uppercase tracking-wider border-b border-gray-200 pb-1 mb-3">Professional Summary</h2>
-                                    <p class="text-sm text-gray-700 leading-relaxed">
-                                        Enthusiastic and detail-oriented Computer Science student with a strong foundation in frontend web technologies and modern frameworks. Passionate about building accessible, performant, and premium user experiences. Proven ability to work collaboratively in agile teams.
-                                    </p>
-                                </div>
-                                
-                                <!-- Education -->
-                                <div>
-                                    <h2 class="text-sm font-bold text-primary uppercase tracking-wider border-b border-gray-200 pb-1 mb-3">Education</h2>
-                                    <div class="space-y-4">
-                                        <div>
-                                            <div class="flex justify-between items-baseline">
-                                                <h3 class="text-sm font-bold text-gray-900">B.Sc. in Computer Science (First Class Honours)</h3>
-                                                <span class="text-xs text-gray-500 font-medium">2022 - Present</span>
-                                            </div>
-                                            <p class="text-sm text-gray-600">University of Lagos, Nigeria</p>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Experience -->
-                                <div>
-                                    <h2 class="text-sm font-bold text-primary uppercase tracking-wider border-b border-gray-200 pb-1 mb-3">Professional Experience</h2>
-                                    <div class="space-y-4">
-                                        <div>
-                                            <div class="flex justify-between items-baseline">
-                                                <h3 class="text-sm font-bold text-gray-900">Frontend Developer Intern</h3>
-                                                <span class="text-xs text-gray-500 font-medium">Jan 2026 - Present</span>
-                                            </div>
-                                            <p class="text-sm text-gray-600">TechLabs Nigeria, Lagos</p>
-                                            <ul class="list-disc list-inside text-xs text-gray-600 mt-2 space-y-1.5 leading-relaxed">
-                                                <li>Collaborated with design teams to translate high-fidelity Figma mockups into clean, semantic HTML/CSS code.</li>
-                                                <li>Integrated interactive states and client-side logic using Alpine.js.</li>
-                                                <li>Improved website loading speed by 25% through asset optimization and Tailwind pruning.</li>
-                                            </ul>
-                                        </div>
-                                    </div>
-                                </div>
-                                
-                                <!-- Skills -->
-                                <div>
-                                    <h2 class="text-sm font-bold text-primary uppercase tracking-wider border-b border-gray-200 pb-1 mb-3">Technical Skills</h2>
-                                    <div class="grid grid-cols-2 gap-4">
-                                        <div>
-                                            <p class="text-xs font-bold text-gray-800 uppercase tracking-wider">Languages & Frameworks</p>
-                                            <p class="text-xs text-gray-600 mt-1">PHP, JavaScript, HTML5, CSS3, Tailwind CSS, Alpine.js</p>
-                                        </div>
-                                        <div>
-                                            <p class="text-xs font-bold text-gray-800 uppercase tracking-wider">Tools & Methods</p>
-                                            <p class="text-xs text-gray-600 mt-1">Git, GitHub, VS Code, Responsive Design, REST APIs</p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <!-- Footer -->
-                        <div class="border-t border-gray-200 pt-6 mt-12 text-center">
-                            <p class="text-[10px] text-gray-400">Verified by InternConnect Credentialing Engine</p>
-                        </div>
+                    <div class="flex items-center gap-3">
+                        <!-- Page indicator -->
+                        <span class="text-xs text-gray-400 font-medium hidden sm:inline">3 pages</span>
+                        <button type="button" @click="showPreviewModal = false" class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
                     </div>
                 </div>
                 
+                <!-- Modal Content — Scrollable multi-page document -->
+                <div class="flex-grow overflow-y-auto bg-gray-200/60" style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+
+                    <!-- ═══ PAGE 1 ═══ -->
+                    <div class="bg-white w-full max-w-2xl shadow-md border border-gray-200 rounded-sm" style="padding: 48px 48px 40px;">
+                        <!-- Watermark -->
+                        <div class="relative">
+                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="opacity: 0.025; transform: rotate(-12deg);">
+                                <span class="font-bold text-primary" style="font-size: 48px; letter-spacing: 0.05em;">INTERNCONNECT</span>
+                            </div>
+
+                            <!-- Header -->
+                            <div class="text-center pb-6 mb-8" style="border-bottom: 2px solid #4F46E5;">
+                                <h1 class="font-bold text-gray-900" style="font-size: 22px; letter-spacing: -0.02em;" x-text="uploadedFileName.replace(/\.[^/.]+$/, '')"></h1>
+                                <p class="text-gray-500 mt-2" style="font-size: 12px;">sarahpeters@internconnect.com &nbsp;•&nbsp; <span x-text="phone"></span> &nbsp;•&nbsp; Lagos, Nigeria</p>
+                                <p class="text-primary font-medium mt-1" style="font-size: 12px;">github.com/sarahpeters &nbsp;•&nbsp; linkedin.com/in/sarahpeters</p>
+                            </div>
+
+                            <!-- Professional Summary -->
+                            <div class="mb-7">
+                                <h2 class="font-bold text-primary uppercase mb-2" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Professional Summary</h2>
+                                <p class="text-gray-700 leading-relaxed" style="font-size: 12px;">Enthusiastic and detail-oriented Computer Science student with a strong foundation in frontend web technologies and modern frameworks. Passionate about building accessible, performant, and premium user experiences. Proven ability to work collaboratively in agile teams and deliver production-quality code under tight deadlines.</p>
+                            </div>
+
+                            <!-- Education -->
+                            <div class="mb-7">
+                                <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Education</h2>
+                                <div class="flex justify-between items-start">
+                                    <div>
+                                        <p class="font-bold text-gray-900" style="font-size: 12px;">B.Sc. in Computer Science (First Class Honours)</p>
+                                        <p class="text-gray-600" style="font-size: 11px;">University of Lagos, Nigeria</p>
+                                        <p class="text-gray-500 mt-1" style="font-size: 10px;">Relevant Courses: Data Structures, Web Development, Database Systems, Software Engineering</p>
+                                    </div>
+                                    <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">2022 – Present</span>
+                                </div>
+                            </div>
+
+                            <!-- Professional Experience -->
+                            <div class="mb-7">
+                                <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Professional Experience</h2>
+                                <div class="mb-4">
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="font-bold text-gray-900" style="font-size: 12px;">Frontend Developer Intern</p>
+                                            <p class="text-gray-600" style="font-size: 11px;">TechLabs Nigeria, Lagos</p>
+                                        </div>
+                                        <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">Jan 2026 – Present</span>
+                                    </div>
+                                    <ul style="list-style: disc; padding-left: 16px; margin-top: 6px;">
+                                        <li class="text-gray-600" style="font-size: 11px; margin-bottom: 3px;">Collaborated with design teams to translate high-fidelity Figma mockups into clean, semantic HTML/CSS code.</li>
+                                        <li class="text-gray-600" style="font-size: 11px; margin-bottom: 3px;">Integrated interactive states and client-side logic using Alpine.js, improving UX responsiveness by 40%.</li>
+                                        <li class="text-gray-600" style="font-size: 11px;">Improved website loading speed by 25% through asset optimization and Tailwind pruning.</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <div class="flex justify-between items-start">
+                                        <div>
+                                            <p class="font-bold text-gray-900" style="font-size: 12px;">Web Development Assistant (Volunteer)</p>
+                                            <p class="text-gray-600" style="font-size: 11px;">Lagos State University Tech Hub</p>
+                                        </div>
+                                        <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">Jun 2024 – Dec 2025</span>
+                                    </div>
+                                    <ul style="list-style: disc; padding-left: 16px; margin-top: 6px;">
+                                        <li class="text-gray-600" style="font-size: 11px; margin-bottom: 3px;">Built and maintained the hub's internal learning portal using PHP and MySQL.</li>
+                                        <li class="text-gray-600" style="font-size: 11px;">Mentored 15+ junior students on HTML, CSS, and JavaScript fundamentals.</li>
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Page number -->
+                            <div class="text-center mt-8" style="border-top: 1px solid #f3f4f6; padding-top: 12px;">
+                                <span class="text-gray-300" style="font-size: 9px;">Page 1 of 3</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ═══ PAGE 2 ═══ -->
+                    <div class="bg-white w-full max-w-2xl shadow-md border border-gray-200 rounded-sm" style="padding: 48px 48px 40px;">
+                        <!-- Technical Skills -->
+                        <div class="mb-7">
+                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Technical Skills</h2>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Languages &amp; Frameworks</p>
+                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">PHP, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Alpine.js, Vue.js (basics)</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Tools &amp; Methods</p>
+                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">Git, GitHub, VS Code, Figma, Agile/Scrum, REST APIs, MySQL, Postman</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Soft Skills</p>
+                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">Team collaboration, critical thinking, attention to detail, technical writing</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Languages Spoken</p>
+                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">English (Fluent), Yoruba (Native)</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Projects -->
+                        <div class="mb-7">
+                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Projects</h2>
+                            <div class="mb-4">
+                                <div class="flex justify-between items-start">
+                                    <p class="font-bold text-gray-900" style="font-size: 12px;">InternConnect – Internship Platform UI</p>
+                                    <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">2025</span>
+                                </div>
+                                <p class="text-gray-600 mt-1" style="font-size: 11px;">Designed and built the candidate-facing application flow for an internship management platform using PHP, Alpine.js, and Tailwind CSS. Implemented multi-step forms, file uploads, drag-and-drop, and real-time validation.</p>
+                                <p class="text-primary mt-1" style="font-size: 10px;">github.com/sarahpeters/internconnect-ui</p>
+                            </div>
+                            <div>
+                                <div class="flex justify-between items-start">
+                                    <p class="font-bold text-gray-900" style="font-size: 12px;">Campus Event Scheduler – Web App</p>
+                                    <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">2024</span>
+                                </div>
+                                <p class="text-gray-600 mt-1" style="font-size: 11px;">Full-stack scheduling application for student clubs. Features include RSVP management, email notifications, and an admin dashboard. Built with PHP/MySQL backend and vanilla JS frontend.</p>
+                                <p class="text-primary mt-1" style="font-size: 10px;">github.com/sarahpeters/campus-scheduler</p>
+                            </div>
+                        </div>
+
+                        <!-- Certifications -->
+                        <div class="mb-7">
+                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Certifications</h2>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Responsive Web Design — freeCodeCamp</p>
+                                    <span class="text-gray-500" style="font-size: 10px;">2023</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">JavaScript Algorithms &amp; Data Structures — freeCodeCamp</p>
+                                    <span class="text-gray-500" style="font-size: 10px;">2023</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Git &amp; GitHub Fundamentals — LinkedIn Learning</p>
+                                    <span class="text-gray-500" style="font-size: 10px;">2024</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Page number -->
+                        <div class="text-center mt-8" style="border-top: 1px solid #f3f4f6; padding-top: 12px;">
+                            <span class="text-gray-300" style="font-size: 9px;">Page 2 of 3</span>
+                        </div>
+                    </div>
+
+                    <!-- ═══ PAGE 3 ═══ -->
+                    <div class="bg-white w-full max-w-2xl shadow-md border border-gray-200 rounded-sm" style="padding: 48px 48px 40px;">
+                        <!-- Awards & Achievements -->
+                        <div class="mb-7">
+                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Awards &amp; Achievements</h2>
+                            <div class="space-y-2">
+                                <div class="flex justify-between">
+                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Best Frontend Project — UNILAG Tech Fair 2025</p>
+                                    <span class="text-gray-500" style="font-size: 10px;">2025</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Dean's List (Top 5% GPA) — University of Lagos</p>
+                                    <span class="text-gray-500" style="font-size: 10px;">2022–2024</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Hackathon Runner-Up — Lagos Startup Weekend</p>
+                                    <span class="text-gray-500" style="font-size: 10px;">2024</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Extracurricular -->
+                        <div class="mb-7">
+                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Extracurricular Activities</h2>
+                            <div class="space-y-3">
+                                <div>
+                                    <p class="font-bold text-gray-900" style="font-size: 12px;">Vice President — Computer Science Students Association (CSSA)</p>
+                                    <p class="text-gray-600" style="font-size: 11px;">Organized 3 annual hackathons, managing 200+ participants and sponsor coordination.</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-900" style="font-size: 12px;">Technical Writer — UNILAG Tech Blog</p>
+                                    <p class="text-gray-600" style="font-size: 11px;">Published 12 articles on modern frontend practices reaching 5,000+ monthly readers.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- References -->
+                        <div class="mb-7">
+                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">References</h2>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                                <div>
+                                    <p class="font-bold text-gray-900" style="font-size: 11px;">Dr. Adewale Okonkwo</p>
+                                    <p class="text-gray-600" style="font-size: 10px;">Head of Department, Computer Science</p>
+                                    <p class="text-gray-500" style="font-size: 10px;">University of Lagos</p>
+                                    <p class="text-primary" style="font-size: 10px;">a.okonkwo@unilag.edu.ng</p>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-gray-900" style="font-size: 11px;">Mr. Emeka Nwosu</p>
+                                    <p class="text-gray-600" style="font-size: 10px;">Lead Engineer, TechLabs Nigeria</p>
+                                    <p class="text-gray-500" style="font-size: 10px;">Lagos, Nigeria</p>
+                                    <p class="text-primary" style="font-size: 10px;">e.nwosu@techlabs.ng</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Verification Footer -->
+                        <div class="text-center mt-10" style="border-top: 1px solid #e5e7eb; padding-top: 16px;">
+                            <div class="inline-flex items-center gap-2">
+                                <svg class="h-3 w-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
+                                <span class="text-gray-400" style="font-size: 9px;">Verified by InternConnect Credentialing Engine</span>
+                            </div>
+                            <p class="text-gray-300 mt-1" style="font-size: 9px;">Page 3 of 3</p>
+                        </div>
+                    </div>
+
+                </div>
+                
                 <!-- Modal Footer -->
-                <div class="px-6 py-4 border-t border-gray-100 flex justify-end gap-3 bg-gray-50/50">
+                <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50 flex-shrink-0">
+                    <span class="text-xs text-gray-400">Scroll to view all pages</span>
                     <button type="button" @click="showPreviewModal = false" class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition active:scale-95 shadow-sm">
                         Close Preview
                     </button>

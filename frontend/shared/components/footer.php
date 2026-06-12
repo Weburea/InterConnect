@@ -12,7 +12,7 @@ declare(strict_types=1);
             <!-- Brand Column -->
             <div class="col-span-2 md:col-span-1 flex flex-col space-y-4">
                 <a href="<?= url('/') ?>" class="flex-shrink-0 flex items-center">
-                    <span class="text-2xl font-bold text-gray-900">Intern<span class="text-primary">Connect</span></span>
+                    <img src="<?= asset('assets/images/logos/logo_black_name.svg') ?>" alt="InternConnect" class="h-6 w-auto">
                 </a>
                 <p class="text-sm text-gray-500 max-w-xs leading-relaxed">
                     Global Connection Hub — Connecting talented candidates and students with global internship opportunities.

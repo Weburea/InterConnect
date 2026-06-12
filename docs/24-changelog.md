@@ -230,3 +230,83 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Changed
 - **`InternshipController::apply()`**: Added `id`, `slug`, and `slug` variable to the view data passed to the application template so the form's `action` URL can be dynamically constructed.
 
+---
+
+## [0.8.1] - 2026-06-12 — Application Form Mobile & UX Fixes
+
+### Fixed
+- **Mobile Layout — "Next: Cover Letter" Button**: Changed button order on mobile using `order-1 sm:order-2` so the primary CTA appears first (top) and "Previous" appears last (bottom) on narrow screens, matching mobile-first UX patterns.
+- **Salary Expectation Input Spacing**: Replaced `pl-10` + inline `padding-left` with a consistent `pl-12` Tailwind class to create correct spacing between the `$` symbol and the user's typed/placeholder text, matching the alignment of the Job Title and Company fields.
+- **Salary Icon Display**: Fixed a broken SVG render caused by an invalid Tailwind size class (`h-4.5 w-4.5`). Changed to the standard `h-5 w-5` so the currency icon now renders correctly.
+- **Employer Questions Divider Alignment**: Removed the leading `<div class="flex-grow h-px">` from the "Answer these questions from the employer" divider so the label left-aligns naturally with the form fields.
+- **Placeholder Text Cleanup**: Removed the `e.g.` prefix from Job Title (`Frontend Developer Intern`), Company (`TechLabs Nigeria`), and Salary (`2,500`) placeholders for a cleaner, more direct input experience.
+- **Button Text Wrapping**: Wrapped "View File" and "Delete" button text in `<span style="white-space: nowrap;">` and added `flex-shrink-0` to prevent text from breaking onto two lines on small screens.
+- **Document Visualizer Height**: Constrained the Document Visualizer mock preview panel to `max-h-56` with `overflow-y-auto` so it scrolls internally and doesn't push the resume upload step layout.
+
+### Changed
+- **Cover Letter Drag-and-Drop**: Added `clDragOver` state variable and `handleCoverLetterDrop()` / `processCoverLetterFile()` methods to the Alpine.js `x-data` object, refactoring the cover letter file upload to support drag-and-drop natively, consistent with the resume drag-and-drop UX.
+- **Final Statement Buttons — Equal Width on Mobile**: All three buttons on Step 3 (Previous, Save for Later, Submit Application) now use `w-full sm:w-auto` to ensure equal full-width display on mobile devices.
+
+---
+
+## [0.8.2] - 2026-06-12 — Multi-Page Resume Preview Modal
+
+### Added
+- **Full-Screen Preview Modal**: Rebuilt the document preview modal (`showPreviewModal`) on the Resume step into a full three-page scrollable resume experience:
+  - **Page 1**: Candidate header, Professional Summary, Education, Professional Experience (2 roles).
+  - **Page 2**: Technical Skills (4 categories), Projects (2), Certifications (3).
+  - **Page 3**: Awards & Achievements, Extracurriculars, References, and a verified credential footer stamp.
+- **"Scroll to view all pages"** hint in the modal footer and a **"3 pages"** indicator in the modal header for desktop screens.
+- Each page is rendered as a separate white card with shadow, separated by a dark gray document-background container.
+
+### Changed
+- Modal height increased to `h-[90vh]` to provide a more immersive viewing area.
+- Modal footer restructured to a `flex justify-between` layout to accommodate the new scroll hint alongside the Close button.
+
+---
+
+## [0.8.3] - 2026-06-12 — Brand Logo Integration
+
+### Added
+- **Favicon**: Added `logo_color.svg` as the `<link rel="icon">` in both `frontend/shared/layouts/app.php` and `frontend/shared/layouts/auth.php`, ensuring the brand icon appears consistently on all browser tabs across every page.
+
+### Changed
+- **Navbar Logo**: Replaced the plain text-based `InternConnect` wordmark in `frontend/shared/components/navbar.php` with the full `logo_color_name.svg` brand logo image, served via the `asset()` helper.
+- **Footer Logo**: Updated `frontend/shared/components/footer.php` to render `logo_black_name.svg` instead of the text-based wordmark, providing a high-contrast brand treatment in the footer across all pages.
+
+---
+
+## [0.9.0] - 2026-06-12 — Global Page Loading Animation
+
+### Added
+- **Global Loading Screen** (`frontend/shared/components/loader.php`): Created a new self-contained PHP component that renders a full-screen animated page loader using the official `logo_color_loading.svg` brand graphic.
+  - The loader uses an **animated SVG** that splits the unified brand logo path into individual interactive layers:
+    - **Left Anchor Circle**: Scales up (`1.08×`) and glows brand violet (`#4F47E6`) when the bouncing ball makes contact.
+    - **Bridge Path**: Static connecting curve matching the official brand logo geometry.
+    - **Right Anchor Circle**: Scales up (`1.12×`) and flashes a success-green micro-interaction accent (`#10B981`) on ball impact.
+    - **Bouncing Ball**: A vibrant indigo circle (`#6969F9`) that travels along a realistic parabolic arc between the two anchors, using `cubic-bezier` easing to simulate natural gravity (ease-out rising, ease-in falling).
+  - An **"Loading InterConnect"** label with `animate-pulse` displays below the graphic.
+  - A **vanilla JS `window.load` handler** fades the overlay to `opacity: 0` over `500ms` then sets `display: none`, with a `readyState` guard to safely dismiss the loader if the page is already loaded when the script executes.
+- **Loader Injected Globally**: The `loader.php` component is included at the top of the `<body>` tag in both `frontend/shared/layouts/app.php` and `frontend/shared/layouts/auth.php`, covering all pages site-wide (landing, internship listing, detail, login, register, application form, etc.).
+
+---
+
+## [0.9.1] - 2026-06-12 — Loader Optimization & Timing Control
+
+### Changed
+- **Fixed Loading Duration**: Configured the global loading screen (`frontend/shared/components/loader.php`) to remain visible for exactly `8` seconds (`8000ms`) to allow the high-fidelity SVG brand animation to display fully and play out naturally.
+- **Scroll Lock during Loading**: Added body scroll-lock (`overflow: hidden`) while the loader is active to prevent page scrolling behind the loading screen, restoring normal scrolling on dismissal.
+- **Conditional Loader Inclusion**: Wrapped the loader include statement in `frontend/shared/layouts/app.php` and `frontend/shared/layouts/auth.php` with a check for `$showLoader ?? true`. This allows future back-end/dashboard pages using these layouts to opt-out of the loading animation by passing `'showLoader' => false` from the controller.
+
+---
+
+## [0.9.2] - 2026-06-12 — High-Fidelity Loader Color Animation & Styling Fixes
+
+### Changed
+- **Premium Loader Color Bounce**: Updated the global page loader's SVG animation to transition dynamically between the design system's primary purple (`#4F47E6`) and primary black (`#191C1D`).
+  - **Left Anchor & Ball origin**: Set to primary brand purple (`#4F47E6`).
+  - **Right Anchor**: Set to primary black (`#191C1D`).
+  - **Dynamic Transition**: The bouncing ball and bridge path animate in sync, taking the brand purple color when the ball is at the left impact state, and transitioning to primary black when the ball reaches the right impact state.
+- **Fixed Layout and Z-Index Conflicts**: Ensured inline `z-index: 9999999 !important;` prevents any layout elements, panels, or navbars from showing through the loading screen.
+- **Unified Branding Elements**: Integrated favicons, responsive brand logos (`logo_color_name.svg` and `logo_black_name.svg`) across login, register, navbar, and footer pages, aligning the platform's layout with the design standards.
+
