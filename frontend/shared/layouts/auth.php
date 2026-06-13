@@ -37,5 +37,8 @@ declare(strict_types=1);
         <?= $content ?>
     </main>
 
+    <!-- Animated Favicon -->
+    <script src="<?= asset('assets/js/favicon-animator.js') ?>"></script>
+
 </body>
 </html>

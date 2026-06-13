@@ -12,9 +12,13 @@ use App\Controllers\CandidateController;
 
 $router->get('/', [HomeController::class, 'index']);
 $router->get('/login', [AuthController::class, 'login']);
+$router->post('/login', [AuthController::class, 'loginPost']);
 $router->get('/register', [AuthController::class, 'register']);
+$router->post('/register', [AuthController::class, 'registerPost']);
+$router->get('/welcome', [AuthController::class, 'welcome']);
 $router->get('/internships', [InternshipController::class, 'index']);
 $router->get('/internship/{slug}', [InternshipController::class, 'show']);
 $router->get('/apply/{slug}', [InternshipController::class, 'apply']);
 $router->post('/apply/{slug}', [CandidateController::class, 'submitApplication']);
+
 

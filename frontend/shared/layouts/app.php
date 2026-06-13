@@ -43,5 +43,8 @@ declare(strict_types=1);
     <!-- Footer Component Placeholder -->
     <?php include dirname(__DIR__) . '/components/footer.php'; ?>
 
+    <!-- Animated Favicon -->
+    <script src="<?= asset('assets/js/favicon-animator.js') ?>"></script>
+
 </body>
 </html>

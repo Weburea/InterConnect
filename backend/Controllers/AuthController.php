@@ -15,10 +15,38 @@ class AuthController extends Controller
         ], 'auth');
     }
 
+    public function loginPost(): void
+    {
+        $email = $_POST['email'] ?? '';
+        $name = 'Sarah';
+        if (!empty($email)) {
+            $parts = explode('@', $email);
+            $name = ucfirst($parts[0]);
+        }
+        header('Location: ' . url('/welcome?name=' . urlencode($name)));
+        exit;
+    }
+
     public function register(): void
     {
         $this->renderView('auth/register', [
             'title' => 'Register - InternConnect'
+        ], 'auth');
+    }
+
+    public function registerPost(): void
+    {
+        $name = $_POST['name'] ?? 'Sarah';
+        header('Location: ' . url('/welcome?name=' . urlencode($name)));
+        exit;
+    }
+
+    public function welcome(): void
+    {
+        $name = $_GET['name'] ?? 'Sarah';
+        $this->renderView('auth/welcome', [
+            'title' => 'Welcome to InterConnect',
+            'name' => $name
         ], 'auth');
     }
 }
