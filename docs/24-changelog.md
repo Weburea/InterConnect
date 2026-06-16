@@ -23,6 +23,24 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.9.3] - 2026-06-16
+
+### Added
+- Created external customized CSS files in `public/assets/css/` to hold scoped styles for:
+  - [dashboard.css](file:///c:/xampp/htdocs/InterConnect/public/assets/css/dashboard.css) (Extracted from candidate dashboard view and layout)
+  - [application.css](file:///c:/xampp/htdocs/InterConnect/public/assets/css/application.css) (Extracted from candidate application view)
+  - [application-success.css](file:///c:/xampp/htdocs/InterConnect/public/assets/css/application-success.css) (Extracted from candidate application success view)
+  - [welcome.css](file:///c:/xampp/htdocs/InterConnect/public/assets/css/welcome.css) (Extracted from authentication welcome view)
+  - [welcome_pro.css](file:///c:/xampp/htdocs/InterConnect/public/assets/css/welcome_pro.css) (Extracted from authentication welcome pro view)
+- Implemented dynamic stylesheet loader support (`$extraCss`) in layouts [app.php](file:///c:/xampp/htdocs/InterConnect/frontend/shared/layouts/app.php) and [auth.php](file:///c:/xampp/htdocs/InterConnect/frontend/shared/layouts/auth.php) to link external CSS pages inside the `<head>` of templates.
+
+### Fixed
+- **Mobile Topnav Usability**: Optimized candidate dashboard top header layout for narrow viewports (max-width: 900px):
+  - Hidden the `.db-topnav-spacer` to prevent layout spacing competition.
+  - Allowed `.db-search` input to stretch to full available width.
+  - Wrapped "Sign Out" text in a span (`.db-signout-text`) and hid it on mobile.
+  - Formatted the "Sign Out" button into a clean `38px` circular icon button, matching the settings and notification circular icons to prevent text wrapping/breaking.
+
 ### Planned
 
 - Candidate job matching engine optimization

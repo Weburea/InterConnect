@@ -18,6 +18,11 @@ declare(strict_types=1);
     <link rel="icon" type="image/svg+xml" href="<?= asset('assets/images/logos/logo_color.svg') ?>">
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
+    <?php if (isset($extraCss)): ?>
+        <?php foreach ((array)$extraCss as $cssPath): ?>
+            <link rel="stylesheet" href="<?= asset($cssPath) ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -25,7 +30,7 @@ declare(strict_types=1);
     <!-- Alpine.js -->
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 </head>
-<body class="font-sans antialiased text-gray-900 bg-white min-h-screen flex">
+<body class="font-sans antialiased text-gray-900">
     
     <!-- Global Page Loader -->
     <?php if (($showLoader ?? true) === true): ?>

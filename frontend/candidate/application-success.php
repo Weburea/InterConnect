@@ -1,119 +1,97 @@
-<!-- Application Success Page -->
-<div x-data="{ visible: false }" x-init="setTimeout(() => visible = true, 100)" class="min-h-screen bg-[#F8FAFC] flex items-center justify-center font-sans px-4 py-16">
-    
-    <div class="w-full max-w-2xl"
-         x-show="visible"
-         x-transition:enter="transition ease-out duration-500"
-         x-transition:enter-start="opacity-0 translate-y-4"
-         x-transition:enter-end="opacity-100 translate-y-0">
-        
-        <!-- Success Card -->
-        <div class="bg-white rounded-3xl shadow-lg border border-gray-100 overflow-hidden">
-            
-            <!-- Header Band -->
-            <div class="bg-gradient-to-r from-indigo-600 to-violet-700 px-8 py-10 text-center relative overflow-hidden">
-                <!-- Subtle Background Pattern -->
-                <div class="absolute inset-0 opacity-10" style="background-image: url('data:image/svg+xml,%3Csvg width=\'30\' height=\'30\' viewBox=\'0 0 30 30\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'%23ffffff\' fill-opacity=\'0.4\'%3E%3Ccircle cx=\'15\' cy=\'15\' r=\'2\'/%3E%3C/g%3E%3C/svg%3E'); background-size: 30px 30px;"></div>
-                
-                <!-- Animated Checkmark -->
-                <div class="relative inline-flex items-center justify-center h-20 w-20 mx-auto mb-5">
-                    <div class="absolute inset-0 bg-white/20 rounded-full animate-ping opacity-50"></div>
-                    <div class="relative flex items-center justify-center h-20 w-20 bg-white/25 backdrop-blur-sm rounded-full border-2 border-white/40">
-                        <svg class="h-10 w-10 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                        </svg>
-                    </div>
-                </div>
-                
-                <h1 class="text-2xl font-bold text-white tracking-tight mb-1">Application Submitted!</h1>
-                <p class="text-indigo-100 text-sm">You're one step closer to your dream internship.</p>
-            </div>
+<?php
+/**
+ * View: Application Success
+ * Rendered after a candidate successfully applies for an internship.
+ * Layout: app (default layout includes navbar and footer)
+ */
 
-            <!-- Body -->
-            <div class="px-8 py-8">
-                
-                <!-- Application Reference Summary -->
-                <div class="bg-mainbg rounded-2xl p-5 mb-8 border border-brandBorder">
-                    <p class="text-xs font-bold uppercase tracking-widest text-gray-400 mb-4">Application Summary</p>
-                    <div class="space-y-3">
-                        <div class="flex items-center justify-between text-sm">
-                            <span class="text-gray-500 font-medium">Company</span>
-                            <span class="font-semibold text-primary-text"><?= htmlspecialchars($internship['company'] ?? 'Company') ?></span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm border-t border-gray-100 pt-3">
-                            <span class="text-gray-500 font-medium">Role</span>
-                            <span class="font-semibold text-primary-text"><?= htmlspecialchars($internship['title'] ?? 'Internship') ?></span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm border-t border-gray-100 pt-3">
-                            <span class="text-gray-500 font-medium">Submitted</span>
-                            <span class="font-semibold text-primary-text"><?= htmlspecialchars($applicationData['submitted_at'] ?? date('Y-m-d H:i:s')) ?></span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm border-t border-gray-100 pt-3">
-                            <span class="text-gray-500 font-medium">Resume</span>
-                            <span class="font-semibold text-emerald-600"><?= htmlspecialchars($applicationData['resume_name'] ?? '—') ?></span>
-                        </div>
-                        <div class="flex items-center justify-between text-sm border-t border-gray-100 pt-3">
-                            <span class="text-gray-500 font-medium">Status</span>
-                            <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">
-                                <span class="h-1.5 w-1.5 rounded-full bg-emerald-500 inline-block"></span>
-                                Under Review
-                            </span>
-                        </div>
-                    </div>
-                </div>
+$companyName = $internship['company'] ?? 'Innovate Tech Group';
+?>
+<?php
+$extraCss = ['assets/css/application-success.css'];
+?>
 
-                <!-- What Happens Next -->
-                <div class="mb-8">
-                    <h2 class="text-sm font-bold text-primary-text uppercase tracking-wider mb-4">What happens next?</h2>
-                    <div class="space-y-4">
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary-light text-primary text-xs font-bold flex items-center justify-center border border-primary/20">1</div>
-                            <div>
-                                <p class="text-sm font-semibold text-primary-text">Application Review</p>
-                                <p class="text-xs text-gray-500 mt-0.5">The recruiter will review your application within 3–5 business days.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary-light text-primary text-xs font-bold flex items-center justify-center border border-primary/20">2</div>
-                            <div>
-                                <p class="text-sm font-semibold text-primary-text">Interview Invitation</p>
-                                <p class="text-xs text-gray-500 mt-0.5">If shortlisted, you'll receive an interview schedule via email.</p>
-                            </div>
-                        </div>
-                        <div class="flex gap-4">
-                            <div class="flex-shrink-0 h-8 w-8 rounded-full bg-primary-light text-primary text-xs font-bold flex items-center justify-center border border-primary/20">3</div>
-                            <div>
-                                <p class="text-sm font-semibold text-primary-text">Final Decision</p>
-                                <p class="text-xs text-gray-500 mt-0.5">You'll be notified of the hiring decision within 2 weeks.</p>
-                            </div>
-                        </div>
-                    </div>
-                </div>
+<div class="app-succ-page">
+    <div class="app-succ-grid">
 
-                <!-- CTA Buttons -->
-                <div class="flex flex-col sm:flex-row gap-3 pt-4 border-t border-gray-100">
-                    <a href="<?= url('/internships') ?>" class="flex-1 flex items-center justify-center gap-2 border border-brandBorder text-gray-700 text-sm font-semibold py-3 px-6 rounded-xl transition hover:bg-gray-50 active:scale-95 shadow-sm">
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-                        </svg>
-                        Browse More Roles
-                    </a>
-                    <a href="<?= url('/') ?>" class="flex-1 flex items-center justify-center gap-2 bg-primary text-white text-sm font-semibold py-3 px-6 rounded-xl transition hover:bg-primary-hover active:scale-95 shadow-sm">
-                        Back to Home
-                        <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
-                        </svg>
-                    </a>
-                </div>
-            </div>
-
-            <!-- Footer Note -->
-            <div class="px-8 py-5 bg-gray-50 border-t border-gray-100 text-center">
-                <p class="text-xs text-gray-400">
-                    Confirmation sent to <span class="font-semibold text-gray-600">sarahpeters@internconnect.com</span>
-                </p>
+        <!-- Left: Image Card -->
+        <!-- Note: We are using a placeholder or an existing image with a CSS tint to mimic the mockup's aesthetic -->
+        <div class="app-succ-card" role="img" aria-label="Professional office">
+            <img src="<?= asset('assets/images/homepage_hero_illustration.png') ?>" alt="Office environment">
+            <div class="app-succ-card-overlay" aria-hidden="true"></div>
+            <div class="app-succ-card-overlay-2" aria-hidden="true"></div>
+            <div class="app-succ-card-quote">
+                <h3>The next chapter of your<br>career starts here.</h3>
+                <div class="app-succ-card-bar" aria-hidden="true"></div>
             </div>
         </div>
 
+        <!-- Right: Content -->
+        <div class="app-succ-right">
+
+            <!-- Checkmark Badge -->
+            <div class="app-succ-badge" aria-hidden="true">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                </svg>
+            </div>
+
+            <!-- Heading -->
+            <h1 class="app-succ-h1">
+                Application Submitted<br>Successfully!
+            </h1>
+
+            <!-- Subtitle -->
+            <p class="app-succ-sub">
+                We've sent your application to <strong><?= htmlspecialchars($companyName) ?></strong>. You can track its status and communicate with recruiters in your dashboard.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="app-succ-actions">
+                <a href="<?= url('/dashboard') ?>" class="app-succ-btn-dash">
+                    <span>Go to Dashboard</span>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                    </svg>
+                </a>
+                <a href="<?= url('/internships') ?>" class="app-succ-btn-track">
+                    <span>Track Application</span>
+                    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                    </svg>
+                </a>
+            </div>
+
+            <div class="app-succ-divider"></div>
+
+            <!-- Current Status -->
+            <div class="app-succ-status">
+                <div class="app-succ-icons">
+                    <!-- Document icon -->
+                    <div class="app-succ-icon-circle">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                        </svg>
+                    </div>
+                    <!-- Send icon (active) -->
+                    <div class="app-succ-icon-circle is-active">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+                        </svg>
+                    </div>
+                    <!-- Clock icon -->
+                    <div class="app-succ-icon-circle">
+                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                </div>
+                <div class="app-succ-status-text">
+                    <span class="app-succ-status-label">Current Status</span>
+                    <span class="app-succ-status-val">Application under initial review</span>
+                </div>
+            </div>
+
+        </div>
     </div>
 </div>

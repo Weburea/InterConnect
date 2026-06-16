@@ -23,7 +23,7 @@ class AuthController extends Controller
             $parts = explode('@', $email);
             $name = ucfirst($parts[0]);
         }
-        header('Location: ' . url('/welcome?name=' . urlencode($name)));
+        header('Location: ' . url('/welcome-pro?name=' . urlencode($name)));
         exit;
     }
 
@@ -45,7 +45,16 @@ class AuthController extends Controller
     {
         $name = $_GET['name'] ?? 'Sarah';
         $this->renderView('auth/welcome', [
-            'title' => 'Welcome to InterConnect',
+            'title' => 'Welcome - InterConnect',
+            'name' => $name
+        ], 'auth');
+    }
+
+    public function welcomePro(): void
+    {
+        $name = $_GET['name'] ?? 'Sarah';
+        $this->renderView('auth/welcome_pro', [
+            'title' => 'Welcome to Pro - InterConnect',
             'name' => $name
         ], 'auth');
     }

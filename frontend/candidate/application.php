@@ -1,21 +1,6 @@
-<style>
-@keyframes riverFlow {
-    0% {
-        background-position: 0% 50%;
-    }
-    50% {
-        background-position: 100% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-.river-flow-bg {
-    background: linear-gradient(270deg, #4F47E6, #6366F1, #8F83FF, #4F47E6);
-    background-size: 400% 400%;
-    animation: riverFlow 3s ease infinite;
-}
-</style>
+<?php
+$extraCss = ['assets/css/application.css'];
+?>
 
 <div x-data="{ 
     step: 1, 
@@ -23,6 +8,8 @@
     fileUploaded: false, 
     uploadedFileName: '', 
     uploadedFileSize: '', 
+    uploadedFileUrl: '', 
+    uploadedFileExt: '', 
     dragOver: false, 
     clDragOver: false,
     showPreviewModal: false, 
@@ -57,14 +44,25 @@
             alert('Unsupported file type. Please upload a PDF, DOCX, or RTF.');
             return;
         }
+        // Revoke any previous object URL to avoid memory leaks
+        if (this.uploadedFileUrl) {
+            URL.revokeObjectURL(this.uploadedFileUrl);
+        }
         this.uploadedFileName = file.name;
         this.uploadedFileSize = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+        this.uploadedFileExt = ext;
+        this.uploadedFileUrl = URL.createObjectURL(file);
         this.fileUploaded = true;
     },
     removeResume() {
+        if (this.uploadedFileUrl) {
+            URL.revokeObjectURL(this.uploadedFileUrl);
+        }
         this.fileUploaded = false;
         this.uploadedFileName = '';
         this.uploadedFileSize = '';
+        this.uploadedFileUrl = '';
+        this.uploadedFileExt = '';
         if (this.$refs.fileInput) {
             this.$refs.fileInput.value = '';
         }
@@ -401,74 +399,70 @@
                                             </div>
                                         </div>
                                         
-                                        <!-- Actions -->
-                                        <div class="flex gap-2 w-full md:w-auto justify-end flex-shrink-0">
-                                            <button type="button" @click="showPreviewModal = true" class="border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold py-2 px-3 rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm flex-shrink-0">
-                                                <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                                </svg>
-                                                <span style="white-space: nowrap;">View File</span>
-                                            </button>
-                                            <button type="button" @click="removeResume()" class="border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold py-2 px-3 rounded-lg transition active:scale-95 flex items-center gap-1.5 shadow-sm flex-shrink-0">
-                                                <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                                                </svg>
-                                                <span style="white-space: nowrap;">Delete</span>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
+                                         <!-- Actions -->
+                                         <div class="flex gap-2 w-full sm:w-auto justify-stretch sm:justify-end flex-shrink-0 mt-1 sm:mt-0">
+                                             <button type="button" @click="showPreviewModal = true"
+                                                     class="flex-1 sm:flex-none border border-gray-300 text-gray-700 hover:bg-gray-50 text-xs font-semibold py-2.5 sm:py-2 px-3 rounded-lg transition active:scale-95 flex items-center justify-center gap-1.5 shadow-sm">
+                                                 <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                                                 </svg>
+                                                 <span style="white-space: nowrap;">View File</span>
+                                             </button>
+                                             <button type="button" @click="removeResume()"
+                                                     class="flex-1 sm:flex-none border border-red-200 text-red-600 hover:bg-red-50 text-xs font-semibold py-2.5 sm:py-2 px-3 rounded-lg transition active:scale-95 flex items-center justify-center gap-1.5 shadow-sm">
+                                                 <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                     <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                                 </svg>
+                                                 <span style="white-space: nowrap;">Delete</span>
+                                             </button>
+                                         </div>
+                                     </div>
+                                 </div>
 
                                 <!-- Live Preview Panel inside page -->
-                                <div x-show="fileUploaded" class="mt-6 border border-gray-200 rounded-2xl bg-white p-6 shadow-sm">
-                                    <div class="flex items-center justify-between border-b border-gray-100 pb-4 mb-4">
+                                <div x-show="fileUploaded" class="mt-6 border border-gray-200 rounded-2xl bg-white p-4 sm:p-6 shadow-sm">
+                                    <div class="flex items-center justify-between border-b border-gray-100 pb-3 mb-4">
                                         <div class="flex items-center gap-2">
                                             <div class="w-2.5 h-2.5 rounded-full bg-green-500 animate-pulse"></div>
                                             <h4 class="font-bold text-xs text-primary-text uppercase tracking-wider">Document Visualizer</h4>
                                         </div>
-                                        <span class="text-[10px] text-gray-400">Mock Parsed View</span>
+                                        <span class="text-[10px] text-gray-400 hidden sm:inline"
+                                              x-text="uploadedFileExt === 'pdf' ? 'Live PDF Preview' : 'Document Preview'"></span>
                                     </div>
-                                    
-                                    <!-- Simulated Paper Page -->
-                                    <div class="border border-gray-100 rounded-xl bg-gray-50/50 p-6 font-mono text-[11px] text-gray-600 leading-relaxed shadow-inner h-[50vh] overflow-hidden relative">
-                                        <!-- Watermark -->
-                                        <div class="absolute inset-0 flex items-center justify-center pointer-events-none opacity-[0.03] rotate-[-12deg]">
-                                            <span class="text-5xl font-sans font-bold text-primary">INTERNCONNECT</span>
+
+                                    <!-- PDF: single-scrollbar preview using pdf-clip trick -->
+                                    <div x-show="uploadedFileExt === 'pdf'"
+                                         class="pdf-clip rounded-xl shadow-inner"
+                                         style="height: clamp(260px, 50vh, 520px);">
+                                        <iframe
+                                            :src="uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=1'"
+                                            style="height: 100%; min-height: clamp(260px, 50vh, 520px);"
+                                            title="Resume Preview"
+                                        ></iframe>
+                                    </div>
+
+                                    <!-- DOCX / RTF: styled placeholder -->
+                                    <div x-show="uploadedFileExt !== 'pdf'"
+                                         class="rounded-xl border border-gray-100 bg-gray-50/60 shadow-inner flex flex-col items-center justify-center gap-4 px-4 py-8 sm:py-0"
+                                         style="min-height: 220px;">
+                                        <div class="flex items-center justify-center h-14 w-14 rounded-2xl bg-indigo-50 border border-indigo-100">
+                                            <svg class="h-7 w-7 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                                            </svg>
                                         </div>
-                                        
-                                        <div class="text-center border-b border-gray-200 pb-4 mb-4">
-                                            <h5 class="font-sans font-bold text-sm text-gray-900 tracking-tight" x-text="uploadedFileName.replace(/\.[^/.]+$/, '')"></h5>
-                                            <p class="font-sans text-[10px] text-gray-500 mt-1">sarahpeters@internconnect.com • <span x-text="phone"></span> • Lagos, Nigeria</p>
+                                        <div class="text-center">
+                                            <p class="font-semibold text-primary-text text-sm mb-1 truncate max-w-[260px]" x-text="uploadedFileName"></p>
+                                            <p class="text-xs text-gray-500 mb-2" x-text="uploadedFileSize + ' · Ready for review'"></p>
+                                            <p class="text-[11px] text-gray-400 leading-relaxed">Live preview is only available for PDF files.<br>Your document is loaded and will be submitted.</p>
                                         </div>
-                                        
-                                        <div class="space-y-4 font-sans">
-                                            <div>
-                                                <p class="font-bold text-[11px] text-primary uppercase tracking-wide mb-1">Education</p>
-                                                <div class="pl-2 border-l-2 border-gray-200">
-                                                    <p class="font-semibold text-gray-800">B.Sc. Computer Science (First Class Honours)</p>
-                                                    <p class="text-gray-500 text-[10px]">University of Lagos • 2022 - Present</p>
-                                                </div>
-                                            </div>
-                                            
-                                            <div>
-                                                <p class="font-bold text-[11px] text-primary uppercase tracking-wide mb-1">Experience</p>
-                                                <div class="pl-2 border-l-2 border-gray-200">
-                                                    <p class="font-semibold text-gray-800">Frontend Developer Intern</p>
-                                                    <p class="text-gray-500 text-[10px]">TechLabs Nigeria • 6 Months</p>
-                                                </div>
-                                            </div>
-                                            
-                                            <div>
-                                                <p class="font-bold text-[11px] text-primary uppercase tracking-wide mb-1">Skills Highlight</p>
-                                                <div class="flex flex-wrap gap-1.5 pt-1 pl-2">
-                                                    <template x-for="skill in parsedSkills">
-                                                        <span class="text-[9px] font-semibold bg-[#EEF2FF] text-primary px-2 py-0.5 rounded" x-text="skill"></span>
-                                                    </template>
-                                                </div>
-                                            </div>
-                                        </div>
+                                        <a :href="uploadedFileUrl" :download="uploadedFileName"
+                                           class="inline-flex items-center gap-1.5 text-xs font-semibold text-primary border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 px-4 py-2 rounded-lg transition">
+                                            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                                            Download to verify
+                                        </a>
                                     </div>
                                 </div>
+
 
                                 <div class="mt-12 pt-8 border-t border-gray-100 flex flex-col sm:flex-row items-center justify-between gap-3">
                                     <button type="button" @click="step = 1" class="w-full sm:w-auto justify-center border border-gray-300 text-gray-700 hover:bg-gray-50 text-sm font-semibold py-3 px-6 rounded-xl transition active:scale-95 flex items-center gap-2 shadow-sm order-2 sm:order-1">
@@ -661,21 +655,20 @@
 
     <!-- ════════════ Full Screen Preview Modal ════════════ -->
     <div x-show="showPreviewModal" 
-         class="fixed inset-0 z-50 overflow-y-auto" 
+         class="fixed inset-0 z-[60] flex items-center justify-center p-3 sm:p-6"
          style="display: none;"
          x-transition:enter="transition ease-out duration-300"
-         x-transition:enter-start="opacity-0"
-         x-transition:enter-end="opacity-100"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
          x-transition:leave="transition ease-in duration-200"
-         x-transition:leave-start="opacity-100"
-         x-transition:leave-end="opacity-0">
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95">
          
         <!-- Overlay -->
-        <div class="fixed inset-0 bg-black/60 backdrop-blur-sm transition-opacity" @click="showPreviewModal = false"></div>
+        <div class="fixed inset-0 bg-black/65 backdrop-blur-sm" @click="showPreviewModal = false"></div>
         
-        <!-- Modal Container -->
-        <div class="flex min-h-full items-center justify-center p-4 sm:p-6 lg:p-8">
-            <div class="relative transform overflow-hidden rounded-2xl bg-white shadow-2xl transition-all w-full max-w-3xl flex flex-col h-[90vh] border border-gray-100">
+        <!-- Modal Card -->
+        <div class="relative z-10 w-full max-w-3xl flex flex-col rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden" style="height: min(90vh, 860px);">
 
                 <!-- Modal Header -->
                 <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50 flex-shrink-0">
@@ -687,8 +680,9 @@
                         </div>
                     </div>
                     <div class="flex items-center gap-3">
-                        <!-- Page indicator -->
-                        <span class="text-xs text-gray-400 font-medium hidden sm:inline">3 pages</span>
+                        <!-- File type label -->
+                        <span class="text-xs text-gray-400 font-medium hidden sm:inline"
+                              x-text="uploadedFileExt === 'pdf' ? 'PDF • Live Preview' : (uploadedFileExt.toUpperCase() + ' • Document')"></span>
                         <button type="button" @click="showPreviewModal = false" class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors">
                             <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
                                 <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -697,228 +691,47 @@
                     </div>
                 </div>
                 
-                <!-- Modal Content — Scrollable multi-page document -->
-                <div class="flex-grow overflow-y-auto bg-gray-200/60" style="padding: 32px 20px; display: flex; flex-direction: column; align-items: center; gap: 24px;">
+                <!-- Modal Content — Actual uploaded document -->
+                <div class="flex-1 overflow-hidden bg-gray-50 relative" style="min-height: 0;">
 
-                    <!-- ═══ PAGE 1 ═══ -->
-                    <div class="bg-white w-full max-w-2xl shadow-md border border-gray-200 rounded-sm" style="padding: 48px 48px 40px;">
-                        <!-- Watermark -->
-                        <div class="relative">
-                            <div class="absolute inset-0 flex items-center justify-center pointer-events-none" style="opacity: 0.025; transform: rotate(-12deg);">
-                                <span class="font-bold text-primary" style="font-size: 48px; letter-spacing: 0.05em;">INTERNCONNECT</span>
-                            </div>
-
-                            <!-- Header -->
-                            <div class="text-center pb-6 mb-8" style="border-bottom: 2px solid #4F46E5;">
-                                <h1 class="font-bold text-gray-900" style="font-size: 22px; letter-spacing: -0.02em;" x-text="uploadedFileName.replace(/\.[^/.]+$/, '')"></h1>
-                                <p class="text-gray-500 mt-2" style="font-size: 12px;">sarahpeters@internconnect.com &nbsp;•&nbsp; <span x-text="phone"></span> &nbsp;•&nbsp; Lagos, Nigeria</p>
-                                <p class="text-primary font-medium mt-1" style="font-size: 12px;">github.com/sarahpeters &nbsp;•&nbsp; linkedin.com/in/sarahpeters</p>
-                            </div>
-
-                            <!-- Professional Summary -->
-                            <div class="mb-7">
-                                <h2 class="font-bold text-primary uppercase mb-2" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Professional Summary</h2>
-                                <p class="text-gray-700 leading-relaxed" style="font-size: 12px;">Enthusiastic and detail-oriented Computer Science student with a strong foundation in frontend web technologies and modern frameworks. Passionate about building accessible, performant, and premium user experiences. Proven ability to work collaboratively in agile teams and deliver production-quality code under tight deadlines.</p>
-                            </div>
-
-                            <!-- Education -->
-                            <div class="mb-7">
-                                <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Education</h2>
-                                <div class="flex justify-between items-start">
-                                    <div>
-                                        <p class="font-bold text-gray-900" style="font-size: 12px;">B.Sc. in Computer Science (First Class Honours)</p>
-                                        <p class="text-gray-600" style="font-size: 11px;">University of Lagos, Nigeria</p>
-                                        <p class="text-gray-500 mt-1" style="font-size: 10px;">Relevant Courses: Data Structures, Web Development, Database Systems, Software Engineering</p>
-                                    </div>
-                                    <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">2022 – Present</span>
-                                </div>
-                            </div>
-
-                            <!-- Professional Experience -->
-                            <div class="mb-7">
-                                <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Professional Experience</h2>
-                                <div class="mb-4">
-                                    <div class="flex justify-between items-start">
-                                        <div>
-                                            <p class="font-bold text-gray-900" style="font-size: 12px;">Frontend Developer Intern</p>
-                                            <p class="text-gray-600" style="font-size: 11px;">TechLabs Nigeria, Lagos</p>
-                                        </div>
-                                        <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">Jan 2026 – Present</span>
-                                    </div>
-                                    <ul style="list-style: disc; padding-left: 16px; margin-top: 6px;">
-                                        <li class="text-gray-600" style="font-size: 11px; margin-bottom: 3px;">Collaborated with design teams to translate high-fidelity Figma mockups into clean, semantic HTML/CSS code.</li>
-                                        <li class="text-gray-600" style="font-size: 11px; margin-bottom: 3px;">Integrated interactive states and client-side logic using Alpine.js, improving UX responsiveness by 40%.</li>
-                                        <li class="text-gray-600" style="font-size: 11px;">Improved website loading speed by 25% through asset optimization and Tailwind pruning.</li>
-                                    </ul>
-                                </div>
-                                <div>
-                                    <div class="flex justify-between items-start">
-                                        <div>
-                                            <p class="font-bold text-gray-900" style="font-size: 12px;">Web Development Assistant (Volunteer)</p>
-                                            <p class="text-gray-600" style="font-size: 11px;">Lagos State University Tech Hub</p>
-                                        </div>
-                                        <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">Jun 2024 – Dec 2025</span>
-                                    </div>
-                                    <ul style="list-style: disc; padding-left: 16px; margin-top: 6px;">
-                                        <li class="text-gray-600" style="font-size: 11px; margin-bottom: 3px;">Built and maintained the hub's internal learning portal using PHP and MySQL.</li>
-                                        <li class="text-gray-600" style="font-size: 11px;">Mentored 15+ junior students on HTML, CSS, and JavaScript fundamentals.</li>
-                                    </ul>
-                                </div>
-                            </div>
-
-                            <!-- Page number -->
-                            <div class="text-center mt-8" style="border-top: 1px solid #f3f4f6; padding-top: 12px;">
-                                <span class="text-gray-300" style="font-size: 9px;">Page 1 of 3</span>
-                            </div>
-                        </div>
+                    <!-- PDF: full iframe -->
+                    <div x-show="uploadedFileExt === 'pdf'" class="absolute inset-0">
+                        <iframe
+                            :src="uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=0&view=Fit'"
+                            class="w-full h-full"
+                            style="border: none;"
+                            title="Full Resume Preview"
+                        ></iframe>
                     </div>
 
-                    <!-- ═══ PAGE 2 ═══ -->
-                    <div class="bg-white w-full max-w-2xl shadow-md border border-gray-200 rounded-sm" style="padding: 48px 48px 40px;">
-                        <!-- Technical Skills -->
-                        <div class="mb-7">
-                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Technical Skills</h2>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                                <div>
-                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Languages &amp; Frameworks</p>
-                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">PHP, JavaScript (ES6+), HTML5, CSS3, Tailwind CSS, Alpine.js, Vue.js (basics)</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Tools &amp; Methods</p>
-                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">Git, GitHub, VS Code, Figma, Agile/Scrum, REST APIs, MySQL, Postman</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Soft Skills</p>
-                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">Team collaboration, critical thinking, attention to detail, technical writing</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-800 uppercase" style="font-size: 9px; letter-spacing: 0.08em;">Languages Spoken</p>
-                                    <p class="text-gray-600 mt-1" style="font-size: 11px;">English (Fluent), Yoruba (Native)</p>
-                                </div>
-                            </div>
+                    <!-- DOCX / RTF: centered placeholder -->
+                    <div x-show="uploadedFileExt !== 'pdf'" class="absolute inset-0 flex flex-col items-center justify-center gap-6 p-8">
+                        <div class="flex items-center justify-center h-20 w-20 rounded-3xl bg-indigo-50 border border-indigo-100 shadow-sm">
+                            <svg class="h-10 w-10 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                            </svg>
                         </div>
-
-                        <!-- Projects -->
-                        <div class="mb-7">
-                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Projects</h2>
-                            <div class="mb-4">
-                                <div class="flex justify-between items-start">
-                                    <p class="font-bold text-gray-900" style="font-size: 12px;">InternConnect – Internship Platform UI</p>
-                                    <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">2025</span>
-                                </div>
-                                <p class="text-gray-600 mt-1" style="font-size: 11px;">Designed and built the candidate-facing application flow for an internship management platform using PHP, Alpine.js, and Tailwind CSS. Implemented multi-step forms, file uploads, drag-and-drop, and real-time validation.</p>
-                                <p class="text-primary mt-1" style="font-size: 10px;">github.com/sarahpeters/internconnect-ui</p>
-                            </div>
-                            <div>
-                                <div class="flex justify-between items-start">
-                                    <p class="font-bold text-gray-900" style="font-size: 12px;">Campus Event Scheduler – Web App</p>
-                                    <span class="text-gray-500 font-medium flex-shrink-0 ml-4" style="font-size: 11px;">2024</span>
-                                </div>
-                                <p class="text-gray-600 mt-1" style="font-size: 11px;">Full-stack scheduling application for student clubs. Features include RSVP management, email notifications, and an admin dashboard. Built with PHP/MySQL backend and vanilla JS frontend.</p>
-                                <p class="text-primary mt-1" style="font-size: 10px;">github.com/sarahpeters/campus-scheduler</p>
-                            </div>
+                        <div class="text-center max-w-sm">
+                            <p class="font-bold text-primary-text text-lg mb-2" x-text="uploadedFileName"></p>
+                            <p class="text-sm text-gray-500 mb-1" x-text="uploadedFileSize + ' • Ready for review'"></p>
+                            <p class="text-sm text-gray-400 leading-relaxed">Browser-based preview is available for PDF files only. Your Word / RTF document has been successfully loaded and will be submitted with your application.</p>
                         </div>
+                        <a :href="uploadedFileUrl" :download="uploadedFileName"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-primary hover:bg-primary-hover px-5 py-2.5 rounded-xl transition active:scale-95 shadow">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            Download & Open Locally
+                        </a>
+                    </div><!-- end DOCX placeholder -->
 
-                        <!-- Certifications -->
-                        <div class="mb-7">
-                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Certifications</h2>
-                            <div class="space-y-2">
-                                <div class="flex justify-between">
-                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Responsive Web Design — freeCodeCamp</p>
-                                    <span class="text-gray-500" style="font-size: 10px;">2023</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">JavaScript Algorithms &amp; Data Structures — freeCodeCamp</p>
-                                    <span class="text-gray-500" style="font-size: 10px;">2023</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Git &amp; GitHub Fundamentals — LinkedIn Learning</p>
-                                    <span class="text-gray-500" style="font-size: 10px;">2024</span>
-                                </div>
-                            </div>
-                        </div>
+                </div><!-- end modal content (flex-1) -->
 
-                        <!-- Page number -->
-                        <div class="text-center mt-8" style="border-top: 1px solid #f3f4f6; padding-top: 12px;">
-                            <span class="text-gray-300" style="font-size: 9px;">Page 2 of 3</span>
-                        </div>
-                    </div>
-
-                    <!-- ═══ PAGE 3 ═══ -->
-                    <div class="bg-white w-full max-w-2xl shadow-md border border-gray-200 rounded-sm" style="padding: 48px 48px 40px;">
-                        <!-- Awards & Achievements -->
-                        <div class="mb-7">
-                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Awards &amp; Achievements</h2>
-                            <div class="space-y-2">
-                                <div class="flex justify-between">
-                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Best Frontend Project — UNILAG Tech Fair 2025</p>
-                                    <span class="text-gray-500" style="font-size: 10px;">2025</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Dean's List (Top 5% GPA) — University of Lagos</p>
-                                    <span class="text-gray-500" style="font-size: 10px;">2022–2024</span>
-                                </div>
-                                <div class="flex justify-between">
-                                    <p class="text-gray-800 font-semibold" style="font-size: 11px;">Hackathon Runner-Up — Lagos Startup Weekend</p>
-                                    <span class="text-gray-500" style="font-size: 10px;">2024</span>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Extracurricular -->
-                        <div class="mb-7">
-                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">Extracurricular Activities</h2>
-                            <div class="space-y-3">
-                                <div>
-                                    <p class="font-bold text-gray-900" style="font-size: 12px;">Vice President — Computer Science Students Association (CSSA)</p>
-                                    <p class="text-gray-600" style="font-size: 11px;">Organized 3 annual hackathons, managing 200+ participants and sponsor coordination.</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-900" style="font-size: 12px;">Technical Writer — UNILAG Tech Blog</p>
-                                    <p class="text-gray-600" style="font-size: 11px;">Published 12 articles on modern frontend practices reaching 5,000+ monthly readers.</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- References -->
-                        <div class="mb-7">
-                            <h2 class="font-bold text-primary uppercase mb-3" style="font-size: 10px; letter-spacing: 0.1em; border-bottom: 1px solid #e5e7eb; padding-bottom: 4px;">References</h2>
-                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
-                                <div>
-                                    <p class="font-bold text-gray-900" style="font-size: 11px;">Dr. Adewale Okonkwo</p>
-                                    <p class="text-gray-600" style="font-size: 10px;">Head of Department, Computer Science</p>
-                                    <p class="text-gray-500" style="font-size: 10px;">University of Lagos</p>
-                                    <p class="text-primary" style="font-size: 10px;">a.okonkwo@unilag.edu.ng</p>
-                                </div>
-                                <div>
-                                    <p class="font-bold text-gray-900" style="font-size: 11px;">Mr. Emeka Nwosu</p>
-                                    <p class="text-gray-600" style="font-size: 10px;">Lead Engineer, TechLabs Nigeria</p>
-                                    <p class="text-gray-500" style="font-size: 10px;">Lagos, Nigeria</p>
-                                    <p class="text-primary" style="font-size: 10px;">e.nwosu@techlabs.ng</p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Verification Footer -->
-                        <div class="text-center mt-10" style="border-top: 1px solid #e5e7eb; padding-top: 16px;">
-                            <div class="inline-flex items-center gap-2">
-                                <svg class="h-3 w-3 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>
-                                <span class="text-gray-400" style="font-size: 9px;">Verified by InternConnect Credentialing Engine</span>
-                            </div>
-                            <p class="text-gray-300 mt-1" style="font-size: 9px;">Page 3 of 3</p>
-                        </div>
-                    </div>
-
-                </div>
-                
                 <!-- Modal Footer -->
-                <div class="px-6 py-4 border-t border-gray-100 flex items-center justify-between bg-gray-50/50 flex-shrink-0">
-                    <span class="text-xs text-gray-400">Scroll to view all pages</span>
+                <div class="px-5 sm:px-6 py-4 border-t border-gray-100 flex items-center justify-between bg-white flex-shrink-0">
+                    <span class="text-xs text-gray-400" x-text="uploadedFileExt === 'pdf' ? 'Scroll to navigate pages' : 'Download the file to view it in full'"></span>
                     <button type="button" @click="showPreviewModal = false" class="bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition active:scale-95 shadow-sm">
                         Close Preview
                     </button>
                 </div>
-            </div>
-        </div>
-    </div>
-</div>
+        </div><!-- end modal card -->
+    </div><!-- end modal overlay wrapper -->
+</div><!-- end x-data root -->

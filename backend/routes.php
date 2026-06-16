@@ -16,6 +16,8 @@ $router->post('/login', [AuthController::class, 'loginPost']);
 $router->get('/register', [AuthController::class, 'register']);
 $router->post('/register', [AuthController::class, 'registerPost']);
 $router->get('/welcome', [AuthController::class, 'welcome']);
+$router->get('/welcome-pro', [AuthController::class, 'welcomePro']);
+$router->get('/dashboard', [CandidateController::class, 'dashboard']);
 $router->get('/internships', [InternshipController::class, 'index']);
 $router->get('/internship/{slug}', [InternshipController::class, 'show']);
 $router->get('/apply/{slug}', [InternshipController::class, 'apply']);

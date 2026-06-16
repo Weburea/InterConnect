@@ -18,6 +18,11 @@ declare(strict_types=1);
     <link rel="icon" type="image/svg+xml" href="<?= asset('assets/images/logos/logo_color.svg') ?>">
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="<?= asset('assets/css/style.css') ?>">
+    <?php if (isset($extraCss)): ?>
+        <?php foreach ((array)$extraCss as $cssPath): ?>
+            <link rel="stylesheet" href="<?= asset($cssPath) ?>">
+        <?php endforeach; ?>
+    <?php endif; ?>
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
