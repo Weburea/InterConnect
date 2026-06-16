@@ -202,12 +202,12 @@ body {
     width: 100%;
     display: flex;
     align-items: center;
-    gap: 12px;
+    gap: 16px;
     padding: 0 32px;
 }
 .db-search {
     flex: 1;
-    max-width: 340px;
+    max-width: 480px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -288,6 +288,7 @@ body {
     text-decoration: none;
     transition: background .12s, color .12s;
     cursor: pointer;
+    white-space: nowrap;
 }
 .db-signout:hover { background: #FEE2E2; color: #DC2626; border-color: #FECACA; }
 .db-signout svg { width: 15px; height: 15px; }
