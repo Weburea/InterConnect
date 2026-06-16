@@ -40,6 +40,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - Allowed `.db-search` input to stretch to full available width.
   - Wrapped "Sign Out" text in a span (`.db-signout-text`) and hid it on mobile.
   - Formatted the "Sign Out" button into a clean `38px` circular icon button, matching the settings and notification circular icons to prevent text wrapping/breaking.
+- **Desktop Topnav Refinements**:
+  - Widened the search input `.db-search` max-width to `480px` (from `340px`) to make it look lengthy and balanced.
+  - Increased `.db-topnav-inner` flex gap to `16px` (from `12px`) for better element spacing.
+  - Applied `white-space: nowrap` to `.db-signout` to prevent "Sign Out" text from wrapping to a second line.
 
 ### Planned
 
