@@ -173,7 +173,7 @@ $extraCss = ['assets/css/application.css'];
                                         <span>1</span>
                                     </template>
                                     <!-- Segment connector to next step -->
-                                    <div class="absolute left-1/2 -translate-x-1/2 top-10 w-[3px] h-12 rounded-full transition-colors duration-300"
+                                    <div class="stepper-connector"
                                          :class="step > 1 ? 'river-flow-bg' : 'bg-gray-200'"></div>
                                 </div>
                                 <div>
@@ -198,7 +198,7 @@ $extraCss = ['assets/css/application.css'];
                                         <span>2</span>
                                     </template>
                                     <!-- Segment connector to next step -->
-                                    <div class="absolute left-1/2 -translate-x-1/2 top-10 w-[3px] h-12 rounded-full transition-colors duration-300"
+                                    <div class="stepper-connector"
                                          :class="step > 2 ? 'river-flow-bg' : 'bg-gray-200'"></div>
                                 </div>
                                 <div>

@@ -47,3 +47,15 @@
     margin-right: -20px;
     border: none;
 }
+
+/* Stepper vertical discrete line connectors */
+.stepper-connector {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    top: 40px;
+    width: 3px;
+    height: 48px;
+    border-radius: 99px;
+    transition: background-color 0.3s ease;
+}
