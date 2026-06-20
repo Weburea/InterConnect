@@ -50,6 +50,10 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 ### Changed
 - **Loader Timing**: Reduced the global page loader timeout duration from 8 seconds (`8000ms`) to 4 seconds (`4000ms`) in `loader.php` for faster user transitions while preserving the logo bounce animations.
 
+### Fixed
+- **Dashboard Settings Tag Mismatch**: Corrected swapped tags on the dashboard "Recommended for You" section where "Digital Marketing" was showing technical tags and "Backend Developer" was showing marketing tags.
+- **Dashboard Layout closing tag**: Added the missing closing `</div>` to the settings topnav icon dropdown container in `frontend/candidate/dashboard/index.php`.
+
 ---
 
 ## [0.9.3] - 2026-06-16
