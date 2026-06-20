@@ -179,6 +179,7 @@
     align-items: center;
 }
 .app-succ-icon-circle {
+    position: relative;
     width: 32px;
     height: 32px;
     border-radius: 50%;

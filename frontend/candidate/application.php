@@ -20,6 +20,17 @@ $extraCss = ['assets/css/application.css'];
     salary: '',
     coverLetterFile: false,
     coverLetterFileName: '',
+    alertOpen: false,
+    alertTitle: '',
+    alertMessage: '',
+    resumeError: '',
+    coverLetterError: '',
+    
+    showAlert(title, message) {
+        this.alertTitle = title;
+        this.alertMessage = message;
+        this.alertOpen = true;
+    },
     
     handleFileChange(event) {
         const file = event.target.files[0];
@@ -36,14 +47,17 @@ $extraCss = ['assets/css/application.css'];
     },
     processFile(file) {
         if (file.size > 5 * 1024 * 1024) {
-            alert('File size exceeds the 5MB limit.');
+            this.resumeError = 'File size exceeds the 5MB limit.';
+            this.showAlert('File Size Limit Exceeded', 'The selected file exceeds the 5MB limit. Please upload a smaller file.');
             return;
         }
         const ext = file.name.split('.').pop().toLowerCase();
         if (!['pdf', 'docx', 'rtf'].includes(ext)) {
-            alert('Unsupported file type. Please upload a PDF, DOCX, or RTF.');
+            this.resumeError = 'Unsupported file type. Please upload a PDF, DOCX, or RTF.';
+            this.showAlert('Invalid File Format', 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.');
             return;
         }
+        this.resumeError = '';
         // Revoke any previous object URL to avoid memory leaks
         if (this.uploadedFileUrl) {
             URL.revokeObjectURL(this.uploadedFileUrl);
@@ -63,6 +77,7 @@ $extraCss = ['assets/css/application.css'];
         this.uploadedFileSize = '';
         this.uploadedFileUrl = '';
         this.uploadedFileExt = '';
+        this.resumeError = '';
         if (this.$refs.fileInput) {
             this.$refs.fileInput.value = '';
         }
@@ -83,19 +98,23 @@ $extraCss = ['assets/css/application.css'];
     processCoverLetterFile(file) {
         const ext = file.name.split('.').pop().toLowerCase();
         if (!['pdf','docx','rtf'].includes(ext)) {
-            alert('Unsupported type. Please upload a PDF, DOCX, or RTF.');
+            this.coverLetterError = 'Unsupported type. Please upload a PDF, DOCX, or RTF.';
+            this.showAlert('Invalid File Format', 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.');
             return;
         }
         if (file.size > 5 * 1024 * 1024) {
-            alert('File size exceeds the 5MB limit.');
+            this.coverLetterError = 'File size exceeds the 5MB limit.';
+            this.showAlert('File Size Limit Exceeded', 'The selected file exceeds the 5MB limit. Please upload a smaller file.');
             return;
         }
+        this.coverLetterError = '';
         this.coverLetterFile = true;
         this.coverLetterFileName = file.name;
     },
     removeCoverLetterFile() {
         this.coverLetterFile = false;
         this.coverLetterFileName = '';
+        this.coverLetterError = '';
         if (this.$refs.clFileInput) this.$refs.clFileInput.value = '';
     }
 }" class="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
@@ -358,7 +377,7 @@ $extraCss = ['assets/css/application.css'];
                                      @dragover.prevent="dragOver = true"
                                      @dragleave.prevent="dragOver = false"
                                      @drop.prevent="handleFileDrop($event)"
-                                     class="border-2 border-dashed rounded-2xl p-8 lg:p-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left transition-all duration-300 cursor-pointer group mb-10"
+                                     class="border-2 border-dashed rounded-2xl p-8 lg:p-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left transition-all duration-300 cursor-pointer group mb-6"
                                      :class="dragOver ? 'border-primary bg-primary-light' : 'border-gray-300 bg-gray-50/50 hover:bg-gray-50 hover:border-primary/50'">
                                      
                                     <div class="h-16 w-16 bg-primary rounded-full flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 transition-transform"
@@ -371,6 +390,14 @@ $extraCss = ['assets/css/application.css'];
                                         <p class="text-primary-text font-bold text-lg mb-1">Drag and drop your file here</p>
                                         <p class="text-sm text-gray-500">or click to browse from your computer</p>
                                     </div>
+                                </div>
+
+                                <!-- Inline Resume Error Message -->
+                                <div x-show="resumeError" class="text-sm text-red-600 flex items-center gap-2 mb-6 bg-red-50 border border-red-200 rounded-xl p-3" style="display: none;">
+                                    <svg class="h-5 w-5 text-red-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                    </svg>
+                                    <span x-text="resumeError"></span>
                                 </div>
 
                                 <!-- Uploaded Files Box -->
@@ -491,7 +518,7 @@ $extraCss = ['assets/css/application.css'];
 
                                 <!-- Toggle: Type vs Upload -->
                                 <div x-data="{ clMode: 'type' }" class="mb-8">
-                                    <div class="w-full sm:inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8 flex">
+                                    <div class="inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8">
                                         <button type="button" @click="clMode = 'type'"
                                                 :class="clMode === 'type' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
                                                 class="flex-1 sm:flex-none sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
@@ -531,12 +558,20 @@ $extraCss = ['assets/css/application.css'];
                                              @dragleave.prevent="clDragOver = false"
                                              @drop.prevent="handleCoverLetterDrop($event)"
                                              :class="clDragOver ? 'border-primary bg-primary-light' : 'border-gray-300 bg-gray-50/50 hover:bg-gray-50 hover:border-primary/50'"
-                                             class="border-2 border-dashed rounded-2xl p-8 lg:p-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left transition-all duration-300 cursor-pointer group mb-10">
+                                             class="border-2 border-dashed rounded-2xl p-8 lg:p-12 flex flex-col sm:flex-row items-center justify-center gap-6 text-center sm:text-left transition-all duration-300 cursor-pointer group mb-6">
                                             <div class="h-16 w-16 bg-primary rounded-full flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-105 transition-transform" :class="{ 'river-flow-bg': clDragOver }">
                                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" /></svg>
                                             </div>
                                             <p class="font-bold text-primary-text mb-1">Upload your cover letter</p>
                                             <p class="text-sm text-gray-500">PDF, DOCX or RTF · Max 5MB</p>
+                                        </div>
+
+                                        <!-- Inline Cover Letter Error Message -->
+                                        <div x-show="coverLetterError" class="text-sm text-red-600 flex items-center gap-2 mb-6 bg-red-50 border border-red-200 rounded-xl p-3" style="display: none;">
+                                            <svg class="h-5 w-5 text-red-500 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                                <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                            </svg>
+                                            <span x-text="coverLetterError"></span>
                                         </div>
 
                                         <!-- Uploaded file row -->
@@ -734,4 +769,36 @@ $extraCss = ['assets/css/application.css'];
                 </div>
         </div><!-- end modal card -->
     </div><!-- end modal overlay wrapper -->
+
+    <!-- ════════════ Custom Alert Modal ════════════ -->
+    <div x-show="alertOpen" 
+         class="fixed inset-0 z-[70] flex items-center justify-center p-4 sm:p-6"
+         style="display: none;"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95">
+         
+        <!-- Overlay -->
+        <div class="fixed inset-0 bg-black/50 backdrop-blur-sm" @click="alertOpen = false"></div>
+        
+        <!-- Modal Card -->
+        <div class="relative z-10 w-full max-w-md flex flex-col rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden p-6 text-center">
+            <!-- Warning Icon -->
+            <div class="mx-auto flex items-center justify-center h-16 w-16 rounded-full bg-red-50 border border-red-100 mb-4">
+                <svg class="h-8 w-8 text-red-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                </svg>
+            </div>
+            
+            <h3 class="text-lg font-bold text-gray-900 mb-2" x-text="alertTitle"></h3>
+            <p class="text-sm text-gray-500 mb-6 leading-relaxed" x-text="alertMessage"></p>
+            
+            <button type="button" @click="alertOpen = false" class="w-full bg-primary hover:bg-primary-hover text-white text-sm font-semibold py-3 px-5 rounded-xl transition active:scale-95 shadow-sm">
+                OK
+            </button>
+        </div>
+    </div>
 </div><!-- end x-data root -->

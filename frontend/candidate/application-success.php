@@ -17,7 +17,7 @@ $extraCss = ['assets/css/application-success.css'];
         <!-- Left: Image Card -->
         <!-- Note: We are using a placeholder or an existing image with a CSS tint to mimic the mockup's aesthetic -->
         <div class="app-succ-card" role="img" aria-label="Professional office">
-            <img src="<?= asset('assets/images/homepage_hero_illustration.png') ?>" alt="Office environment">
+            <img src="<?= asset('assets/images/appy_image.jpg') ?>" alt="Office environment">
             <div class="app-succ-card-overlay" aria-hidden="true"></div>
             <div class="app-succ-card-overlay-2" aria-hidden="true"></div>
             <div class="app-succ-card-quote">

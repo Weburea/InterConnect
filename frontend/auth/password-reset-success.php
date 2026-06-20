@@ -10,6 +10,28 @@ declare(strict_types=1);
 $extraCss = ['assets/css/welcome.css'];
 ?>
 
+<style>
+@keyframes wlcBadgeRipple {
+    0% { box-shadow: 0 0 0 0 rgba(222, 247, 236, 1); }
+    50% { box-shadow: 0 0 0 16px rgba(222, 247, 236, 0.6); }
+    100% { box-shadow: 0 0 0 0 rgba(222, 247, 236, 0); }
+}
+@keyframes wlcCheckDraw {
+    0% { stroke-dashoffset: 40; opacity: 0; }
+    20% { stroke-dashoffset: 0; opacity: 1; }
+    80% { stroke-dashoffset: 0; opacity: 1; }
+    100% { stroke-dashoffset: -40; opacity: 0; }
+}
+.wlc-badge-animated {
+    animation: wlcBadgeRipple 2.5s infinite ease-in-out !important;
+}
+.wlc-check-animated {
+    stroke-dasharray: 40;
+    stroke-dashoffset: 40;
+    animation: wlcCheckDraw 2.5s infinite ease-in-out !important;
+}
+</style>
+
 <div class="wlc-page">
 
     <!-- ── Header ── -->
@@ -35,7 +57,7 @@ $extraCss = ['assets/css/welcome.css'];
 
             <!-- Left: Image Card -->
             <div class="wlc-card" role="img" aria-label="Professional career illustration">
-                <img src="<?= asset('assets/images/welcome_basic_user.png') ?>" alt="Welcome">
+                <img src="<?= asset('assets/images/password_image.jpg') ?>" alt="Welcome">
                 <div class="wlc-card-overlay" aria-hidden="true"></div>
                 <div class="wlc-card-quote">
                     <h3>Your account has been<br>secured successfully.</h3>
@@ -47,9 +69,9 @@ $extraCss = ['assets/css/welcome.css'];
             <div class="wlc-right">
 
                 <!-- Checkmark Badge -->
-                <div class="wlc-badge" aria-hidden="true" style="background-color: #DEF7EC; border: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 9999px; box-shadow: none; animation: none;">
+                <div class="wlc-badge wlc-badge-animated" aria-hidden="true" style="background-color: #DEF7EC; border: none; display: flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: 9999px; box-shadow: none;">
                     <svg fill="none" viewBox="0 0 24 24" stroke="#0E9F6E" stroke-width="3" style="width: 28px; height: 28px; color: #0E9F6E;">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" style="stroke: #0E9F6E; stroke-dasharray: none; stroke-dashoffset: 0; animation: none;" />
+                        <path class="wlc-check-animated" stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" style="stroke: #0E9F6E;" />
                     </svg>
                 </div>
 
