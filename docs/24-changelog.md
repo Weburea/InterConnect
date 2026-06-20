@@ -38,6 +38,13 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - Interactive 60-second countdown timer that transitions into a "Resend Code" link on expiration.
   - Setup routing rules (`GET /verify-code` & `POST /verify-code`) in the router and backend controllers.
   - Redirection from Forgot Password module on valid email submission to the Code Verification screen.
+- **Reset Password Feature**: Implemented a Create New Password screen (`frontend/auth/reset-password.php`) and flow:
+  - Form containing fields for new password and confirm password with visibility toggle (eye icon) and padlock icons.
+  - Real-time password requirement checklist (At least 8 characters, One special character, One number) dynamically updating as the user types (via Alpine.js).
+  - Submit button disabled until all criteria are satisfied.
+  - Linked the verification code submission success to redirect to `/reset-password`.
+- **Password Reset Success Feature**: Created a Password Reset Success screen (`frontend/auth/password-reset-success.php`) based on the welcoming page theme:
+  - Renders a top header with navigation links, left-side illustration card (secured caption), and right-side green checkmark badge, title, and CTA buttons linking to dashboard and internships.
 - **Design Fidelity Rules**: Added Rule 18 to the project principles (`docs/23-project-principles-rules.md`) and updated workspace global rules (`docs/39-workspace-global-rules.md`) to enforce strict first-pass visual fidelity checking when design mockups or screenshots are provided to prevent unnecessary layout iterations and token waste.
 
 ### Changed
