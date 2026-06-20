@@ -30,11 +30,12 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Custom Warning Alert Modal**: Built a reusable, custom warning Modal component with a blurred backdrop (`backdrop-blur-sm`), warning icon, heading, and CTA "OK" button using Alpine.js.
 - **Image & Animation Polish**:
   - Linked `password_image.jpg` on the Password Reset Success view and added a pulsing ripple animation for the green checkmark badge.
-  - Linked `appy_image.jpg` on the Application Success view and optimized the status indicator icons block alignment and stacking in `application-success.css`.
+  - Linked `appy_image.png` on the Application Success view and optimized the status indicator icons block alignment and spacing in `application-success.css` to prevent overlaps.
 
 ### Changed
-- **Form Layout**: Restricted the Cover Letter toggle tabs button wrapper width to auto-fit its buttons rather than stretching full-width.
+- **Form Layout**: Restricted the Cover Letter toggle tabs button wrapper width to auto-fit its buttons rather than stretching full-width, and removed the card's top animated accent bar to keep the UI clean.
 - **Alert Dialogs**: Replaced standard browser `alert()` popups with the new custom warning Modal component and inline alerts.
+- **Progress Stepper Track**: Replaced the full vertical line progress track (which bled through and inside transparent step circles) with discrete vertical segment connector lines (`.stepper-connector`) defined in `application.css` that align exactly between circle edges.
 
 ---
 
