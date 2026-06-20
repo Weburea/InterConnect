@@ -33,6 +33,7 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - Handled the error-state (`?error=invalid`) to render a warning banner above the inputs.
   - Fully wired with the backend routing and `AuthController` handler.
   - Styled the submit button as a standard primary CTA matching the login form.
+- **Design Fidelity Rules**: Added Rule 18 to the project principles (`docs/23-project-principles-rules.md`) and updated workspace global rules (`docs/39-workspace-global-rules.md`) to enforce strict first-pass visual fidelity checking when design mockups or screenshots are provided to prevent unnecessary layout iterations and token waste.
 
 ### Changed
 - **Loader Timing**: Reduced the global page loader timeout duration from 8 seconds (`8000ms`) to 4 seconds (`4000ms`) in `loader.php` for faster user transitions while preserving the logo bounce animations.

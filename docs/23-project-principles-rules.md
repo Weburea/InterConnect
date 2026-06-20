@@ -236,3 +236,17 @@ SQL File Storage
 All generated and manually created SQL files (e.g., table schemas, database dumps, seeds) must be stored in the `sql/` directory at the project root.
 For example, if you generate a schema for a user database, it must be stored as `sql/user.sql`.
 
+---
+
+# Rule 18
+
+Exact Visual Fidelity and Layout Compliance
+
+When a visual design image, mockup, or screenshot is provided for editing or implementation, the layout must match all details of the mockup precisely on the first attempt. Developers and AI agents must rigorously verify:
+- Background colors, layout contrast, and panel styling.
+- Exact icon representation (avoiding placeholder icons and matching specific layout details).
+- Button default styles (reusing standard global classes and preventing purge/reset issues).
+- Screen dimensions and card heights (avoiding vertical stretching that creates excessive top spacing).
+This strict alignment prevents design mismatches, unnecessary iterations, and token consumption waste.
+
+

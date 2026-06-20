@@ -28,6 +28,7 @@ All modifications must align with the documentation hierarchy in the priority or
 
 - AI tools must analyze existing docs before changing any files.
 - AI must recommend and help code but never automatically override manual administrator decisions or manipulate user data without human confirmation.
+- AI tools must perform a strict visual analysis of any dropped design mockups or screenshots, implementing all layout properties (icons, backgrounds, spacing, and buttons) precisely on the first attempt to avoid layout iterations and token waste.
 
 ### Data Protection
 
