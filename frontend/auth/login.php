@@ -47,7 +47,7 @@ declare(strict_types=1);
                 <div>
                     <div class="flex justify-between items-center mb-1.5">
                         <label for="password" class="block text-[12px] font-bold text-[#191C1D] uppercase tracking-wider">Password</label>
-                        <a href="#" class="text-[14px] font-medium text-primary hover:text-primary-hover">Forgot password?</a>
+                        <a href="<?= url('/forgot-password') ?>" class="text-[14px] font-medium text-primary hover:text-primary-hover">Forgot password?</a>
                     </div>
                     <input type="password" id="password" name="password" placeholder="••••••••" class="w-full px-4 py-2.5 rounded-lg border border-brandBorder focus:ring-2 focus:ring-primary focus:border-primary outline-none transition-all text-[14px] tracking-widest text-[#191C1D] placeholder-[#464555]/50" required>
                 </div>

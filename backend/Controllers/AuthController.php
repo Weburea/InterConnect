@@ -58,4 +58,26 @@ class AuthController extends Controller
             'name' => $name
         ], 'auth');
     }
+
+    public function forgotPassword(): void
+    {
+        $this->renderView('auth/forgot-password', [
+            'title' => 'Forgot Password - InternConnect'
+        ], 'auth');
+    }
+
+    public function forgotPasswordPost(): void
+    {
+        // TODO: Integrate with mailer service to dispatch a password reset email.
+        // For now, redirect back to the form with a success indicator.
+        $email = filter_var($_POST['email'] ?? '', FILTER_VALIDATE_EMAIL);
+
+        if ($email) {
+            // Placeholder: password reset email logic will go here.
+            header('Location: ' . url('/forgot-password?sent=1'));
+        } else {
+            header('Location: ' . url('/forgot-password?error=invalid'));
+        }
+        exit;
+    }
 }

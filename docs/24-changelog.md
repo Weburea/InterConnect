@@ -23,6 +23,22 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.9.4] - 2026-06-20
+
+### Added
+- **Forgot Password Feature**: Implemented a high-fidelity Forgot Password module (`frontend/auth/forgot-password.php`):
+  - Created a 50/50 split-screen layout with an interactive left form section and right presentation card panel.
+  - Custom brand-accented circular icon combining a counter-clockwise arrow and a padlock.
+  - Handled the sent-state (`?sent=1`) to show a clean confirmation card instead of the form.
+  - Handled the error-state (`?error=invalid`) to render a warning banner above the inputs.
+  - Fully wired with the backend routing and `AuthController` handler.
+  - Styled the submit button as a standard primary CTA matching the login form.
+
+### Changed
+- **Loader Timing**: Reduced the global page loader timeout duration from 8 seconds (`8000ms`) to 4 seconds (`4000ms`) in `loader.php` for faster user transitions while preserving the logo bounce animations.
+
+---
+
 ## [0.9.3] - 2026-06-16
 
 ### Added

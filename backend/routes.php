@@ -15,6 +15,8 @@ $router->get('/login', [AuthController::class, 'login']);
 $router->post('/login', [AuthController::class, 'loginPost']);
 $router->get('/register', [AuthController::class, 'register']);
 $router->post('/register', [AuthController::class, 'registerPost']);
+$router->get('/forgot-password', [AuthController::class, 'forgotPassword']);
+$router->post('/forgot-password', [AuthController::class, 'forgotPasswordPost']);
 $router->get('/welcome', [AuthController::class, 'welcome']);
 $router->get('/welcome-pro', [AuthController::class, 'welcomePro']);
 $router->get('/dashboard', [CandidateController::class, 'dashboard']);

@@ -166,8 +166,8 @@
         // Prevent scrolling while the loading screen is active
         document.body.style.overflow = 'hidden';
 
-        // Enforce exactly 8 seconds loading duration
-        setTimeout(dismissLoader, 8000);
+        // Enforce exactly 4 seconds loading duration
+        setTimeout(dismissLoader, 4000);
     }
 
     function dismissLoader() {
