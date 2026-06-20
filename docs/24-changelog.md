@@ -33,6 +33,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - Handled the error-state (`?error=invalid`) to render a warning banner above the inputs.
   - Fully wired with the backend routing and `AuthController` handler.
   - Styled the submit button as a standard primary CTA matching the login form.
+- **Verification Code Feature**: Implemented a 6-digit Code Verification screen (`frontend/auth/verify-code.php`) and flow:
+  - Form layout containing 6 individual square text boxes with automatic forward focus, backspace backward focus, and full clipboard copy-paste detection.
+  - Interactive 60-second countdown timer that transitions into a "Resend Code" link on expiration.
+  - Setup routing rules (`GET /verify-code` & `POST /verify-code`) in the router and backend controllers.
+  - Redirection from Forgot Password module on valid email submission to the Code Verification screen.
 - **Design Fidelity Rules**: Added Rule 18 to the project principles (`docs/23-project-principles-rules.md`) and updated workspace global rules (`docs/39-workspace-global-rules.md`) to enforce strict first-pass visual fidelity checking when design mockups or screenshots are provided to prevent unnecessary layout iterations and token waste.
 
 ### Changed

@@ -74,10 +74,67 @@ class AuthController extends Controller
 
         if ($email) {
             // Placeholder: password reset email logic will go here.
-            header('Location: ' . url('/forgot-password?sent=1'));
+            header('Location: ' . url('/verify-code'));
         } else {
             header('Location: ' . url('/forgot-password?error=invalid'));
         }
         exit;
+    }
+
+    public function verifyCode(): void
+    {
+        $this->renderView('auth/verify-code', [
+            'title' => 'Verify Code - InternConnect'
+        ], 'auth');
+    }
+
+    public function verifyCodePost(): void
+    {
+        $code = $_POST['code'] ?? '';
+        
+        // Placeholder check: verify 6-digit code
+        if (preg_match('/^\d{6}$/', $code)) {
+            header('Location: ' . url('/reset-password'));
+        } else {
+            header('Location: ' . url('/verify-code?error=invalid'));
+        }
+        exit;
+    }
+
+    public function resetPassword(): void
+    {
+        $this->renderView('auth/reset-password', [
+            'title' => 'Create New Password - InternConnect'
+        ], 'auth');
+    }
+
+    public function resetPasswordPost(): void
+    {
+        $password = $_POST['password'] ?? '';
+        $confirmPassword = $_POST['confirm_password'] ?? '';
+
+        // Server-side validation of password requirements:
+        // - At least 8 characters
+        // - One special character
+        // - One number
+        $hasMinLength = strlen($password) >= 8;
+        $hasSpecialChar = (bool)preg_match('/[!@#$%^&*(),.?":{}|<>]/', $password);
+        $hasNumber = (bool)preg_match('/\d/', $password);
+
+        if ($hasMinLength && $hasSpecialChar && $hasNumber && $password === $confirmPassword) {
+            // Placeholder: password updated in DB logic will go here.
+            header('Location: ' . url('/password-reset-success'));
+        } else {
+            header('Location: ' . url('/reset-password?error=invalid'));
+        }
+        exit;
+    }
+
+    public function passwordResetSuccess(): void
+    {
+        $this->renderView('auth/password-reset-success', [
+            'title' => 'Password Reset Success - InternConnect',
+            'name' => 'Sarah'
+        ], 'auth');
     }
 }
