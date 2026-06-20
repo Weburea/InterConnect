@@ -129,8 +129,6 @@ $extraCss = ['assets/css/application.css'];
 
                     <!-- ── Applying For Card (top of sidebar) ── -->
                     <div class="bg-white rounded-2xl border border-brandBorder shadow-sm overflow-hidden">
-                        <!-- Top accent bar -->
-                        <div class="h-1 w-full river-flow-bg"></div>
                         <div class="p-5">
                             <p class="text-[10px] font-bold uppercase tracking-widest text-primary mb-3">Application Process</p>
                             <h2 class="text-xl font-extrabold text-primary-text leading-tight mb-1">
@@ -157,20 +155,14 @@ $extraCss = ['assets/css/application.css'];
                         <p class="text-primary font-bold text-lg mb-1">Application Progress</p>
                         <p class="text-gray-500 text-sm mb-10" x-text="'Step ' + step + ' of 3'"></p>
 
-                        <!-- Stepper Container — no pl-2, line centered at left-[28px] (p-2 + w-10/2) -->
+                        <!-- Stepper Container -->
                         <div class="flex flex-col relative space-y-8 mb-12">
-                            <!-- Vertical Line Track: centered on circles (8px step-padding + 20px half circle = 28px) -->
-                            <div class="absolute left-[28px] top-8 bottom-8 w-[3px] bg-gray-200 rounded-full overflow-hidden">
-                                <!-- Progress fill with river flow animation -->
-                                <div class="w-full transition-all duration-700 ease-in-out river-flow-bg"
-                                     :style="step === 1 ? 'height: 0%' : (step === 2 ? 'height: 50%' : 'height: 100%')"></div>
-                            </div>
 
                             <!-- Step 1 -->
                             <div class="flex items-center gap-5 relative z-10 p-2 rounded-2xl transition-all duration-300 cursor-pointer" 
                                  @click="step = 1"
                                  :class="{ 'bg-white shadow-sm border border-gray-100': step === 1, 'opacity-70 hover:opacity-100': step !== 1 }">
-                                <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300"
+                                <div class="relative flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300"
                                      :class="step > 1 ? 'river-flow-bg text-white shadow-md' : (step === 1 ? 'river-flow-bg text-white shadow-lg ring-4 ring-[#EEF2FF]' : 'bg-white border border-gray-200 text-gray-400')">
                                     <template x-if="step > 1">
                                         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
@@ -180,6 +172,9 @@ $extraCss = ['assets/css/application.css'];
                                     <template x-if="step === 1">
                                         <span>1</span>
                                     </template>
+                                    <!-- Segment connector to next step -->
+                                    <div class="absolute left-1/2 -translate-x-1/2 top-10 w-[3px] h-12 rounded-full transition-colors duration-300"
+                                         :class="step > 1 ? 'river-flow-bg' : 'bg-gray-200'"></div>
                                 </div>
                                 <div>
                                     <p class="text-[10px] font-bold uppercase tracking-wider mb-0.5"
@@ -192,7 +187,7 @@ $extraCss = ['assets/css/application.css'];
                             <div class="flex items-center gap-5 relative z-10 p-2 rounded-2xl transition-all duration-300 cursor-pointer" 
                                  @click="step = 2"
                                  :class="{ 'bg-white shadow-sm border border-gray-100': step === 2, 'opacity-70 hover:opacity-100': step !== 2 }">
-                                <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300"
+                                <div class="relative flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm transition-all duration-300"
                                      :class="step > 2 ? 'river-flow-bg text-white shadow-md' : (step === 2 ? 'river-flow-bg text-white shadow-lg ring-4 ring-[#EEF2FF]' : 'bg-white border border-gray-200 text-gray-400')">
                                     <template x-if="step > 2">
                                         <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
@@ -202,6 +197,9 @@ $extraCss = ['assets/css/application.css'];
                                     <template x-if="step <= 2">
                                         <span>2</span>
                                     </template>
+                                    <!-- Segment connector to next step -->
+                                    <div class="absolute left-1/2 -translate-x-1/2 top-10 w-[3px] h-12 rounded-full transition-colors duration-300"
+                                         :class="step > 2 ? 'river-flow-bg' : 'bg-gray-200'"></div>
                                 </div>
                                 <div>
                                     <p class="text-[10px] font-bold uppercase tracking-wider mb-0.5"

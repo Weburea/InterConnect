@@ -36,19 +36,14 @@
     object-fit: cover;
     object-position: center top;
     display: block;
-    /* Adding grayscale/tint effect to match mockup */
-    filter: grayscale(100%) brightness(0.8) contrast(1.2) sepia(20%) hue-rotate(200deg);
 }
 .app-succ-card-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to top, rgba(79,71,230,.80) 0%, rgba(79,71,230,.35) 55%, rgba(79,71,230,.04) 100%);
-    mix-blend-mode: multiply;
+    display: none;
 }
 .app-succ-card-overlay-2 {
     position: absolute;
     inset: 0;
-    background: linear-gradient(to top, rgba(12,10,36,.90) 0%, rgba(12,10,36,.10) 60%, rgba(12,10,36,.0) 100%);
+    background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0) 100%);
 }
 .app-succ-card-quote {
     position: absolute;
@@ -177,6 +172,7 @@
 .app-succ-icons {
     display: flex;
     align-items: center;
+    gap: 8px;
 }
 .app-succ-icon-circle {
     position: relative;
@@ -186,13 +182,11 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 2px solid #fff;
-    margin-left: -10px;
+    border: 1px solid #E2E8F0;
     background: #F1F5F9;
     color: #64748B;
 }
-.app-succ-icon-circle:first-child { margin-left: 0; }
-.app-succ-icon-circle.is-active { background: #4F47E6; color: #fff; z-index: 2; box-shadow: 0 0 0 4px #EEF2FF; }
+.app-succ-icon-circle.is-active { background: #4F47E6; color: #fff; z-index: 2; border-color: #4F47E6; box-shadow: 0 0 0 4px #EEF2FF; }
 .app-succ-icon-circle svg { width: 14px; height: 14px; }
 
 .app-succ-status-text {

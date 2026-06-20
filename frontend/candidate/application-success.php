@@ -17,7 +17,7 @@ $extraCss = ['assets/css/application-success.css'];
         <!-- Left: Image Card -->
         <!-- Note: We are using a placeholder or an existing image with a CSS tint to mimic the mockup's aesthetic -->
         <div class="app-succ-card" role="img" aria-label="Professional office">
-            <img src="<?= asset('assets/images/appy_image.jpg') ?>" alt="Office environment">
+            <img src="<?= asset('assets/images/appy_image.png') ?>" alt="Office environment">
             <div class="app-succ-card-overlay" aria-hidden="true"></div>
             <div class="app-succ-card-overlay-2" aria-hidden="true"></div>
             <div class="app-succ-card-quote">
@@ -43,7 +43,8 @@ $extraCss = ['assets/css/application-success.css'];
 
             <!-- Subtitle -->
             <p class="app-succ-sub">
-                We've sent your application to <strong><?= htmlspecialchars($companyName) ?></strong>. You can track its status and communicate with recruiters in your dashboard.
+                We've sent your application to <strong><?= htmlspecialchars($companyName) ?></strong>. You can track its
+                status and communicate with recruiters in your dashboard.
             </p>
 
             <!-- CTA Buttons -->
@@ -51,13 +52,13 @@ $extraCss = ['assets/css/application-success.css'];
                 <a href="<?= url('/dashboard') ?>" class="app-succ-btn-dash">
                     <span>Go to Dashboard</span>
                     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
                     </svg>
                 </a>
                 <a href="<?= url('/internships') ?>" class="app-succ-btn-track">
                     <span>Track Application</span>
                     <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
                     </svg>
                 </a>
             </div>
@@ -70,7 +71,8 @@ $extraCss = ['assets/css/application-success.css'];
                     <!-- Document icon -->
                     <div class="app-succ-icon-circle">
                         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
                         </svg>
                     </div>
                     <!-- Send icon (active) -->
@@ -82,7 +84,8 @@ $extraCss = ['assets/css/application-success.css'];
                     <!-- Clock icon -->
                     <div class="app-succ-icon-circle">
                         <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
                     </div>
                 </div>
