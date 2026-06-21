@@ -23,6 +23,16 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.9.6] - 2026-06-21
+
+### Added
+- **Saved Internships Page**: Created a high-fidelity Saved Internships view for candidates (`frontend/candidate/saved/index.php`).
+  - Rendered a grid showing 4 mock saved internships: Product Design Intern (Google), Data Science Fellow (Spotify), Marketing Strategy Intern (Airbnb), and Software Engineering Intern (Microsoft) with respective logo SVGs, bookmark states, details, tags, Quick Apply, and Share actions.
+  - Implemented widgets for **Resume Optimization** and **Get Alerts** under a new section "Based on your saved items" to match the Stitch design mockup.
+  - Wired the new sidebar active states and global layouts.
+- **Saved Routing & Controller Handlers**: Registered a `GET /saved` endpoint in `backend/routes.php` and defined the corresponding `savedInternships()` method inside `CandidateController` returning mock data.
+- **Custom Saved Page Styles**: Integrated styles for the saved internships grid layout, badges, card layouts, optimization banner, and alerts card into `public/assets/css/dashboard.css`.
+
 ## [0.9.5] - 2026-06-20
 
 ### Added

@@ -239,4 +239,59 @@ class CandidateController extends Controller
             'showLoader'      => false,
         ], 'dashboard');
     }
+
+    /**
+     * Candidate Saved Internships
+     * Renders the saved internships view with mock data.
+     */
+    public function savedInternships(): void
+    {
+        $candidate = [
+            'name'   => 'Sarah Peters',
+            'role'   => 'Student Applicant',
+            'avatar' => asset('assets/images/profile.png'),
+        ];
+
+        $savedInternships = [
+            [
+                'title'      => 'Product Design Intern',
+                'company'    => 'Google',
+                'location'   => 'Mountain View, CA',
+                'tags'       => ['Remote', 'Summer 2024', 'Paid'],
+                'logo_class' => 'google',
+                'logo_svg'   => '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z"/></svg>',
+            ],
+            [
+                'title'      => 'Data Science Fellow',
+                'company'    => 'Spotify',
+                'location'   => 'New York, NY',
+                'tags'       => ['Hybrid', 'Fall 2024', 'Paid'],
+                'logo_class' => 'spotify',
+                'logo_svg'   => '<svg viewBox="0 0 24 24" width="24" height="24"><path fill="#1ED760" d="M12 2C6.477 2 2 6.477 2 12s4.477 10 10 10 10-4.477 10-10S17.523 2 12 2zm4.586 14.424c-.18.295-.565.387-.86.207-2.377-1.454-5.37-1.783-8.895-1.02-.336.074-.668-.14-.744-.478-.075-.337.14-.668.478-.744 3.856-.88 7.15-.503 9.814 1.128.295.18.387.563.207.857zm1.225-2.72c-.226.367-.707.487-1.074.26-2.72-1.672-6.87-2.157-10.08-1.182-.413.125-.85-.107-.978-.52-.128-.414.108-.85.52-.977 3.663-1.11 8.234-.57 11.35 1.348.368.226.488.707.262 1.07zm.107-2.81c-3.262-1.937-8.646-2.12-11.76-1.17-.5.152-1.025-.133-1.177-.635-.152-.5.133-1.027.635-1.178 3.585-1.09 9.513-.883 13.264 1.344.45.267.6.846.333 1.296-.267.45-.847.6-1.297.333z"/></svg>',
+            ],
+            [
+                'title'      => 'Marketing Strategy Intern',
+                'company'    => 'Airbnb',
+                'location'   => 'San Francisco, CA',
+                'tags'       => ['Remote', 'Summer 2024'],
+                'logo_class' => 'airbnb',
+                'logo_svg'   => '<svg viewBox="0 0 32 32" width="24" height="24"><path fill="#FF5A5F" d="M16 1c-2.008 0-3.916 1.183-4.834 3.003L1.524 22.955c-1.025 2.03-.541 4.544 1.157 6.06A7.478 7.478 0 0 0 7.625 31c2.723 0 5.253-1.492 6.643-3.926l1.732-3.033 1.733 3.033C19.122 29.508 21.652 31 24.375 31a7.478 7.478 0 0 0 4.944-1.985c1.698-1.516 2.182-4.03 1.157-6.06L20.834 4.003A5.498 5.498 0 0 0 16 1zm0 2.2c1.233 0 2.39.73 2.946 1.834l9.643 18.95c.579 1.144.3 2.502-.686 3.383A5.278 5.278 0 0 1 24.375 28.8c-1.928 0-3.722-1.057-4.706-2.778l-3.669-6.42a1.102 1.102 0 0 0-1.928 0l-3.67 6.42c-.983 1.72-2.777 2.778-4.705 2.778a5.278 5.278 0 0 1-3.527-1.433c-.987-.88-1.266-2.239-.687-3.383l9.643-18.95c.556-1.104 1.713-1.834 2.946-1.834zm0 6.6c-2.099 0-3.8 1.701-3.8 3.8s1.701 3.8 3.8 3.8 3.8-1.701 3.8-3.8-1.701-3.8-3.8-3.8zm0 2.2c.884 0 1.6.716 1.6 1.6 0 .884-.716 1.6-1.6 1.6a1.602 1.602 0 0 1-1.6-1.6c0-.884.716-1.6 1.6-1.6z"/></svg>',
+            ],
+            [
+                'title'      => 'Software Engineering Intern',
+                'company'    => 'Microsoft',
+                'location'   => 'Redmond, WA',
+                'tags'       => ['Onsite', 'Winter 2024', 'Paid'],
+                'logo_class' => 'microsoft',
+                'logo_svg'   => '<svg viewBox="0 0 23 23" width="24" height="24"><path fill="#F25022" d="M0 0h11v11H0z"/><path fill="#7FBA00" d="M12 0h11v11H12z"/><path fill="#00A4EF" d="M0 12h11v11H0z"/><path fill="#FFB900" d="M12 12h11v11H12z"/></svg>',
+            ]
+        ];
+
+        $this->renderView('candidate/saved/index', [
+            'title'            => 'Saved Internships — InternConnect',
+            'candidate'        => $candidate,
+            'savedInternships' => $savedInternships,
+            'showLoader'       => false,
+        ], 'dashboard');
+    }
 }
