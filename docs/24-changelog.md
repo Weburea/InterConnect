@@ -23,6 +23,17 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.9.7] - 2026-06-21
+
+### Fixed
+- **Form Submission Silent Failure**: The "Submit Application" button was silently blocked by hidden `required` HTML5 inputs in Step 1 when the form was submitted from Step 3. Removed all HTML5 `required` attributes from `job_title`, `experience_company`, and `salary_expectation` inputs. Validation now exclusively happens server-side in `CandidateController::submitApplication()`.
+- **Server-Side Validation Coverage**: Expanded `submitApplication()` to validate `job_title`, `experience_company`, and `salary_expectation` in addition to `phone`. Missing fields now return descriptive error messages in the error banner.
+- **Error Re-render with Correct Internship**: On validation failure, the form now re-renders with the correct internship details (title, company) resolved from the `$slug` parameter instead of a generic fallback.
+- **Alpine.js Data Attribute Parser Conflict**: Refactored the monolithic `x-data="{ ... }"` inline attribute in `application.php` into a clean `Alpine.data('applicationForm', ...)` script block. This eliminates HTML parser conflicts caused by JSON characters (`>`, `"`) inside HTML attribute values.
+- **Form State Preservation on Errors**: After a failed POST submission, all Step 1 field values (phone, job title, company, salary expectation, cover letter) are restored via PHP `$oldInput` variables injected into Alpine.js initial state, so users do not lose their input.
+- **Initial Step on Validation Failure**: When the form re-renders with server-side errors, Alpine now starts on Step 3 (the submit step) rather than Step 1, positioning the user near the error banner.
+- **Mobile Toggle Button Alignment (Step 3)**: Fixed the "Type Letter" / "Upload File" toggle buttons on mobile by switching the wrapper from `inline-flex` to `flex w-full sm:inline-flex sm:w-auto`, ensuring buttons fill the full width on small screens. Replaced Tailwind `class="mt-6"` with inline `style="margin-top: 24px"` to guarantee spacing is applied regardless of Tailwind compilation.
+
 ## [0.9.6] - 2026-06-21
 
 ### Added
