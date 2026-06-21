@@ -43,6 +43,9 @@ $extraCss = ['assets/css/application.css'];
         const file = event.dataTransfer.files[0];
         if (file) {
             this.processFile(file);
+            if (this.$refs.fileInput) {
+                this.$refs.fileInput.files = event.dataTransfer.files;
+            }
         }
     },
     processFile(file) {
@@ -93,6 +96,9 @@ $extraCss = ['assets/css/application.css'];
         const file = event.dataTransfer.files[0];
         if (file) {
             this.processCoverLetterFile(file);
+            if (this.$refs.clFileInput) {
+                this.$refs.clFileInput.files = event.dataTransfer.files;
+            }
         }
     },
     processCoverLetterFile(file) {
@@ -257,6 +263,22 @@ $extraCss = ['assets/css/application.css'];
                             <!-- CSRF Token (placeholder — hook into session token when auth is implemented) -->
                             <input type="hidden" name="_csrf_token" value="<?= htmlspecialchars(bin2hex(random_bytes(16))) ?>">
                             <input type="hidden" name="slug" value="<?= htmlspecialchars($internship['id'] ?? $slug ?? 'software-engineer-intern') ?>">
+                            
+                            <?php if (!empty($errors)): ?>
+                                <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-xl flex items-start gap-3">
+                                    <svg class="h-5 w-5 text-red-500 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+                                    </svg>
+                                    <div>
+                                        <h4 class="font-bold text-sm text-red-800 mb-1">Please correct the following errors:</h4>
+                                        <ul class="list-disc pl-4 text-xs text-red-700 space-y-1">
+                                            <?php foreach ($errors as $error): ?>
+                                                <li><?= htmlspecialchars($error) ?></li>
+                                            <?php endforeach; ?>
+                                        </ul>
+                                    </div>
+                                </div>
+                            <?php endif; ?>
                             
                             <!-- ================= STEP 1: CONTACT INFO ================= -->
                             <div x-show="step === 1" 
@@ -460,7 +482,7 @@ $extraCss = ['assets/css/application.css'];
                                          class="pdf-clip rounded-xl shadow-inner"
                                          style="height: clamp(260px, 50vh, 520px);">
                                         <iframe
-                                            :src="uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=1'"
+                                            :src="uploadedFileExt === 'pdf' ? (uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=1') : ''"
                                             style="height: 100%; min-height: clamp(260px, 50vh, 520px);"
                                             title="Resume Preview"
                                         ></iframe>
@@ -532,7 +554,7 @@ $extraCss = ['assets/css/application.css'];
                                     </div>
 
                                     <!-- Type mode -->
-                                    <div x-show="clMode === 'type'" x-transition>
+                                    <div x-show="clMode === 'type'" x-transition class="mt-6">
                                         <label class="block text-xs font-bold text-gray-900 uppercase tracking-wider mb-3">Statement of Intent</label>
                                         <textarea name="cover_letter" x-model="coverLetter" rows="12"
                                                   class="w-full px-6 py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white focus:border-transparent transition-colors resize-none text-gray-700 placeholder-gray-400 text-base leading-relaxed shadow-sm"
@@ -544,7 +566,7 @@ $extraCss = ['assets/css/application.css'];
                                     </div>
 
                                     <!-- Upload mode -->
-                                    <div x-show="clMode === 'upload'" x-transition style="display:none;">
+                                    <div x-show="clMode === 'upload'" x-transition style="display:none;" class="mt-6">
                                         <input type="file" name="cover_letter_file" x-ref="clFileInput"
                                                @change="handleCoverLetterFile($event)"
                                                class="hidden" accept=".pdf,.docx,.rtf">
@@ -730,7 +752,7 @@ $extraCss = ['assets/css/application.css'];
                     <!-- PDF: full iframe -->
                     <div x-show="uploadedFileExt === 'pdf'" class="absolute inset-0">
                         <iframe
-                            :src="uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=0&view=Fit'"
+                            :src="uploadedFileExt === 'pdf' ? (uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=0&view=Fit') : ''"
                             class="w-full h-full"
                             style="border: none;"
                             title="Full Resume Preview"
