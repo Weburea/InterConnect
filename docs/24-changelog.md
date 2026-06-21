@@ -33,6 +33,9 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 - **Saved Routing & Controller Handlers**: Registered a `GET /saved` endpoint in `backend/routes.php` and defined the corresponding `savedInternships()` method inside `CandidateController` returning mock data.
 - **Custom Saved Page Styles**: Integrated styles for the saved internships grid layout, badges, card layouts, optimization banner, and alerts card into `public/assets/css/dashboard.css`.
 
+### Fixed
+- **Mobile Filename Text Overflow**: Resolved styling bugs where long uploaded filenames in the candidate application form (`frontend/candidate/application.php`) for both Resume and Cover Letter cards would overflow horizontally on narrow mobile screens. Fixed by applying `min-w-0 flex-1` to details containers and `break-all` to filename text blocks.
+
 ## [0.9.5] - 2026-06-20
 
 ### Added

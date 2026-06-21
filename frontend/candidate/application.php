@@ -402,7 +402,7 @@ $extraCss = ['assets/css/application.css'];
                                 <div x-show="fileUploaded" class="mb-6">
                                     <p class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">Uploaded File</p>
                                     <div class="border border-gray-200 rounded-xl p-5 flex flex-col md:flex-row gap-5 items-start justify-between bg-[#F8FAFC] shadow-sm">
-                                        <div class="flex items-start gap-4">
+                                        <div class="flex items-start gap-4 min-w-0 flex-1">
                                             <!-- Visual file icon -->
                                             <div class="h-14 w-11 bg-white border border-gray-300 rounded-lg shadow-sm flex-shrink-0 relative overflow-hidden flex flex-col p-1 justify-between">
                                                 <div class="absolute right-0 top-0 h-3.5 w-3.5 bg-red-500 text-white font-bold text-[6px] flex items-center justify-center rounded-bl uppercase">PDF</div>
@@ -413,8 +413,8 @@ $extraCss = ['assets/css/application.css'];
                                                 </div>
                                                 <div class="h-[1.5px] bg-primary w-1/2 rounded"></div>
                                             </div>
-                                            <div>
-                                                <p class="text-base font-bold text-primary-text mb-0.5" x-text="uploadedFileName"></p>
+                                            <div class="min-w-0 flex-1">
+                                                <p class="text-base font-bold text-primary-text mb-0.5 break-all" x-text="uploadedFileName"></p>
                                                 <p class="text-sm text-gray-500" x-text="uploadedFileSize + ' • Uploaded just now'"></p>
                                                 <!-- Status badges -->
                                                 <div class="flex flex-wrap items-center gap-2 mt-2">
@@ -574,12 +574,12 @@ $extraCss = ['assets/css/application.css'];
 
                                         <!-- Uploaded file row -->
                                         <div x-show="coverLetterFile" class="border border-gray-200 rounded-xl p-4 flex items-center justify-between bg-[#F8FAFC] shadow-sm">
-                                            <div class="flex items-center gap-3">
-                                                <div class="h-10 w-8 bg-white border border-gray-300 rounded-lg flex items-center justify-center flex-shrink-0">
+                                            <div class="flex items-center gap-3 min-w-0 flex-1">
+                                                <div class="h-10 w-8 bg-white border border-gray-300 rounded-lg flex-shrink-0 flex items-center justify-center">
                                                     <span class="text-[8px] font-bold text-red-500 uppercase">PDF</span>
                                                 </div>
-                                                <div>
-                                                    <p class="text-sm font-bold text-primary-text" x-text="coverLetterFileName"></p>
+                                                <div class="min-w-0 flex-1">
+                                                    <p class="text-sm font-bold text-primary-text break-all" x-text="coverLetterFileName"></p>
                                                     <span class="text-[10px] font-semibold text-emerald-600">✓ Ready to submit</span>
                                                 </div>
                                             </div>
