@@ -1,129 +1,136 @@
 <?php
 $extraCss = ['assets/css/application.css'];
+$oldInput = $oldInput ?? [];
 ?>
 
-<div x-data="{ 
-    step: 1, 
-    coverLetter: '', 
-    fileUploaded: false, 
-    uploadedFileName: '', 
-    uploadedFileSize: '', 
-    uploadedFileUrl: '', 
-    uploadedFileExt: '', 
-    dragOver: false, 
-    clDragOver: false,
-    showPreviewModal: false, 
-    phone: '+234 806 071 8932',
-    parsedSkills: ['PHP', 'JavaScript', 'Tailwind CSS', 'SQL', 'Alpine.js'],
-    jobTitle: '',
-    company: '',
-    salary: '',
-    coverLetterFile: false,
-    coverLetterFileName: '',
-    alertOpen: false,
-    alertTitle: '',
-    alertMessage: '',
-    resumeError: '',
-    coverLetterError: '',
-    
-    showAlert(title, message) {
-        this.alertTitle = title;
-        this.alertMessage = message;
-        this.alertOpen = true;
-    },
-    
-    handleFileChange(event) {
-        const file = event.target.files[0];
-        if (file) {
-            this.processFile(file);
-        }
-    },
-    handleFileDrop(event) {
-        this.dragOver = false;
-        const file = event.dataTransfer.files[0];
-        if (file) {
-            this.processFile(file);
+<script>
+document.addEventListener('alpine:init', () => {
+    Alpine.data('applicationForm', () => ({
+        step: <?= !empty($errors) ? 3 : 1 ?>, 
+        coverLetter: <?= json_encode($oldInput['cover_letter'] ?? '') ?>, 
+        fileUploaded: false, 
+        uploadedFileName: '', 
+        uploadedFileSize: '', 
+        uploadedFileUrl: '', 
+        uploadedFileExt: '', 
+        dragOver: false, 
+        clDragOver: false,
+        showPreviewModal: false, 
+        phone: <?= json_encode($oldInput['phone'] ?? '+234 806 071 8932') ?>,
+        parsedSkills: ['PHP', 'JavaScript', 'Tailwind CSS', 'SQL', 'Alpine.js'],
+        jobTitle: <?= json_encode($oldInput['job_title'] ?? '') ?>,
+        company: <?= json_encode($oldInput['experience_company'] ?? '') ?>,
+        salary: <?= json_encode($oldInput['salary_expectation'] ?? '') ?>,
+        coverLetterFile: false,
+        coverLetterFileName: '',
+        alertOpen: false,
+        alertTitle: '',
+        alertMessage: '',
+        resumeError: '',
+        coverLetterError: '',
+        
+        showAlert(title, message) {
+            this.alertTitle = title;
+            this.alertMessage = message;
+            this.alertOpen = true;
+        },
+        
+        handleFileChange(event) {
+            const file = event.target.files[0];
+            if (file) {
+                this.processFile(file);
+            }
+        },
+        handleFileDrop(event) {
+            this.dragOver = false;
+            const file = event.dataTransfer.files[0];
+            if (file) {
+                this.processFile(file);
+                if (this.$refs.fileInput) {
+                    this.$refs.fileInput.files = event.dataTransfer.files;
+                }
+            }
+        },
+        processFile(file) {
+            if (file.size > 5 * 1024 * 1024) {
+                this.resumeError = 'File size exceeds the 5MB limit.';
+                this.showAlert('File Size Limit Exceeded', 'The selected file exceeds the 5MB limit. Please upload a smaller file.');
+                return;
+            }
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!['pdf', 'docx', 'rtf'].includes(ext)) {
+                this.resumeError = 'Unsupported file type. Please upload a PDF, DOCX, or RTF.';
+                this.showAlert('Invalid File Format', 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.');
+                return;
+            }
+            this.resumeError = '';
+            // Revoke any previous object URL to avoid memory leaks
+            if (this.uploadedFileUrl) {
+                URL.revokeObjectURL(this.uploadedFileUrl);
+            }
+            this.uploadedFileName = file.name;
+            this.uploadedFileSize = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
+            this.uploadedFileExt = ext;
+            this.uploadedFileUrl = URL.createObjectURL(file);
+            this.fileUploaded = true;
+        },
+        removeResume() {
+            if (this.uploadedFileUrl) {
+                URL.revokeObjectURL(this.uploadedFileUrl);
+            }
+            this.fileUploaded = false;
+            this.uploadedFileName = '';
+            this.uploadedFileSize = '';
+            this.uploadedFileUrl = '';
+            this.uploadedFileExt = '';
+            this.resumeError = '';
             if (this.$refs.fileInput) {
-                this.$refs.fileInput.files = event.dataTransfer.files;
+                this.$refs.fileInput.value = '';
             }
-        }
-    },
-    processFile(file) {
-        if (file.size > 5 * 1024 * 1024) {
-            this.resumeError = 'File size exceeds the 5MB limit.';
-            this.showAlert('File Size Limit Exceeded', 'The selected file exceeds the 5MB limit. Please upload a smaller file.');
-            return;
-        }
-        const ext = file.name.split('.').pop().toLowerCase();
-        if (!['pdf', 'docx', 'rtf'].includes(ext)) {
-            this.resumeError = 'Unsupported file type. Please upload a PDF, DOCX, or RTF.';
-            this.showAlert('Invalid File Format', 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.');
-            return;
-        }
-        this.resumeError = '';
-        // Revoke any previous object URL to avoid memory leaks
-        if (this.uploadedFileUrl) {
-            URL.revokeObjectURL(this.uploadedFileUrl);
-        }
-        this.uploadedFileName = file.name;
-        this.uploadedFileSize = (file.size / (1024 * 1024)).toFixed(2) + ' MB';
-        this.uploadedFileExt = ext;
-        this.uploadedFileUrl = URL.createObjectURL(file);
-        this.fileUploaded = true;
-    },
-    removeResume() {
-        if (this.uploadedFileUrl) {
-            URL.revokeObjectURL(this.uploadedFileUrl);
-        }
-        this.fileUploaded = false;
-        this.uploadedFileName = '';
-        this.uploadedFileSize = '';
-        this.uploadedFileUrl = '';
-        this.uploadedFileExt = '';
-        this.resumeError = '';
-        if (this.$refs.fileInput) {
-            this.$refs.fileInput.value = '';
-        }
-    },
-    handleCoverLetterFile(event) {
-        const file = event.target.files[0];
-        if (file) {
-            this.processCoverLetterFile(file);
-        }
-    },
-    handleCoverLetterDrop(event) {
-        this.clDragOver = false;
-        const file = event.dataTransfer.files[0];
-        if (file) {
-            this.processCoverLetterFile(file);
-            if (this.$refs.clFileInput) {
-                this.$refs.clFileInput.files = event.dataTransfer.files;
+        },
+        handleCoverLetterFile(event) {
+            const file = event.target.files[0];
+            if (file) {
+                this.processCoverLetterFile(file);
             }
+        },
+        handleCoverLetterDrop(event) {
+            this.clDragOver = false;
+            const file = event.dataTransfer.files[0];
+            if (file) {
+                this.processCoverLetterFile(file);
+                if (this.$refs.clFileInput) {
+                    this.$refs.clFileInput.files = event.dataTransfer.files;
+                }
+            }
+        },
+        processCoverLetterFile(file) {
+            const ext = file.name.split('.').pop().toLowerCase();
+            if (!['pdf','docx','rtf'].includes(ext)) {
+                this.coverLetterError = 'Unsupported type. Please upload a PDF, DOCX, or RTF.';
+                this.showAlert('Invalid File Format', 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.');
+                return;
+            }
+            if (file.size > 5 * 1024 * 1024) {
+                this.coverLetterError = 'File size exceeds the 5MB limit.';
+                this.showAlert('File Size Limit Exceeded', 'The selected file exceeds the 5MB limit. Please upload a smaller file.');
+                return;
+            }
+            this.coverLetterError = '';
+            this.coverLetterFile = true;
+            this.coverLetterFileName = file.name;
+        },
+        removeCoverLetterFile() {
+            this.coverLetterFile = false;
+            this.coverLetterFileName = '';
+            this.coverLetterError = '';
+            if (this.$refs.clFileInput) this.$refs.clFileInput.value = '';
         }
-    },
-    processCoverLetterFile(file) {
-        const ext = file.name.split('.').pop().toLowerCase();
-        if (!['pdf','docx','rtf'].includes(ext)) {
-            this.coverLetterError = 'Unsupported type. Please upload a PDF, DOCX, or RTF.';
-            this.showAlert('Invalid File Format', 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.');
-            return;
-        }
-        if (file.size > 5 * 1024 * 1024) {
-            this.coverLetterError = 'File size exceeds the 5MB limit.';
-            this.showAlert('File Size Limit Exceeded', 'The selected file exceeds the 5MB limit. Please upload a smaller file.');
-            return;
-        }
-        this.coverLetterError = '';
-        this.coverLetterFile = true;
-        this.coverLetterFileName = file.name;
-    },
-    removeCoverLetterFile() {
-        this.coverLetterFile = false;
-        this.coverLetterFileName = '';
-        this.coverLetterError = '';
-        if (this.$refs.clFileInput) this.$refs.clFileInput.value = '';
-    }
-}" class="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
+    }));
+});
+</script>
+
+<div x-data="applicationForm" class="min-h-screen bg-[#F8FAFC] flex flex-col font-sans">
     
     <div class="flex-grow pt-16 pb-16">
         <div class="container mx-auto px-4 max-w-7xl">
@@ -325,7 +332,7 @@ $extraCss = ['assets/css/application.css'];
                                             <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
                                                 1. Job Title <span class="text-red-500">*</span>
                                             </label>
-                                            <input type="text" name="job_title" x-model="jobTitle" required
+                                            <input type="text" name="job_title" x-model="jobTitle"
                                                    placeholder="Frontend Developer Intern"
                                                    class="w-full px-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
                                         </div>
@@ -335,7 +342,7 @@ $extraCss = ['assets/css/application.css'];
                                             <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">
                                                 2. Company <span class="text-red-500">*</span>
                                             </label>
-                                            <input type="text" name="experience_company" x-model="company" required
+                                            <input type="text" name="experience_company" x-model="company"
                                                    placeholder="TechLabs Nigeria"
                                                    class="w-full px-5 py-4 bg-white border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-colors font-medium text-primary-text placeholder-gray-400">
                                         </div>
@@ -354,7 +361,7 @@ $extraCss = ['assets/css/application.css'];
                                         </label>
                                         <div class="flex items-center px-5 border border-gray-200 rounded-xl bg-white focus-within:ring-2 focus-within:ring-primary focus-within:border-transparent transition-all">
                                             <span class="text-gray-400 font-medium text-base select-none flex-shrink-0 pr-1">$</span>
-                                            <input type="text" name="salary_expectation" x-model="salary" required
+                                            <input type="text" name="salary_expectation" x-model="salary"
                                                    inputmode="decimal"
                                                    placeholder="2,500"
                                                    class="flex-1 py-4 pr-5 bg-transparent focus:outline-none font-medium text-primary-text placeholder-gray-400">
@@ -538,23 +545,23 @@ $extraCss = ['assets/css/application.css'];
 
                                 <!-- Toggle: Type vs Upload -->
                                 <div x-data="{ clMode: 'type' }" class="mb-8">
-                                    <div class="inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8">
+                                    <div class="flex sm:inline-flex bg-gray-100 rounded-xl p-1 gap-1 mb-8 w-full sm:w-auto">
                                         <button type="button" @click="clMode = 'type'"
                                                 :class="clMode === 'type' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
-                                                class="flex-1 sm:flex-none sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                                class="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
                                             <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/></svg>
                                             <span style="white-space: nowrap;">Type Letter</span>
                                         </button>
                                         <button type="button" @click="clMode = 'upload'"
                                                 :class="clMode === 'upload' ? 'bg-white shadow-sm text-primary font-bold' : 'text-gray-500 hover:text-gray-700'"
-                                                class="flex-1 sm:flex-none sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
+                                                class="flex-1 sm:flex-none px-4 sm:px-5 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center justify-center gap-2">
                                             <svg class="h-4 w-4 flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                                             <span style="white-space: nowrap;">Upload File</span>
                                         </button>
                                     </div>
 
                                     <!-- Type mode -->
-                                    <div x-show="clMode === 'type'" x-transition class="mt-6">
+                                    <div x-show="clMode === 'type'" x-transition style="margin-top: 24px;">
                                         <label class="block text-xs font-bold text-gray-900 uppercase tracking-wider mb-3">Statement of Intent</label>
                                         <textarea name="cover_letter" x-model="coverLetter" rows="12"
                                                   class="w-full px-6 py-5 bg-gray-50 border border-gray-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-primary focus:bg-white focus:border-transparent transition-colors resize-none text-gray-700 placeholder-gray-400 text-base leading-relaxed shadow-sm"
@@ -566,7 +573,7 @@ $extraCss = ['assets/css/application.css'];
                                     </div>
 
                                     <!-- Upload mode -->
-                                    <div x-show="clMode === 'upload'" x-transition style="display:none;" class="mt-6">
+                                    <div x-show="clMode === 'upload'" x-transition style="display:none; margin-top: 24px;">
                                         <input type="file" name="cover_letter_file" x-ref="clFileInput"
                                                @change="handleCoverLetterFile($event)"
                                                class="hidden" accept=".pdf,.docx,.rtf">

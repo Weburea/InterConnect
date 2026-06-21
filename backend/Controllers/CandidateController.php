@@ -38,6 +38,9 @@ class CandidateController extends Controller
 
         // --- Input Sanitization ---
         $phone       = trim(strip_tags($_POST['phone'] ?? ''));
+        $jobTitle    = trim(strip_tags($_POST['job_title'] ?? ''));
+        $company     = trim(strip_tags($_POST['experience_company'] ?? ''));
+        $salary      = trim(strip_tags($_POST['salary_expectation'] ?? ''));
         $coverLetter = trim(strip_tags($_POST['cover_letter'] ?? ''));
 
         // --- Validation ---
@@ -45,6 +48,18 @@ class CandidateController extends Controller
 
         if (empty($phone)) {
             $errors[] = 'Phone number is required.';
+        }
+
+        if (empty($jobTitle)) {
+            $errors[] = 'Job title is required.';
+        }
+
+        if (empty($company)) {
+            $errors[] = 'Company name is required.';
+        }
+
+        if (empty($salary)) {
+            $errors[] = 'Salary expectation is required.';
         }
 
         if (mb_strlen($coverLetter) > 2000) {
@@ -73,12 +88,35 @@ class CandidateController extends Controller
 
         // --- If errors, redirect back (mock: render error view) ---
         if (!empty($errors)) {
-            // TODO: Flash errors to session and redirect back to form
-            // For now, re-render the application view with errors passed in
+            // Find correct internship details
+            $internships = [
+                'senior-product-design-intern' => [
+                    'id'      => 'senior-product-design-intern',
+                    'slug'    => 'senior-product-design-intern',
+                    'title'   => 'Senior Product Design Intern',
+                    'company' => 'WellSpring Care',
+                ],
+                'software-engineer-intern' => [
+                    'id'      => 'software-engineer-intern',
+                    'slug'    => 'software-engineer-intern',
+                    'title'   => 'Software Engineering Internship',
+                    'company' => 'Nexora',
+                ],
+            ];
+            $internship = $internships[$slug] ?? $internships['software-engineer-intern'];
+
             $this->renderView('candidate/application', [
-                'title'      => 'Apply — InternConnect',
-                'internship' => ['title' => 'Internship', 'company' => 'Company'],
+                'title'      => 'Apply to ' . $internship['company'] . ' — InternConnect',
+                'internship' => $internship,
+                'slug'       => $slug,
                 'errors'     => $errors,
+                'oldInput'   => [
+                    'phone' => $phone,
+                    'job_title' => $jobTitle,
+                    'experience_company' => $company,
+                    'salary_expectation' => $salary,
+                    'cover_letter' => $coverLetter,
+                ]
             ]);
             return;
         }
@@ -98,11 +136,28 @@ class CandidateController extends Controller
             'status'       => 'submitted', // pending → submitted → reviewed → interviewing
         ];
 
+        // Find correct internship details
+        $internships = [
+            'senior-product-design-intern' => [
+                'id'      => 'senior-product-design-intern',
+                'slug'    => 'senior-product-design-intern',
+                'title'   => 'Senior Product Design Intern',
+                'company' => 'WellSpring Care',
+            ],
+            'software-engineer-intern' => [
+                'id'      => 'software-engineer-intern',
+                'slug'    => 'software-engineer-intern',
+                'title'   => 'Software Engineering Internship',
+                'company' => 'Nexora',
+            ],
+        ];
+        $internship = $internships[$slug] ?? $internships['software-engineer-intern'];
+
         // Render success confirmation
         $this->renderView('candidate/application-success', [
             'title'           => 'Application Submitted — InternConnect',
             'applicationData' => $applicationData,
-            'internship'      => ['title' => 'Internship', 'company' => 'Company'],
+            'internship'      => $internship,
         ]);
     }
 
