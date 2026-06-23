@@ -35,6 +35,9 @@
 <body>
     <?= $content ?>
     
+    <!-- Global Toast Notifications -->
+    <?php include dirname(__DIR__) . '/components/toast.php'; ?>
+    
     <!-- Animated Favicon -->
     <script src="<?= asset('assets/js/favicon-animator.js') ?>"></script>
 </body>

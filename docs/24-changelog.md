@@ -34,6 +34,11 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
   - Implemented account deactivation confirmation dialog with clean Alpine.js modal overlay.
 - **Profile Routing & Controller Handlers**: Registered `GET /profile` and `POST /profile` routes in `backend/routes.php` and defined controller logic in `CandidateController.php`.
 - **Form and Toggle CSS Styles**: Added comprehensive CSS styling rules for forms, inputs, custom toggle switches, file drag zones, and layout configurations to `public/assets/css/dashboard.css`.
+- **Reusable Toast Notifications**: Developed a high-fidelity, reusable global Toast component (`frontend/shared/components/toast.php`) supporting 4 premium colored notification styles (`success`, `warning`, `danger`, `info`) positioned at the **top right** of the viewport.
+- **Redesigned Resume Uploader File Pill**: Rebuilt the file list card using the high-fidelity design from the internship apply uploader, featuring a simulated PDF file card, custom detail metadata, status badges, and action buttons ("View File" and "Delete").
+
+### Fixed
+- **Profile Page Footer Error**: Fixed a path traversal bug in the profile template footer inclusion by updating the path to `__DIR__ . '/../shared/components/footer.php'`.
 
 ## [0.9.7] - 2026-06-21
 

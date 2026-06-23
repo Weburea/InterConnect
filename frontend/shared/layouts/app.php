@@ -48,6 +48,9 @@ declare(strict_types=1);
     <!-- Footer Component Placeholder -->
     <?php include dirname(__DIR__) . '/components/footer.php'; ?>
 
+    <!-- Global Toast Component -->
+    <?php include dirname(__DIR__) . '/components/toast.php'; ?>
+
     <!-- Animated Favicon -->
     <script src="<?= asset('assets/js/favicon-animator.js') ?>"></script>
 

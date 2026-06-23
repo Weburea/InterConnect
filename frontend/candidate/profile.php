@@ -12,8 +12,7 @@ $name      = $candidate['name'] ?? 'Sarah Peters';
 $firstName = explode(' ', trim($name))[0];
 $role      = $candidate['role'] ?? 'Student Applicant';
 $avatar    = $candidate['avatar'] ?? null;
-?>
-<div class="db-shell" x-data="{ 
+?><div class="db-shell" x-data="{ 
     deactivateModal: false, 
     portfolio: '<?= htmlspecialchars($candidate['portfolio'] ?? 'sarahpeters.design') ?>',
     linkedin: '<?= htmlspecialchars($candidate['linkedin'] ?? 'in/sarah-peters') ?>',
@@ -27,16 +26,17 @@ $avatar    = $candidate['avatar'] ?? null;
     dragging: false,
     init() {
         if (this.successAlert) {
-            setTimeout(() => { this.successAlert = ''; }, 4000);
+            this.$nextTick(() => {
+                this.$dispatch('show-toast', { text: this.successAlert, type: 'success' });
+                this.successAlert = '';
+            });
         }
     },
     saveQuickLinks() {
         this.portfolio = this.portfolioEdit;
         this.linkedin = this.linkedinEdit;
         this.editingLinks = false;
-        // Mock save
-        this.successAlert = 'Quick links updated successfully!';
-        setTimeout(() => { this.successAlert = ''; }, 4000);
+        this.$dispatch('show-toast', { text: 'Quick links updated successfully!', type: 'success' });
     },
     triggerFileInput() {
         this.$refs.fileInput.click();
@@ -55,27 +55,29 @@ $avatar    = $candidate['avatar'] ?? null;
         }
     },
     uploadMockFile(file) {
+        if (!file) return;
+        if (file.size > 5 * 1024 * 1024) {
+            this.$dispatch('show-toast', { text: 'The selected file exceeds the 5MB limit. Please upload a smaller file.', type: 'warning' });
+            return;
+        }
+        const ext = file.name.split('.').pop().toLowerCase();
+        if (!['pdf', 'docx', 'rtf'].includes(ext)) {
+            this.$dispatch('show-toast', { text: 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.', type: 'warning' });
+            return;
+        }
         this.resumeFile = file.name;
         this.resumeSize = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
         const options = { month: 'short', day: 'numeric', year: 'numeric' };
         this.resumeUploaded = new Date().toLocaleDateString('en-US', options);
-        this.successAlert = 'Resume uploaded successfully!';
-        setTimeout(() => { this.successAlert = ''; }, 4000);
+        this.$dispatch('show-toast', { text: 'Resume uploaded successfully!', type: 'success' });
     },
     deleteResume() {
         this.resumeFile = '';
         this.resumeSize = '';
         this.resumeUploaded = '';
-        this.successAlert = 'Resume removed.';
-        setTimeout(() => { this.successAlert = ''; }, 4000);
+        this.$dispatch('show-toast', { text: 'Resume removed.', type: 'info' });
     }
 }">
-
-    <!-- Success Toast Notification -->
-    <div x-show="successAlert" x-transition:enter="transition ease-out duration-300" x-transition:enter-start="opacity-0 translate-y-2" x-transition:enter-end="opacity-100 translate-y-0" x-transition:leave="transition ease-in duration-200" x-transition:leave-start="opacity-100 translate-y-0" x-transition:leave-end="opacity-0 translate-y-2" style="position: fixed; bottom: 24px; right: 24px; z-index: 1000; background: #0F172A; color: #fff; padding: 12px 20px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; align-items: center; gap: 8px; font-size: 13.5px; border-left: 4px solid #10B981;" @click="successAlert = ''">
-        <svg style="width: 16px; height: 16px; color: #10B981;" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-        <span x-text="successAlert"></span>
-    </div>
 
     <!-- Sidebar Overlay (mobile) -->
     <div class="db-sidebar-overlay" id="db-sidebar-overlay"></div>
@@ -299,7 +301,7 @@ $avatar    = $candidate['avatar'] ?? null;
                             </div>
 
                             <!-- File input (hidden) -->
-                            <input type="file" ref="fileInput" @change="handleFileSelect" style="display: none;" accept=".pdf,.docx">
+                            <input type="file" ref="fileInput" @change="handleFileSelect" style="display: none;" accept=".pdf,.docx,.rtf">
 
                             <!-- Drag-and-drop Zone -->
                             <div class="db-upload-zone" 
@@ -313,26 +315,45 @@ $avatar    = $candidate['avatar'] ?? null;
                                 </div>
                                 <h5>Upload your latest resume</h5>
                                 <p>Drag and drop or <span style="color: #4F47E6; font-weight: 700; text-decoration: underline;">browse</span> your files</p>
-                                <span>PDF, DOCX up to 10MB</span>
+                                <span>PDF, DOCX, or RTF up to 5MB</span>
                             </div>
 
                             <!-- Uploaded Resume Pill -->
                             <template x-if="resumeFile">
                                 <div class="db-file-card">
-                                    <div class="db-file-info">
-                                        <div class="db-file-icon">
-                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+                                    <div class="db-file-card-inner">
+                                        <!-- Visual file icon -->
+                                        <div class="db-file-visual-icon">
+                                            <div class="db-file-visual-badge" x-text="resumeFile.split('.').pop()"></div>
+                                            <div class="db-file-visual-lines">
+                                                <div class="db-file-visual-line"></div>
+                                                <div class="db-file-visual-line accent"></div>
+                                                <div class="db-file-visual-line"></div>
+                                            </div>
                                         </div>
-                                        <div>
-                                            <div class="db-file-name" x-text="resumeFile"></div>
-                                            <div class="db-file-meta">
+                                        <div class="db-file-card-details">
+                                            <div class="db-file-card-name" x-text="resumeFile"></div>
+                                            <div class="db-file-card-meta">
                                                 Uploaded <span x-text="resumeUploaded"></span>
+                                            </div>
+                                            <div class="db-file-card-status-badges">
+                                                <span class="db-file-card-badge success">Ready for review</span>
+                                                <span class="db-file-card-badge info">✓ Parsed by InternConnect AI</span>
                                             </div>
                                         </div>
                                     </div>
-                                    <button type="button" class="db-file-delete" @click="deleteResume" aria-label="Delete resume">
-                                        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
-                                    </button>
+                                    <div class="db-file-card-actions">
+                                        <a :href="resumeFile === 'Sarah_Peters_CV_2024.pdf' ? '<?= asset('dummy.pdf') ?>' : '#'" 
+                                           target="_blank"
+                                           class="db-file-action-btn">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                                            <span>View File</span>
+                                        </a>
+                                        <button type="button" class="db-file-action-btn danger" @click="deleteResume" aria-label="Delete resume">
+                                            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                                            <span>Delete</span>
+                                        </button>
+                                    </div>
                                 </div>
                             </template>
                         </div>
@@ -464,7 +485,7 @@ $avatar    = $candidate['avatar'] ?? null;
 
         <!-- Global Footer -->
         <div class="db-footer-wrap" style="width: 100%; background: #fff; border-top: 1px solid #E8ECF2;">
-            <?php include __DIR__ . '/../../shared/components/footer.php'; ?>
+            <?php include __DIR__ . '/../shared/components/footer.php'; ?>
         </div>
 
         <!-- Mobile Sidebar Toggle Script -->
@@ -493,7 +514,7 @@ $avatar    = $candidate['avatar'] ?? null;
             <h4 style="font-size: 18px; font-weight: 800; color: #1E293B; margin-bottom: 8px;">Deactivate Account</h4>
             <p style="font-size: 13.5px; color: #64748B; line-height: 1.5; margin-bottom: 24px;">Are you sure you want to deactivate your InternConnect account? This action is permanent and will withdraw all of your active applications.</p>
             <div style="display: flex; gap: 12px; justify-content: flex-end;">
-                <button type="button" style="background: #EF4444; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;" @click="deactivateModal = false; successAlert = 'Account deactivated (mock action)'; setTimeout(() => { successAlert = ''; }, 4000);">Deactivate</button>
+                <button type="button" style="background: #EF4444; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;" @click="deactivateModal = false; $dispatch('show-toast', { text: 'Account deactivated (mock action)', type: 'danger' });">Deactivate</button>
                 <button type="button" style="background: #F1F5F9; color: #475569; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;" @click="deactivateModal = false">Cancel</button>
             </div>
         </div>

@@ -1420,10 +1420,21 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    background: #EEF2FF;
-    border: 1px solid #E0E7FF;
-    border-radius: 8px;
-    padding: 12px 16px;
+    background: rgba(238, 242, 255, 0.4);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(79, 71, 230, 0.15);
+    border-radius: 12px;
+    padding: 14px 18px;
+    box-shadow: 0 4px 12px rgba(79, 71, 230, 0.03);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.db-file-card:hover {
+    background: rgba(238, 242, 255, 0.7);
+    border-color: rgba(79, 71, 230, 0.3);
+    box-shadow: 0 6px 16px rgba(79, 71, 230, 0.08);
+    transform: translateY(-1px);
 }
 
 .db-file-info {
@@ -1433,8 +1444,21 @@ body {
 }
 
 .db-file-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    background: rgba(79, 71, 230, 0.1);
     color: #4F47E6;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.2s;
 }
+
+.db-file-card:hover .db-file-icon {
+    transform: scale(1.05);
+}
+
 .db-file-icon svg {
     width: 18px;
     height: 18px;
@@ -1455,19 +1479,25 @@ body {
 }
 
 .db-file-delete {
-    background: none;
+    background: rgba(239, 68, 68, 0.05);
     border: none;
     color: #EF4444;
     cursor: pointer;
-    padding: 4px;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: opacity 0.15s;
+    transition: all 0.2s;
 }
+
 .db-file-delete:hover {
-    opacity: 0.8;
+    background: #EF4444;
+    color: #fff;
+    transform: scale(1.05);
 }
+
 .db-file-delete svg {
     width: 16px;
     height: 16px;
@@ -1648,6 +1678,293 @@ body {
     }
     .db-settings-card {
         padding: 20px;
+    }
+}
+
+/* ══════════════════════════════════════════════════
+   GLOBAL TOAST NOTIFICATIONS (TOP RIGHT)
+   ══════════════════════════════════════════════════ */
+.db-toast-container {
+    position: fixed;
+    top: 24px;
+    right: 24px;
+    z-index: 999999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    pointer-events: none; /* Let clicks pass through container, but not cards */
+}
+
+.db-toast-card {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    width: 380px;
+    max-width: calc(100vw - 48px);
+    padding: 16px 20px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.04);
+    border-left: 4px solid #94A3B8;
+    border-top: 1px solid rgba(255,255,255,0.6);
+    border-right: 1px solid rgba(0,0,0,0.03);
+    border-bottom: 1px solid rgba(0,0,0,0.03);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+    cursor: pointer;
+}
+
+/* Toast Themes */
+.db-toast-success {
+    border-left-color: #10B981;
+    background: rgba(240, 253, 250, 0.96);
+}
+.db-toast-success .db-toast-icon-box {
+    background: #D1FAE5;
+    color: #059669;
+}
+
+.db-toast-warning {
+    border-left-color: #F59E0B;
+    background: rgba(254, 252, 232, 0.96);
+}
+.db-toast-warning .db-toast-icon-box {
+    background: #FEF3C7;
+    color: #D97706;
+}
+
+.db-toast-danger, .db-toast-error {
+    border-left-color: #EF4444;
+    background: rgba(254, 242, 242, 0.96);
+}
+.db-toast-danger .db-toast-icon-box, .db-toast-error .db-toast-icon-box {
+    background: #FEE2E2;
+    color: #DC2626;
+}
+
+.db-toast-info {
+    border-left-color: #4F47E6;
+    background: rgba(245, 243, 255, 0.96);
+}
+.db-toast-info .db-toast-icon-box {
+    background: #E0E7FF;
+    color: #4F47E6;
+}
+
+/* Toast Icon & Text */
+.db-toast-icon-box {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+.db-toast-icon-box svg {
+    width: 18px;
+    height: 18px;
+}
+
+.db-toast-text {
+    flex: 1;
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #1E293B;
+    line-height: 1.4;
+}
+
+.db-toast-close-btn {
+    background: none;
+    border: none;
+    padding: 4px;
+    color: #94A3B8;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    transition: background 0.15s, color 0.15s;
+}
+.db-toast-close-btn:hover {
+    background: rgba(0, 0, 0, 0.05);
+    color: #475569;
+}
+.db-toast-close-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+/* ══════════════════════════════════════════════════
+   HIGH-FIDELITY RESUME UPLOADER PILL
+   ══════════════════════════════════════════════════ */
+.db-upload-zone.dragging {
+    border-color: #4F47E6;
+    background: #EFF6FF;
+}
+
+.db-file-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background: #F8FAFC;
+    border: 1px solid #E2E8F0;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    transition: border-color 0.15s;
+}
+.db-file-card:hover {
+    border-color: #C7D2FE;
+}
+
+.db-file-card-inner {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    width: 100%;
+}
+
+.db-file-visual-icon {
+    width: 44px;
+    height: 56px;
+    background: #fff;
+    border: 1px solid #D1D5DB;
+    border-radius: 8px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px;
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+    flex-shrink: 0;
+}
+.db-file-visual-badge {
+    position: absolute;
+    top: 0;
+    right: 0;
+    background: #EF4444;
+    color: #fff;
+    font-size: 6.5px;
+    font-weight: 800;
+    padding: 1px 3px;
+    border-bottom-left-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.2px;
+}
+.db-file-visual-lines {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    margin-top: 10px;
+    width: 100%;
+}
+.db-file-visual-line {
+    height: 2px;
+    background: #E5E7EB;
+    border-radius: 1px;
+}
+.db-file-visual-line.accent {
+    background: #C7D2FE;
+}
+
+.db-file-card-details {
+    flex: 1;
+    min-width: 0;
+}
+.db-file-card-name {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1E293B;
+    margin-bottom: 2px;
+    word-break: break-all;
+}
+.db-file-card-meta {
+    font-size: 12px;
+    color: #64748B;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.db-file-card-status-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+.db-file-card-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 99px;
+}
+.db-file-card-badge.success {
+    background: #ECFDF5;
+    color: #047857;
+    border: 1px solid #A7F3D0;
+}
+.db-file-card-badge.info {
+    color: #4F47E6;
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+}
+
+/* Actions Row */
+.db-file-card-actions {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    border-top: 1px solid #F1F5F9;
+    padding-top: 14px;
+    justify-content: flex-end;
+}
+
+.db-file-action-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    border: 1px solid #E2E8F0;
+    background: #fff;
+    color: #475569;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+    text-decoration: none;
+}
+.db-file-action-btn:hover {
+    background: #F8FAFC;
+    color: #1E293B;
+}
+
+.db-file-action-btn.danger {
+    border-color: #FEE2E2;
+    background: #FFF5F5;
+    color: #DC2626;
+}
+.db-file-action-btn.danger:hover {
+    background: #FEE2E2;
+}
+
+.db-file-action-btn svg {
+    width: 14px;
+    height: 14px;
+}
+
+@media (max-width: 640px) {
+    .db-file-card-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .db-file-action-btn {
+        width: 100%;
     }
 }
 
