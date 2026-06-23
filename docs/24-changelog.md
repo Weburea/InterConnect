@@ -23,6 +23,18 @@ The format is based on Keep a Changelog, and this project adheres to Semantic Ve
 
 ## [Unreleased]
 
+## [0.9.8] - 2026-06-23
+
+### Added
+- **Profile Settings Page**: Created a high-fidelity Candidate Profile Settings page (`frontend/candidate/profile.php`) matching the design mockup and design system.
+  - Implemented form layouts for Personal Information (Name, Email, Role, Phone, Professional Bio) with dynamic session state preservation and validation.
+  - Built a Resume & Portfolio block featuring interactive file upload drop zone and drag-and-drop file processing with visual feedback.
+  - Designed Quick Links block supporting Portfolio and LinkedIn URL inline updating using Alpine.js.
+  - Incorporated toggle switches for Job Recommendations, Application Status, and Platform Announcements.
+  - Implemented account deactivation confirmation dialog with clean Alpine.js modal overlay.
+- **Profile Routing & Controller Handlers**: Registered `GET /profile` and `POST /profile` routes in `backend/routes.php` and defined controller logic in `CandidateController.php`.
+- **Form and Toggle CSS Styles**: Added comprehensive CSS styling rules for forms, inputs, custom toggle switches, file drag zones, and layout configurations to `public/assets/css/dashboard.css`.
+
 ## [0.9.7] - 2026-06-21
 
 ### Fixed

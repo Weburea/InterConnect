@@ -167,12 +167,16 @@ class CandidateController extends Controller
      */
     public function dashboard(): void
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $candidateIconSvg = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zm-4 7a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>';
 
         $candidate = [
-            'name'        => 'Sarah Peters',
-            'role'        => 'Student Applicant',
-            'avatar'      => asset('assets/images/profile.png'),
+            'name'        => $_SESSION['profile_name'] ?? 'Sarah Peters',
+            'role'        => $_SESSION['profile_role'] ?? 'Student Applicant',
+            'avatar'      => $_SESSION['profile_avatar'] ?? asset('assets/images/profile.png'),
             'profile_pct' => 75,
             'checklist'   => [
                 ['label' => 'Upload Resume',       'done' => true],
@@ -301,10 +305,14 @@ class CandidateController extends Controller
      */
     public function savedInternships(): void
     {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
         $candidate = [
-            'name'   => 'Sarah Peters',
-            'role'   => 'Student Applicant',
-            'avatar' => asset('assets/images/profile.png'),
+            'name'   => $_SESSION['profile_name'] ?? 'Sarah Peters',
+            'role'   => $_SESSION['profile_role'] ?? 'Student Applicant',
+            'avatar' => $_SESSION['profile_avatar'] ?? asset('assets/images/profile.png'),
         ];
 
         $savedInternships = [
@@ -348,5 +356,68 @@ class CandidateController extends Controller
             'savedInternships' => $savedInternships,
             'showLoader'       => false,
         ], 'dashboard');
+    }
+
+    /**
+     * Candidate Profile Settings
+     * Renders the profile settings view.
+     */
+    public function profileSettings(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        $candidate = [
+            'name'   => $_SESSION['profile_name'] ?? 'Sarah Peters',
+            'role'   => $_SESSION['profile_role'] ?? 'Student Applicant',
+            'avatar' => $_SESSION['profile_avatar'] ?? asset('assets/images/profile.png'),
+            'email'  => $_SESSION['profile_email'] ?? 'sarah.peters@design-intern.com',
+            'phone'  => $_SESSION['profile_phone'] ?? '+1 (555) 012-3456',
+            'bio'    => $_SESSION['profile_bio'] ?? 'Passionate designer focused on creating intuitive digital experiences. Currently exploring the intersection of accessibility and high-end visual design.',
+            'portfolio' => $_SESSION['profile_portfolio'] ?? 'sarahpeters.design',
+            'linkedin'  => $_SESSION['profile_linkedin'] ?? 'in/sarah-peters',
+            'notif_recommendations' => $_SESSION['profile_notif_recommendations'] ?? true,
+            'notif_status'          => $_SESSION['profile_notif_status'] ?? true,
+            'notif_announcements'   => $_SESSION['profile_notif_announcements'] ?? false,
+        ];
+
+        $this->renderView('candidate/profile', [
+            'title'      => 'Curate Your Identity — InternConnect',
+            'candidate'  => $candidate,
+            'success'    => $_SESSION['success_msg'] ?? null,
+        ], 'dashboard');
+
+        unset($_SESSION['success_msg']);
+    }
+
+    /**
+     * Update Candidate Profile Settings
+     */
+    public function updateProfileSettings(): void
+    {
+        if (session_status() === PHP_SESSION_NONE) {
+            session_start();
+        }
+
+        if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+            $_SESSION['profile_name']  = trim(strip_tags($_POST['name'] ?? 'Sarah Peters'));
+            $_SESSION['profile_email'] = trim(strip_tags($_POST['email'] ?? 'sarah.peters@design-intern.com'));
+            $_SESSION['profile_role']  = trim(strip_tags($_POST['role'] ?? 'Student Applicant'));
+            $_SESSION['profile_phone'] = trim(strip_tags($_POST['phone'] ?? '+1 (555) 012-3456'));
+            $_SESSION['profile_bio']   = trim(strip_tags($_POST['bio'] ?? ''));
+
+            $_SESSION['profile_portfolio'] = trim(strip_tags($_POST['portfolio'] ?? ''));
+            $_SESSION['profile_linkedin']  = trim(strip_tags($_POST['linkedin'] ?? ''));
+
+            $_SESSION['profile_notif_recommendations'] = isset($_POST['notif_recommendations']) ? (bool)$_POST['notif_recommendations'] : false;
+            $_SESSION['profile_notif_status']          = isset($_POST['notif_status']) ? (bool)$_POST['notif_status'] : false;
+            $_SESSION['profile_notif_announcements']   = isset($_POST['notif_announcements']) ? (bool)$_POST['notif_announcements'] : false;
+
+            $_SESSION['success_msg'] = 'Profile settings saved successfully!';
+        }
+
+        header('Location: ' . url('/profile'));
+        exit;
     }
 }
