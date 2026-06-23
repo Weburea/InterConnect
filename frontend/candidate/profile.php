@@ -24,6 +24,11 @@ $avatar    = $candidate['avatar'] ?? null;
     resumeSize: '1.2 MB',
     resumeUploaded: 'Oct 12, 2023',
     dragging: false,
+    showPreviewModal: false,
+    uploadedFileName: 'Sarah_Peters_CV_2024.pdf',
+    uploadedFileSize: '1.2 MB',
+    uploadedFileUrl: '<?= asset('dummy.pdf') ?>',
+    uploadedFileExt: 'pdf',
     init() {
         if (this.successAlert) {
             this.$nextTick(() => {
@@ -65,16 +70,32 @@ $avatar    = $candidate['avatar'] ?? null;
             this.$dispatch('show-toast', { text: 'Unsupported file type. Please upload a PDF, DOCX, or RTF document.', type: 'warning' });
             return;
         }
+        if (this.uploadedFileUrl && this.uploadedFileUrl !== '<?= asset('dummy.pdf') ?>' && this.uploadedFileUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(this.uploadedFileUrl);
+        }
         this.resumeFile = file.name;
         this.resumeSize = (file.size / (1024 * 1024)).toFixed(1) + ' MB';
         const options = { month: 'short', day: 'numeric', year: 'numeric' };
         this.resumeUploaded = new Date().toLocaleDateString('en-US', options);
+        
+        this.uploadedFileName = file.name;
+        this.uploadedFileSize = this.resumeSize;
+        this.uploadedFileExt = ext;
+        this.uploadedFileUrl = URL.createObjectURL(file);
+        
         this.$dispatch('show-toast', { text: 'Resume uploaded successfully!', type: 'success' });
     },
     deleteResume() {
+        if (this.uploadedFileUrl && this.uploadedFileUrl !== '<?= asset('dummy.pdf') ?>' && this.uploadedFileUrl.startsWith('blob:')) {
+            URL.revokeObjectURL(this.uploadedFileUrl);
+        }
         this.resumeFile = '';
         this.resumeSize = '';
         this.resumeUploaded = '';
+        this.uploadedFileName = '';
+        this.uploadedFileSize = '';
+        this.uploadedFileExt = '';
+        this.uploadedFileUrl = '';
         this.$dispatch('show-toast', { text: 'Resume removed.', type: 'info' });
     }
 }">
@@ -343,12 +364,12 @@ $avatar    = $candidate['avatar'] ?? null;
                                         </div>
                                     </div>
                                     <div class="db-file-card-actions">
-                                        <a :href="resumeFile === 'Sarah_Peters_CV_2024.pdf' ? '<?= asset('dummy.pdf') ?>' : '#'" 
-                                           target="_blank"
-                                           class="db-file-action-btn">
+                                        <button type="button" 
+                                                @click="showPreviewModal = true"
+                                                class="db-file-action-btn">
                                             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0zm6 0a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
                                             <span>View File</span>
-                                        </a>
+                                        </button>
                                         <button type="button" class="db-file-action-btn danger" @click="deleteResume" aria-label="Delete resume">
                                             <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
                                             <span>Delete</span>
@@ -517,6 +538,86 @@ $avatar    = $candidate['avatar'] ?? null;
                 <button type="button" style="background: #EF4444; color: #fff; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;" @click="deactivateModal = false; $dispatch('show-toast', { text: 'Account deactivated (mock action)', type: 'danger' });">Deactivate</button>
                 <button type="button" style="background: #F1F5F9; color: #475569; font-size: 13px; font-weight: 700; padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer;" @click="deactivateModal = false">Cancel</button>
             </div>
+        </div>
+    </div>
+
+    <!-- ════════════ Full Screen Preview Modal ════════════ -->
+    <div x-show="showPreviewModal" 
+         class="fixed inset-0 z-[2005] flex items-center justify-center p-3 sm:p-6"
+         style="display: none;"
+         x-transition:enter="transition ease-out duration-300"
+         x-transition:enter-start="opacity-0 scale-95"
+         x-transition:enter-end="opacity-100 scale-100"
+         x-transition:leave="transition ease-in duration-200"
+         x-transition:leave-start="opacity-100 scale-100"
+         x-transition:leave-end="opacity-0 scale-95">
+         
+        <!-- Overlay -->
+        <div class="fixed inset-0 bg-black/65 backdrop-blur-sm" @click="showPreviewModal = false"></div>
+        
+        <!-- Modal Card -->
+        <div class="relative z-10 w-full max-w-3xl flex flex-col rounded-2xl bg-white shadow-2xl border border-gray-100 overflow-hidden" style="height: min(90vh, 860px);">
+
+                <!-- Modal Header -->
+                <div class="px-6 py-4 border-b border-gray-100 flex items-center justify-between bg-gray-50/50 flex-shrink-0">
+                    <div class="flex items-center gap-3">
+                        <div class="h-10 w-10 bg-red-50 text-red-500 rounded-xl flex items-center justify-center font-bold text-sm border border-red-100" x-text="uploadedFileExt.toUpperCase()">PDF</div>
+                        <div>
+                            <h3 class="text-base font-bold text-slate-800 leading-tight" x-text="uploadedFileName" style="margin: 0;"></h3>
+                            <p class="text-xs text-slate-500" x-text="uploadedFileSize + ' • View only'" style="margin: 0;"></p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <!-- File type label -->
+                        <span class="text-xs text-slate-400 font-medium hidden sm:inline"
+                              x-text="uploadedFileExt === 'pdf' ? 'PDF • Live Preview' : (uploadedFileExt.toUpperCase() + ' • Document')"></span>
+                        <button type="button" @click="showPreviewModal = false" class="p-2 text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors" style="background: none; border: none; cursor: pointer;">
+                            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 20px; height: 20px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Modal Content -->
+                <div class="flex-1 overflow-hidden bg-gray-50 relative" style="min-height: 0;">
+                    <!-- PDF: full iframe -->
+                    <div x-show="uploadedFileExt === 'pdf'" class="absolute inset-0">
+                        <iframe
+                            :src="uploadedFileExt === 'pdf' ? (uploadedFileUrl + '#toolbar=0&navpanes=0&scrollbar=0&view=Fit') : ''"
+                            class="w-full h-full"
+                            style="border: none;"
+                            title="Full Resume Preview"
+                        ></iframe>
+                    </div>
+
+                    <!-- DOCX / RTF: centered placeholder -->
+                    <div x-show="uploadedFileExt !== 'pdf'" class="absolute inset-0 flex flex-col items-center justify-center gap-6 p-8">
+                        <div class="flex items-center justify-center h-20 w-20 rounded-3xl bg-indigo-50 border border-indigo-100 shadow-sm" style="width: 80px; height: 80px; border-radius: 20px;">
+                            <svg class="h-10 w-10 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width: 40px; height: 40px;">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                            </svg>
+                        </div>
+                        <div class="text-center max-w-sm" style="text-align: center;">
+                            <p class="font-bold text-slate-800 text-lg mb-2" x-text="uploadedFileName" style="font-size: 18px; margin-bottom: 8px;"></p>
+                            <p class="text-sm text-slate-500 mb-1" x-text="uploadedFileSize + ' • Ready for review'" style="font-size: 14px; margin-bottom: 4px;"></p>
+                            <p class="text-sm text-slate-400 leading-relaxed" style="font-size: 13px; color: #94A3B8; line-height: 1.5;">Browser-based preview is available for PDF files only. Your Word / RTF document has been successfully loaded and will be submitted with your application.</p>
+                        </div>
+                        <a :href="uploadedFileUrl" :download="uploadedFileName"
+                           class="inline-flex items-center gap-2 text-sm font-semibold text-white bg-indigo-600 hover:bg-indigo-700 px-5 py-2.5 rounded-xl transition active:scale-95 shadow" style="text-decoration: none; padding: 10px 20px; border-radius: 12px; font-size: 14px; color: #fff; background: #4F47E6;">
+                            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" style="width: 16px; height: 16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" /></svg>
+                            Download & Open Locally
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="px-5 sm:px-6 py-4 border-t border-gray-100 flex items-center justify-between bg-white flex-shrink-0">
+                    <span class="text-xs text-slate-400" x-text="uploadedFileExt === 'pdf' ? 'Scroll to navigate pages' : 'Download the file to view it in full'"></span>
+                    <button type="button" @click="showPreviewModal = false" class="text-white text-sm font-semibold py-2.5 px-5 rounded-xl transition active:scale-95 shadow-sm" style="background: #4F47E6; border: none; color: #fff; padding: 10px 20px; border-radius: 12px; cursor: pointer;">
+                        Close Preview
+                    </button>
+                </div>
         </div>
     </div>
 
