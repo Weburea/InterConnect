@@ -47,13 +47,14 @@ class="db-toast-container">
          @click="show = false"
          role="alert"
          aria-live="assertive">
-        
+         
         <!-- Icon Wrapper based on Toast Type -->
         <div class="db-toast-icon-box">
             <!-- Success Icon -->
             <template x-if="type === 'success'">
                 <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    <circle cx="12" cy="12" r="9" />
+                    <path class="animated-check-path" stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4" />
                 </svg>
             </template>
             <!-- Warning Icon -->
